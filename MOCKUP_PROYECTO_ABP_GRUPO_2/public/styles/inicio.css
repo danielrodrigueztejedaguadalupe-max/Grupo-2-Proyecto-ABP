@@ -34,6 +34,13 @@ nav ul li:nth-last-child(3){
 
 main{
     padding: 50px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 
+     "section-titulo section-titulo section-titulo"
+     "section-partida section-mensaje section-dado";
+    height: 80vh;
 }
 
 #section-titulo{
@@ -117,16 +124,6 @@ main{
 #section-dado img{
     width: 100%;
     height: auto;
-}
-
-main{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: 
-     "section-titulo section-titulo section-titulo"
-     "section-partida section-mensaje section-dado";
-    height: 80vh;
 }
 
 .contenedor-mensaje-informativo{
