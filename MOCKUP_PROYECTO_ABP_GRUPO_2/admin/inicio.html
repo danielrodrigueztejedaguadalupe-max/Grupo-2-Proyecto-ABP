@@ -12,7 +12,7 @@
         <header>
             <nav>
                 <ul>
-                    <li>
+                    <li class="activo">
                         Inicio
                     </li>
                     <li>
@@ -27,11 +27,37 @@
                 </ul>
             </nav>
         </header>
-        <main>
+        <main>  
+            <section id="section-advertencias-inicio">
 
+                <div class="advertencia-mensaje">
+                    <p>Queda contenido por traducir</p>
+                    <button>Completar traducción</button>
+                </div>
+
+                <div class="advertencia-mensaje">
+                    <p>Inserción fallida en la tabla ...</p>
+                </div>
+
+                <div class="advertencia-mensaje">
+                    <p>Error crítico: Tabla ... no encontrada</p>
+                </div>
+
+                <div class="advertencia-mensaje">
+                    <p>Hay respuestas a las que les queda contenido por definir</p>
+                </div>
+
+            </section>
         </main>
         <footer>
+            <button id="boton-poner-produccion" type="button">
+                <span class="texto-produccion">En producción</span>
 
+                <span class="interruptor">
+                    <span class="circulo"></span>
+                    <span class="estado">OFF</span>
+                </span>
+            </button>
         </footer>
     </body>
 </html>
