@@ -1,0 +1,172 @@
+/*COPIADO PARA AUTOCOMPLETADO - POSTERIORMENTE SE BORRA PORQUE ESTÁ EN INDEX.CSS*/
+:root{
+    --rojo-oscuro: #770101;
+    --rojo-claro: #C1111E;
+    --beige-claro:  #FFEFD5;
+    --beige-oscuro: #FFD5AA;
+    --marron-claro: #B0644C;
+    --marron-oscuro: #683e31;
+    --gris-claro: #EEEEEE;
+    --gris: #ACB5B5;
+    --gris-oscuro: #545454;
+    --blanco: white;
+    --negro: black;
+    --azul-claro: #669BBB;
+    --azul-oscuro: #012F49;
+}
+
+
+nav{
+    height: 50px;
+    background-color: var(--beige-oscuro);
+    padding: 15px;
+}
+
+nav ul{
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li{
+    flex-basis: auto;
+    list-style: none;
+    padding: 10px;
+    border-radius: 4px;
+    align-content: center;
+    font-weight: bolder;
+    color: var(--rojo-oscuro);
+    background-color: var(--beige-claro);
+}
+
+nav ul li button{
+    font-size: 1rem;
+    border: none;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0);
+    font-family: "Inter", "Google Sans", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+nav ul li:nth-last-child(3){
+    margin: 0 0 0 auto;
+}
+
+main{
+    padding: 50px;
+}
+
+#section-titulo{
+    grid-area: section-titulo;
+    justify-self: start;
+    align-self: start;
+}
+
+#section-partida{
+    grid-area: section-partida;
+    justify-self: start;
+    align-self: end;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#section-mensaje{
+    grid-area: section-mensaje;
+    justify-self: center;
+    align-self: end;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#section-dado{
+    grid-area: section-dado;
+    justify-self: end;
+    align-self: end;
+}
+
+
+#section-titulo h1, #section-titulo h2{
+    color: var(--rojo-oscuro);
+    font-weight: bolder;
+}
+
+#section-titulo h1{
+    font-size: 9rem;
+}
+
+#section-titulo h2{
+    font-size: 5rem;
+}
+
+#section-partida p{
+    color: var(--rojo-oscuro);
+    font-weight: bold;
+    font-size: 2em;
+}
+
+#section-partida input[type="text"]{
+    color: var(--rojo-oscuro);
+    font-weight: bold;
+    font-size: 1em;
+    background-color: var(--beige-claro);
+    border: 3px solid var(--rojo-oscuro);
+    border-radius: 4px;
+    width: 300px;
+    padding: 10px;
+}
+
+#section-partida button{
+    color: var(--beige-claro);
+    font-weight: bold;
+    font-size: 3em;
+    background-color: var(--rojo-oscuro);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 30px;
+    animation: latido 4.2s ease-in-out infinite;
+}
+
+#section-dado div{
+    width: 300px;
+}
+
+#section-dado img{
+    width: 100%;
+    height: auto;
+}
+
+main{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 
+     "section-titulo section-titulo section-titulo"
+     "section-partida section-mensaje section-dado";
+    height: 80vh;
+}
+
+.contenedor-mensaje-informativo{
+    color: var(--azul-oscuro);
+    background-color: var(--azul-claro);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+}
+
+.contenedor-mensaje-informativo *{
+    display: inline-block;
+}
+
+.contenedor-mensaje-informativo h2{
+    font-size: 20px;
+}
+
+.contenedor-mensaje-informativo svg{
+    transform: scale(1.2);
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--blanco);
+}
