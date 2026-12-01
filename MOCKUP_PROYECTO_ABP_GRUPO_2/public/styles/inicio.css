@@ -20,6 +20,13 @@ nav ul li{
     background-color: var(--beige-claro);
 }
 
+nav ul li button{
+    font-size: 1rem;
+    border: none;
+    font-weight: bold;
+    font-family: "Inter", "Google Sans", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 nav ul li:nth-last-child(3){
     margin: 0 0 0 auto;
 }

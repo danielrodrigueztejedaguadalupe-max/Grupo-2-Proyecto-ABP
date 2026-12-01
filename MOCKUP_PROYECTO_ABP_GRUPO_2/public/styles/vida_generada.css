@@ -1,0 +1,86 @@
+/*COPIADO PARA AUTOCOMPLETADO - POSTERIORMENTE SE BORRA PORQUE ESTÁ EN INDEX.CSS*/
+:root{
+    --rojo-oscuro: #770101;
+    --rojo-claro: #C1111E;
+    --beige-claro:  #FFEFD5;
+    --beige-oscuro: #FFD5AA;
+    --marron-claro: #B0644C;
+    --marron-oscuro: #683e31;
+    --gris-claro: #EEEEEE;
+    --gris: #ACB5B5;
+    --gris-oscuro: #545454;
+    --blanco: white;
+    --negro: black;
+    --azul-claro: #669BBB;
+    --azul-oscuro: #012F49;
+}
+
+main{
+    padding: 25px;
+}
+
+#section-titulo{
+    color: var(--rojo-oscuro);
+    grid-area: section-titulo;
+    align-content: center;
+}
+
+#section-titulo > *{
+    display: inline-block;
+}
+
+#section-vida{
+    color: var(--rojo-oscuro);
+    background-color: var(--beige-claro);
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    grid-area: section-vida;
+}
+
+#section-vida > *{
+    display: inline-block;
+}
+
+#contenedor-texto-vida{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#contenedor-texto-vida p{
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+#section-descripcion{
+    grid-area: section-descripcion;
+}
+
+#section-descripcion h2{
+    color: var(--negro);
+}
+
+#section-descripcion button{
+    color: var(--beige-claro);
+    font-weight: bold;
+    font-size: 3em;
+    background-color: var(--rojo-oscuro);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 30px;
+    animation: latido 4.2s ease-in-out infinite;
+}
+
+#contenedor-imagen-dado{
+    width: 80px;
+}
+
+#contenedor-imagen-dado img{
+    width: 100%;
+    height: auto;
+}
+
+#section-titulo h1{
+    font-size: 4rem;
+}
