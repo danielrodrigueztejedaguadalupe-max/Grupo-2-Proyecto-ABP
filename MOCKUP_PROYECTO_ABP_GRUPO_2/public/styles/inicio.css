@@ -24,6 +24,7 @@ nav ul li button{
     font-size: 1rem;
     border: none;
     font-weight: bold;
+    background-color: rgba(0, 0, 0, 0);
     font-family: "Inter", "Google Sans", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
