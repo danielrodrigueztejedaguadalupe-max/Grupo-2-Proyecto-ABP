@@ -20,12 +20,27 @@ nav ul li{
     background-color: var(--beige-claro);
 }
 
+nav ul li button{
+    font-size: 1rem;
+    border: none;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0);
+    font-family: "Inter", "Google Sans", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 nav ul li:nth-last-child(3){
     margin: 0 0 0 auto;
 }
 
 main{
     padding: 50px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 
+     "section-titulo section-titulo section-titulo"
+     "section-partida section-mensaje section-dado";
+    height: 80vh;
 }
 
 #section-titulo{
@@ -109,16 +124,6 @@ main{
 #section-dado img{
     width: 100%;
     height: auto;
-}
-
-main{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: 
-     "section-titulo section-titulo section-titulo"
-     "section-partida section-mensaje section-dado";
-    height: 80vh;
 }
 
 .contenedor-mensaje-informativo{

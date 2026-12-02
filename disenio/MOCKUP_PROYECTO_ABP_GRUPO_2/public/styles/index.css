@@ -50,9 +50,25 @@ a:hover{
     70% { transform: scale(1); }
 }
 
+.nav-cerrado{
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
 .nav-cerrado svg{
     color: var(--rojo-oscuro);
     background: none;
     border: none;
     padding: 5px;
+}
+
+nav ul li button {
+    font-size: inherit;
+    color: inherit;
+    border: none;
+    font-weight: inherit;
+    background-color: transparent;
+    font-family: inherit;
+    cursor: pointer;
 }
