@@ -50,3 +50,45 @@ a:hover{
     42% { transform: scale(1.04); }
     70% { transform: scale(1); }
 }
+
+nav{
+    height: 50px;
+    background-color: var(--beige-claro);
+    padding: 15px 20px;
+    align-content: center;
+}
+
+nav ul{
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li{
+    flex-basis: auto;
+    list-style: none;
+    padding: 10px;
+    border-radius: 4px;
+    align-content: center;
+    font-weight: bolder;
+    font-size: 1.4rem;
+    color: var(--rojo-oscuro);
+}
+
+nav ul li button {
+    font-size: inherit;
+    color: inherit;
+    border: none;
+    font-weight: inherit;
+    background-color: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.activo{
+    color: var(--beige-claro);
+    background-color: var(--rojo-oscuro);
+}
+
+nav ul li:last-child{
+    margin: 0 0 0 auto;
+}
