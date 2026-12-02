@@ -1,0 +1,7 @@
+main{
+    padding: 50px;
+}
+h2{
+    color:var(--rojo-oscuro);
+    margin: 20px 0;
+}
