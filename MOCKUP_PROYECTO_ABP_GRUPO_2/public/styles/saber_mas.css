@@ -35,7 +35,7 @@ nav ul li:nth-last-child(3){
 
 main{
     width:800px;
-    padding: 50px;
+    padding: 0 50px;
 }
 
 section{
@@ -70,7 +70,7 @@ section ul{
     transition: 0.5s;
 }
 .div-imagen-sections{
-    margin: 0 auto;
+    margin: 30px auto 0 auto;
     width: 500px;
     height: 500px;
 }
@@ -80,13 +80,14 @@ section ul{
 
 aside{
     position:sticky;
-    top:180px; 
+    top:130px; 
     align-self: flex-start; /* Para que el alto se ajuste al contenido */
     justify-self: center;
     width: 350px;
-    padding: 20px 50px;
+    padding: 0 50px;
 }
 aside h2{
+    margin-top: 20px;
     color: var(--negro);
 }
 aside ul{
@@ -97,6 +98,7 @@ aside ul{
     gap: 20px;
 }
 aside a{
+    transition: 1s;
     text-decoration: none;
     color: var(--gris-oscuro);
 }
@@ -120,7 +122,7 @@ aside a:hover{
     margin-bottom: 24px;
     line-height: 1.6;
 }
-.ol-chulo li::before {
+.ol-chulo li::before { /* before es para insertar contenido propio antes de que la página carge el por defecto */
     content: counter(item);    /* muestra el número del contador */
     flex-shrink: 0;            /* evita que el círculo se aplaste */
     width: 28px;
@@ -135,7 +137,6 @@ aside a:hover{
     justify-content: center;
 }
 
-
 .ul-chulo {
     list-style: none;
     padding: 0;
@@ -144,8 +145,13 @@ aside a:hover{
     display: flex;
     gap: 12px;
     margin-bottom: 16px;
+    flex-wrap: wrap;
 }
-.ul-chulo li::before {
+.ul-chulo p{
+    padding: 0;
+    margin: 5px 0 5px 60px;
+}
+.ul-chulo li::before { /* Para los iconitos de las listas */
     content: "";
     flex-shrink: 0;
     width: 24px;
@@ -156,24 +162,50 @@ aside a:hover{
 }
 
 .tarjeta{
-    width: 700px;
+    transition: 1s;
+    width: 750px;
     background-color: var(--beige-claro);
     border-radius: 10px;
-    height: 150px;
-    padding: 5px;
+    height: 200px;
+    padding: 10px;
+    margin: 30px 0 30px 30px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    color: var(--negro);
+}
+.tarjeta:hover{
+    margin: 30px 0 30px 60px;
+    transition: 1s;
 }
 .div-img-tarjeta{
-    width: 150px;
-    height: 150px;
-    float:left;
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+    align-content: center;
 }
 .div-img-tarjeta img{
     width: 100%;
+    object-fit: cover; /* Evita que la imagen se deforme */
+    border-radius: 6px;
 }
 .div-datos-tarjeta{
-    float: left;
+    flex: 1;
+}
+.div-datos-tarjeta h3{
+    margin: 0 0 20px 0;
+    justify-self: center;
 }
 .div-datos-tarjeta p{
-    margin: 0;
-    justify-self: center;
+    margin: 10px 0;
+}
+
+footer{
+    height: 50px;
+    width: 100%;
+    padding: 50px 400px;
+    justify-content: center;
+    background-color: var(--rojo-oscuro);
+    color: var(--blanco);
+    font-style: italic;
 }

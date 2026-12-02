@@ -56,3 +56,13 @@ a:hover{
     border: none;
     padding: 5px;
 }
+
+nav ul li button {
+    font-size: inherit;
+    color: inherit;
+    border: none;
+    font-weight: inherit;
+    background-color: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
