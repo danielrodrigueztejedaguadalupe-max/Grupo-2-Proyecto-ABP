@@ -16,6 +16,7 @@ html{
 :root{
     --rojo-oscuro: #770101;
     --rojo-claro: #C1111E;
+    --rosa-claro: #fffaf2;
     --beige-claro:  #FFEFD5;
     --beige-oscuro: #FFD5AA;
     --marron-claro: #B0644C;
@@ -50,11 +51,27 @@ a:hover{
     70% { transform: scale(1); }
 }
 
-.nav-cerrado svg{
+nav{
+    height: 50px;
+    background-color: var(--beige-claro);
+    padding: 15px 20px;
+    align-content: center;
+}
+
+nav ul{
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li{
+    flex-basis: auto;
+    list-style: none;
+    padding: 10px;
+    border-radius: 4px;
+    align-content: center;
+    font-weight: bolder;
+    font-size: 1.4rem;
     color: var(--rojo-oscuro);
-    background: none;
-    border: none;
-    padding: 5px;
 }
 
 nav ul li button {
@@ -65,4 +82,13 @@ nav ul li button {
     background-color: transparent;
     font-family: inherit;
     cursor: pointer;
+}
+
+.activo{
+    color: var(--beige-claro);
+    background-color: var(--rojo-oscuro);
+}
+
+nav ul li:last-child{
+    margin: 0 0 0 auto;
 }
