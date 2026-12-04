@@ -1,0 +1,27 @@
+body{
+    display: grid;
+}
+#section-respuestas{
+    height:200px;
+    width: 70%;
+    /*padding: 5px;*/
+    display:flex;
+    justify-content: space-between;
+    gap: 30px;
+    justify-self: center;
+}
+#section-respuestas div{
+    height:95px;
+    width: 495px;
+    background-color: var(--beige-claro);
+    padding: 5px;
+    text-align: center;
+}
+#section-respuestas div p{
+    margin: 0;
+}
+#section-respuestas div svg{
+    margin: 0;
+    width: 0;
+    height: 0;
+}
