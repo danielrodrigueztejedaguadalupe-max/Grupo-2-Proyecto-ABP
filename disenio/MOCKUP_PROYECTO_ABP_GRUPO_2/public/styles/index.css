@@ -30,62 +30,20 @@ html{
   --azul-oscuro:  #012F49;
 }
 
-/* 2. LENTE PROTANOPIA (falta el cono rojo)
-   Se sube la luminosidad de los rojos y marrones para que no
-   parezcan negros, y se desplazan hacia naranja cálido. */
-:root[data-lente="protanopia"] {
-  --rojo-oscuro:  #9e2a00;
-  --rojo-claro:   #ff5500;
-  --beige-claro:  #fff7e6;
-  --beige-oscuro: #ffe0a3;
-  --marron-claro: #c98a3c; /* Ocre dorado, se separa del rojo */
-  --marron-oscuro:#7a4a1e; /* Marrón cálido con más luz */
-  --gris-claro:   #EEEEEE;
-  --gris:         #ACB5B5;
-  --gris-oscuro:  #545454;
-  --blanco:       white;
-  --negro:        black;
-  --azul-claro:   #3da5ff;
-  --azul-oscuro:  #002855;
-}
+:root[data-lente="protanopia"]{--rojo-oscuro:#9e2a00;--rojo-claro:#ff5500;--beige-oscuro:#ffe0a3;--beige-claro:#fff7e6;--azul-oscuro:#002855;--azul-claro:#3da5ff;}
+:root[data-lente="deuteranopia"]{--rojo-oscuro:#800026;--rojo-claro:#e60049;--beige-oscuro:#ffd6c9;--beige-claro:#fff2ee;--azul-oscuro:#00334e;--azul-claro:#29a8d9;}
+:root[data-lente="tritanopia"]{--rojo-oscuro:#850000;--rojo-claro:#e0001b;--beige-oscuro:#f2ccd4;--beige-claro:#fcf2f4;--azul-oscuro:#004242;--azul-claro:#00a8a8;}
 
-/* 3. LENTE DEUTERANOPIA (falta el cono verde)
-   Se evitan los tonos oliva/marrón-verdosos: rojos hacia carmesí
-   y marrones hacia burdeos rosado, azules hacia cian. */
-:root[data-lente="deuteranopia"] {
-  --rojo-oscuro:  #800026;
-  --rojo-claro:   #e60049;
-  --beige-claro:  #fff2ee;
-  --beige-oscuro: #ffd6c9;
-  --marron-claro: #b8566e; /* Malva-burdeos, no se confunde con verde */
-  --marron-oscuro:#6b2f3f;
-  --gris-claro:   #EEEEEE;
-  --gris:         #ACB5B5;
-  --gris-oscuro:  #545454;
-  --blanco:       white;
-  --negro:        black;
-  --azul-claro:   #29a8d9;
-  --azul-oscuro:  #00334e;
-}
+.btn-lente{display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;}
+.btn-lente:focus-visible{outline:3px solid var(--azul-claro);outline-offset:3px;}
+.dlg-lente{border:2px solid var(--azul-oscuro);border-radius:12px;background:var(--beige-claro);color:var(--azul-oscuro);padding:1.5rem;margin:auto;min-width:min(320px,calc(100vw - 48px));}
+.dlg-lente::backdrop{background:rgba(0,0,0,.5);}
+.dlg-lente h2{margin-bottom:1rem;}
+.dlg-lente label{display:block;margin:.65rem 0;cursor:pointer;}
+.acciones{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem;}
+.acciones button{padding:.5rem .75rem;border:1px solid var(--azul-oscuro);border-radius:4px;background:var(--azul-oscuro);color:var(--blanco);cursor:pointer;}
+.acciones button:first-child{background:transparent;color:var(--azul-oscuro);}
 
-/* 4. LENTE TRITANOPIA (falta el cono azul)
-   Se eliminan los amarillos que confunden y se empujan los azules
-   hacia turquesa y los beiges hacia rosa pálido. */
-:root[data-lente="tritanopia"] {
-  --rojo-oscuro:  #850000;
-  --rojo-claro:   #e0001b;
-  --beige-claro:  #fcf2f4;
-  --beige-oscuro: #f2ccd4;
-  --marron-claro: #b0505c; /* Rojizo-rosado en vez de ocre */
-  --marron-oscuro:#6a2a33;
-  --gris-claro:   #EEEEEE;
-  --gris:         #ACB5B5;
-  --gris-oscuro:  #545454;
-  --blanco:       white;
-  --negro:        black;
-  --azul-claro:   #00a8a8;
-  --azul-oscuro:  #004242;
-}
 
 .boton-deshabilitado{
     background-color: var(--gris-claro);
@@ -129,4 +87,14 @@ nav ul li button {
     background-color: transparent;
     font-family: inherit;
     cursor: pointer;
+}
+
+.icono {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  color: inherit;
+}
+.icono--grueso {
+  stroke-width: 4;
 }

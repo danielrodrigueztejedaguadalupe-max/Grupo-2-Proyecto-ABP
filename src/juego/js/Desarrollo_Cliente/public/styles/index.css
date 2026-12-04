@@ -80,3 +80,14 @@ a:hover{
     border: none;
     padding: 5px;
 }
+
+
+.icono {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  color: inherit;
+}
+.icono--grueso {
+  stroke-width: 4;
+}
