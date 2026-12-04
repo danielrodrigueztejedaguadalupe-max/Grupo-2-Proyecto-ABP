@@ -1,0 +1,109 @@
+/*COPIADO PARA AUTOCOMPLETADO - POSTERIORMENTE SE BORRA PORQUE ESTÁ EN INDEX.CSS*/
+:root{
+    --rojo-oscuro: #770101;
+    --rojo-claro: #C1111E;
+    --beige-claro:  #FFEFD5;
+    --beige-oscuro: #FFD5AA;
+    --marron-claro: #B0644C;
+    --marron-oscuro: #683e31;
+    --gris-claro: #EEEEEE;
+    --gris: #ACB5B5;
+    --gris-oscuro: #545454;
+    --blanco: white;
+    --negro: black;
+    --azul-claro: #669BBB;
+    --azul-oscuro: #012F49;
+}
+
+header{
+    text-align: center;
+    padding: 50px;
+    color: var(--rojo-oscuro);
+}
+main{
+    padding: 0 80px;
+}
+
+footer{
+    padding: 20px 80px;
+    text-align: center;
+}
+
+
+#section-inicio-sesion{
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    padding: 50px;
+}
+
+#section-inicio-sesion form{
+    display: flex;
+    flex-direction: column;
+
+}
+
+#section-inicio-sesion form label{
+    color: var(--rojo-oscuro);
+    font-weight: bolder;
+    font-size: 2rem;
+}
+
+#section-inicio-sesion input{
+    box-sizing: content-box;
+    color: var(--rojo-oscuro);
+    font-weight: bold;
+    font-size: 1em;
+    background-color: var(--blanco);
+    border: 3px solid var(--rojo-oscuro);
+    border-radius: 4px;
+    width: 400px;
+    height: 30px;
+    padding: 15px;
+    margin: 0 0 20px 0;
+}
+
+
+#contenedor-imagen-dado{
+    width: 500px;
+}
+
+#contenedor-imagen-dado img{
+    width: 100%;
+    height: auto;
+    animation: latido 4.2s ease-in-out infinite;
+}
+
+
+#section-inicio-sesion{
+    background-color: var(--beige-claro);
+}
+
+#contenedor-mensaje-inicio-sesion{
+    padding: 20px 0;
+    font-weight: bolder;
+    text-align: center;
+    border-radius: 4px;
+    border: 4px solid var(--rojo-oscuro);
+    background-color: var(--rojo-claro);
+    color: var(--blanco);
+}
+
+#formulario-inicio-sesion button{
+    height: 80px;
+    box-sizing: border-box;
+    padding: 20px;
+    font-weight: bolder;
+    align-content: center;
+    font-size: 1.4rem;
+    text-align: center;
+    border-radius: 4px;
+    border: none;
+    background-color: var(--beige-oscuro);
+    color: var(--marron-oscuro);
+}
+
+#formulario-inicio-sesion button:hover{
+    border: 4px solid var(--marron-oscuro);
+}

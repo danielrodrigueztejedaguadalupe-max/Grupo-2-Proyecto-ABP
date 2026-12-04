@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>EL DADO</title>
+        <link href="./css/index.css" rel="stylesheet"/>
+        <link href="./css/inicio.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <svg class="icono"><use href="../icons/spline.svg#icon-stats"></use></svg>
+                    </li>
+                    <li>
+                        <a href="./saber_mas.html"><button>Saber más</button></a>
+                    </li>
+                    <li id="idioma-es">
+                        <button>Español</button>
+                    </li>
+                    <li id="idioma-en" class="boton-deshabilitado">
+                        <button>English</button>
+                    </li>
+                    <li>
+                        <svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <section id="section-titulo">
+                <h1>¿Naciste incluido<h1>
+                <h2>o el dado decidió por ti?</h2>
+            </section>
+            <section id="section-partida">
+                <p>Nombre de la partida:</p>
+                <input type="text" id="input-nombre-partida" placeholder="Ejemplo: Rubi"/>
+                <a href="./vida_generada.html"><button>LANZAR EL DADO</button></a>
+            </section>
+            <section id="section-mensaje">
+                <div class="contenedor-mensaje-informativo">
+                    <svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg>
+                    <h2>Configuración de disposición para daltonismo</h2>
+                    <p>Si pulsas el icono de la parte superior derecha podrás configurar los colores de la página según el tipo de daltonismo seleccionado.</p>
+                </div>
+            </section>
+            <section id="section-dado">
+                <div>
+                    <img src="../img/dado.png" alt="Foto de dado"/>
+                </div>
+            </section>
+        </main>
+        <footer>
+
+        </footer>
+    </body>
+</html>
