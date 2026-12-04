@@ -136,3 +136,8 @@ main{
 #nav-principal ul li:nth-last-child(3){
     margin-left: auto;
 }
+
+#nav-principal ul li.boton-deshabilitado{
+    background-color: var(--gris-claro);
+    color: var(--gris-oscuro);
+}
