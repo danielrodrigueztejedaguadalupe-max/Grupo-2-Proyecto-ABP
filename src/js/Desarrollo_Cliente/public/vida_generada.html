@@ -9,9 +9,22 @@
         <link href="./styles/vida_generada.css" rel="stylesheet"/>
     </head>
     <body>
-        <header>
-            <nav class="nav-cerrado">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text-align-justify preview-icon"><path d="M3 5h18"/><path d="M3 12h18"/><path d="M3 19h18"/></svg>
+        <header class="header-menu">
+            <button id="menuIdiomasBtn" class="boton-menu" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="nav-principal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text-align-justify preview-icon"><path d="M3 5h18"/><path d="M3 12h18"/><path d="M3 19h18"/></svg>
+            </button>
+            <nav id="nav-principal" class="nav-desplegable" aria-label="Navegación principal" hidden>
+                <ul>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-column preview-icon"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg>
+                    </li>
+                    <li><a href="./saber_mas.html" data-es="Saber más" data-en="Learn more">Saber más</a></li>
+                    <li id="idioma-es"><button id="btnEs" type="button">Español</button></li>
+                    <li id="idioma-en" class="boton-deshabilitado"><button id="btnEn" type="button">English</button></li>
+                    <li>
+                        <button class="btn-lente" type="button" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -2 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </li>
+                </ul>
             </nav>
         </header>
         <main>
@@ -25,23 +38,26 @@
                 <div id="contenedor-texto-vida">
                     <p id="origen_cultural" data-es="Has nacido en un país en desarrollo." data-en="You were born in a developing country.">Has nacido en un país en desarrollo.</p>
                     <p id="idioma" data-es="Estás aprendiendo el idioma." data-en="You are learning the language.">Estás aprendiendo el idioma.</p>
-                    <p id="religion" data-es="Tu religión es minoritaria." data-en="Your religion is a minority.">Tu religión es minoritaria.</p>
-                    <p id="etnia" data-es="Tienes riesgo de sufrir racismo por tu etnia." data-en="You are at risk of suffering racism due to your ethnicity.">Tienes riesgo de sufrir racismo por tu etnia.</p>
-                    <p id="sexo_genero" data-es="No tienes limitación por tu género." data-en="You have no limitation due to your gender.">No tienes limitación por tu género.</p>
-                    <p id="situacion_administrativa" data-es="Tus papeles están en trámite." data-en="Your paperwork is in process.">Tus papeles están en trámite.</p>
+                    <p id="religion" data-es="Tu religión es minoritaria." data-en="Your religion is a minority religion.">Tu religión es minoritaria.</p>
+                    <p id="etnia" data-es="Tienes riesgo de sufrir racismo por tu etnia." data-en="You are at risk of experiencing racism because of your ethnicity.">Tienes riesgo de sufrir racismo por tu etnia.</p>
+                    <p id="sexo_genero" data-es="No tienes limitación por tu género." data-en="Your gender does not limit you.">No tienes limitación por tu género.</p>
+                    <p id="situacion_administrativa" data-es="Tus papeles están en trámite." data-en="Your documents are being processed.">Tus papeles están en trámite.</p>
                 </div>
                 <div id="contenedor-imagen-camino">
                     <img src="./images/camino.png" alt="Imagen camino"/>
                 </div>
             </section>
             <section id="section-descripcion">
-                <h2 data-es="&quot;Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema.&quot;" data-en="&quot;Some doors will open for you with effort, others will be closed by the system.&quot;">"Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema."</h2>
+                <h2 data-es="Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema." data-en="Some doors will open for you with effort; others will be closed by the system.">Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema.</h2>
                 <button data-es="COMENZAR" data-en="START">COMENZAR</button>
             </section>
         </main>
         <footer>
 
         </footer>
-        <script src="script.js" type="module"></script>
+        <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
+        <script src="./Script/traduccion.js"></script>
+        <script src="./Script/lente.js"></script>
     </body>
 </html>
+

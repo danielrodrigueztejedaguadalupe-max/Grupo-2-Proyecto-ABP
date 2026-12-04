@@ -81,3 +81,58 @@ main{
     margin: 0;
     padding: 0;
 }
+
+.header-menu{
+    position: relative;
+}
+
+.boton-menu{
+    position: absolute;
+    z-index: 2;
+    top: 5px;
+    left: 15px;
+    color: var(--rojo-oscuro);
+    background: none;
+    border: 0;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.boton-menu[aria-expanded="true"]{
+    color: var(--beige-claro);
+}
+
+#nav-principal:not([hidden]){
+    box-sizing: border-box;
+    height: 80px;
+    padding: 15px 15px 15px 60px;
+    background-color: var(--rojo-oscuro);
+}
+
+#nav-principal ul{
+    display: flex;
+    gap: 15px;
+}
+
+#nav-principal ul li{
+    flex-basis: auto;
+    list-style: none;
+    padding: 10px;
+    border-radius: 4px;
+    align-content: center;
+    font-weight: bolder;
+    color: var(--rojo-oscuro);
+    background-color: var(--beige-claro);
+}
+
+#nav-principal ul li button{
+    font-size: 1rem;
+    border: none;
+    font-weight: bold;
+    background: transparent;
+    font-family: inherit;
+}
+
+#nav-principal ul li:nth-last-child(3){
+    margin-left: auto;
+}
