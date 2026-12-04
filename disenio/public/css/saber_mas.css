@@ -138,22 +138,22 @@ aside a:hover{
     justify-content: center;
 }
 
-.ul-chulo {
+.ul-svg {
     list-style: none;
     padding: 0;
 }
-.ul-chulo li {
+.ul-svg li {
     display: flex;
     gap: 12px;
     margin-bottom: 16px;
     flex-wrap: wrap;
 }
-.ul-chulo p{
+.ul-svg p{
     padding: 0;
     margin: 5px 0 5px 60px;
 }
 
-.ul-chulo li::before {
+.ul-svg li::before {
   content: "";
   flex-shrink: 0;
   width: 24px;
