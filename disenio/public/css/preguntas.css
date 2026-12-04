@@ -1,16 +1,5 @@
-.nav-cerrado {
-    position: absolute;
-    top: 20px;
-    left: 25px;
-}
-
-.nav-cerrado svg {
-    width: 55px;
-    height: 45px;
-    color: var(--rojo-oscuro);
-}
-
 main {
+    width: 90%;
     margin: 85px auto 40px;
     padding: 0;
 }
@@ -23,12 +12,10 @@ main {
 }
 
 #section-progreso h1 {
-    color: var(--rojo-oscuro);
     font-size: 2.5rem;
 }
 
 #section-progreso h2 {
-    color: var(--rojo-oscuro);
     font-size: 2.5rem;
 }
 
@@ -94,17 +81,17 @@ main {
 }
 
 .bloqueada {
-    background-color: #D0D2D3;
-    color: #606060;
+    background-color: var(--gris-claro);;
+    color: var(--gris-oscuro);
 }
 
 .bloqueada svg {
     position: absolute;
-    width: 35px;
-    height: 45px;
-    top: -23px;
-    left: 15px;
-    fill: var(--gris-claro);
+    width: 24px;
+    height: 34px;
+    top: 5px;
+    left: 10px;
+    color: var(--gris);
 }
 
 .seleccionable {

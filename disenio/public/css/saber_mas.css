@@ -1,134 +1,132 @@
-.principal{
+.principal {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 50px;
     padding-bottom: 50px;
 }
+
 header {
     width: 100%;
     position: sticky;
     top: 0;
     z-index: 10;
 }
-nav{
-    height: 50px;
-    background-color: var(--rojo-oscuro);
-    padding: 15px;
-}
-nav ul{
-    display: flex;
-    gap: 15px;
-}
-nav ul li{
-    flex-basis: auto;
-    list-style: none;
-    padding: 10px;
-    border-radius: 4px;
-    align-content: center;
-    font-weight: bolder;
-    color: var(--rojo-oscuro);
-    background-color: var(--beige-claro);
-}
-nav ul li:nth-last-child(3){
-    margin: 0 0 0 auto;
-}
 
-main{
-    width:800px;
+main {
+    width: 60%;
     padding: 0 50px;
 }
 
-section{
+section {
     width: 100%;
     justify-self: center;
-    clear:both;
+    clear: both;
 }
-section p{
+
+section p {
     margin: 50px;
 }
-section ul{
+
+section ul {
     margin: 50px 80px;
     font-weight: bold;
     line-height: 2em;
 }
-.cajita-enfasis-informativa{
+
+.cajita-enfasis-informativa {
     color: var(--marron-oscuro);
     background-color: var(--beige-oscuro);
     border-radius: 4px;
     padding: 5px;
     position: relative;
 }
-.cajita-enfasis-informativa svg{
+
+.cajita-enfasis-informativa svg {
     transform: scale(1.2);
     position: absolute;
     top: 20px;
     right: 20px;
     color: var(--marron-oscuro);
 }
-.cajita-enfasis-informativa svg:hover{
+
+.cajita-enfasis-informativa svg:hover {
     transform: scale(1.5);
     transition: 0.5s;
 }
-.div-imagen-sections{
+
+.cajita-enfasis-informativa b{
+    font-size: 1.5rem;
+}
+
+.div-imagen-sections {
     margin: 30px auto 0 auto;
     width: 500px;
     height: 500px;
 }
-.div-imagen-sections img{
+
+.div-imagen-sections img {
     width: 100%;
 }
 
-aside{
-    position:sticky;
-    top:130px; 
-    align-self: flex-start; /* Para que el alto se ajuste al contenido */
+aside {
+    position: sticky;
+    top: 130px; 
+    align-self: flex-start;
     justify-self: center;
-    width: 350px;
-    padding: 0 50px;
+    width: 400px;
 }
-aside h2{
+
+aside h2 {
     margin-top: 20px;
     color: var(--negro);
 }
-aside ul{
+
+aside ul {
     margin: 20px 50px;
-    display:flex;
+    display: flex;
     flex-direction: column;
     justify-content: space-evenly;
     gap: 20px;
 }
-aside a{
+
+aside a {
     transition: 1s;
     text-decoration: none;
     color: var(--gris-oscuro);
 }
-aside a:hover{
+
+aside hr{
+    width: 90%;
+}
+
+aside a:hover {
     transition: 0.5s;
     margin-left: 20px;
     color: var(--negro);
 }
 
-
 .ol-chulo {
     margin: 50px;
-    list-style: none;          /* quita números por defecto */
+    list-style: none;
     padding: 0;
-    counter-reset: item;       /* inicia el contador */
+    counter-reset: item;
 }
+
 .ol-chulo li {
-    counter-increment: item;   /* suma 1 por cada li */
+    counter-increment: item;
     display: flex;
     gap: 16px;                 
     margin-bottom: 24px;
     line-height: 1.6;
 }
-.ol-chulo li::before { /* before es para insertar contenido propio antes de que la página carge el por defecto */
-    content: counter(item);    /* muestra el número del contador */
-    flex-shrink: 0;            /* evita que el círculo se aplaste */
+
+.ol-chulo li::before {
+    content: counter(item);
+    flex-shrink: 0;
     width: 28px;
     height: 28px;
-    border-radius: 50%;        /* lo hace circular */
+    border-radius: 50%;
     background-color: var(--rojo-claro);
     color: var(--blanco);
     font-size: 14px;
@@ -142,71 +140,76 @@ aside a:hover{
     list-style: none;
     padding: 0;
 }
+
 .ul-svg li {
     display: flex;
     gap: 12px;
     margin-bottom: 16px;
     flex-wrap: wrap;
+    align-items: center;
 }
-.ul-svg p{
+
+.ul-svg p {
     padding: 0;
     margin: 5px 0 5px 60px;
 }
 
-.ul-svg li::before {
-  content: "";
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  background-color: var(--rojo-claro);
-  -webkit-mask: url("../../icons/spline.svg#icon-right-arrow") center / contain no-repeat;
-          mask: url("../../icons/spline.svg#icon-right-arrow") center / contain no-repeat;
+.ul-svg svg{
+    content: "";
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: var(--rojo-claro);
+    display: inline-block;
 }
 
-.tarjeta{
+.tarjeta {
     transition: 1s;
-    width: 750px;
+    padding: 20px;
     background-color: var(--beige-claro);
     border-radius: 10px;
-    height: 200px;
-    padding: 10px;
-    margin: 30px 0 30px 30px;
+    margin: 30px;
     display: flex;
     gap: 20px;
     align-items: center;
     color: var(--negro);
 }
-.tarjeta:hover{
+
+.tarjeta:hover {
     margin: 30px 0 30px 60px;
     transition: 1s;
 }
-.div-img-tarjeta{
+
+.div-img-tarjeta {
     width: 200px;
     height: 200px;
     flex-shrink: 0;
     align-content: center;
 }
-.div-img-tarjeta img{
+
+.div-img-tarjeta img {
     width: 100%;
-    object-fit: cover; /* Evita que la imagen se deforme */
+    object-fit: cover;
     border-radius: 6px;
 }
-.div-datos-tarjeta{
+
+.div-datos-tarjeta {
     flex: 1;
 }
-.div-datos-tarjeta h3{
+
+.div-datos-tarjeta h3 {
     margin: 0 0 20px 0;
     justify-self: center;
 }
-.div-datos-tarjeta p{
+
+.div-datos-tarjeta p {
     margin: 10px 0;
 }
 
-footer{
-    height: 50px;
-    width: 1100px;
-    padding: 50px 400px;
-    justify-content: center;
+footer {
+    width: 100%;
+    padding: 30px;
+    text-align: center;
     background-color: var(--rojo-oscuro);
     color: var(--blanco);
     font-style: italic;

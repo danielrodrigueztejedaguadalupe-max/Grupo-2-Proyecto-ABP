@@ -1,12 +1,12 @@
-main{
+main {
     padding: 25px 80px;
     display: flex;
-    height: 90vh;
+    height: 100vh;
     flex-direction: column;
     justify-content: space-between;
 }
 
-#section-titulo{
+#section-titulo {
     color: var(--rojo-oscuro);
     align-content: center;
     display: flex;
@@ -14,11 +14,17 @@ main{
     align-items: center;
 }
 
-#section-titulo > *{
+#section-titulo > * {
     display: inline-block;
 }
 
-#section-vida{
+#section-titulo h1 {
+    font-size: 4rem;
+    margin: 0;
+    padding: 0;
+}
+
+#section-vida {
     color: var(--rojo-oscuro);
     background-color: var(--beige-claro);
     border-radius: 4px;
@@ -27,36 +33,38 @@ main{
     justify-content: space-between;
 }
 
-#section-vida > *{
+#section-vida > * {
     display: inline-block;
 }
 
-#contenedor-texto-vida{
+#contenedor-texto-vida {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
-#contenedor-texto-vida p{
+#contenedor-texto-vida p {
     font-size: 2rem;
     font-weight: bold;
 }
 
-#section-descripcion{
+#section-descripcion {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-#section-descripcion > *{
+#section-descripcion > * {
     display: inline;
 }
 
-#section-descripcion h2{
+#section-descripcion h2 {
     color: var(--negro);
+    font-style: italic;
+    font-size: 1.7rem;
 }
 
-#section-descripcion button{
+#section-descripcion button {
     color: var(--beige-claro);
     font-weight: bold;
     font-size: 3em;
@@ -67,17 +75,11 @@ main{
     animation: latido 4.2s ease-in-out infinite;
 }
 
-#contenedor-imagen-dado{
+#contenedor-imagen-dado {
     width: 70px;
 }
 
-#contenedor-imagen-dado img{
+#contenedor-imagen-dado img {
     width: 100%;
     height: auto;
-}
-
-#section-titulo h1{
-    font-size: 4rem;
-    margin: 0;
-    padding: 0;
 }
