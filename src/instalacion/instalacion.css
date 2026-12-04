@@ -1,0 +1,72 @@
+body{
+    align-items: center;
+}
+h3{
+    justify-self: center;
+}
+h3,label{
+    color: var(--rojo-oscuro);
+}
+form{
+    width: 1000px;
+    margin: 0 auto;
+    background-color: var(--beige-claro);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: -8px 13px 5px var(--marron-oscuro);
+}
+.campo{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 20px;
+}
+.campo label{
+    align-content: center;
+    font-weight: bold;
+}
+.campo input{
+    height: 10px;
+    background-color: var(--blanco);
+    width: 80%;
+    padding: 15px 20px;
+    align-self: center;
+    border-color: var(--marron-oscuro);
+    border-radius: 5px;
+}
+select{
+    width: 80%;
+    padding: 15px 20px;
+    box-sizing: content-box;
+    border-color: var(--marron-oscuro);
+    border-radius: 5px;
+}
+select:hover{
+    cursor:grab;
+}
+input[type="submit"]{
+    justify-self: center;
+    align-self: center;
+    margin-top: 25px;
+    padding: 10px;
+    height: 50px;
+    width: 80px;
+    border: 2px solid var(--marron-oscuro);
+    border-radius: 5px;
+    background-image: linear-gradient(to bottom right, var(--beige-oscuro), var(--beige-claro));
+}
+input[type="submit"]:hover{
+    transition: 0.5s;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-image: linear-gradient(to bottom right, var(--beige-claro), var(--blanco));
+    cursor:grab;
+}
+#imagen-dado{
+    margin: 50px 0;
+    width: 200px;
+    height: 200px;
+    justify-self: center;
+}
+#imagen-dado img{
+    width: 100%;
+}
