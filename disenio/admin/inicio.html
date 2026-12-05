@@ -13,16 +13,16 @@
             <nav>
                 <ul>
                     <li class="activo">
-                        Inicio
+                        <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
                     </li>
                     <li>
-                        Gestión contenido
+                        <a href="./listar_etapas.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
                     </li>
                     <li>
-                        Info
+                        <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
                     <li>
-                        Cerrar Sesión
+                        <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
                     </li>
                 </ul>
             </nav>
@@ -31,19 +31,23 @@
             <section id="section-advertencias-inicio">
 
                 <div class="advertencia-mensaje">
+                    <svg class="icono"><use href="../icons/spline.svg#icon-warning"></use></svg>
                     <p>Queda contenido por traducir</p>
                     <button>Completar traducción</button>
                 </div>
 
                 <div class="advertencia-mensaje">
+                    <svg class="icono"><use href="../icons/spline.svg#icon-warning"></use></svg>
                     <p>Inserción fallida en la tabla ...</p>
                 </div>
 
                 <div class="advertencia-mensaje">
+                    <svg class="icono"><use href="../icons/spline.svg#icon-warning"></use></svg>
                     <p>Error crítico: Tabla ... no encontrada</p>
                 </div>
 
                 <div class="advertencia-mensaje">
+                    <svg class="icono"><use href="../icons/spline.svg#icon-warning"></use></svg>
                     <p>Hay respuestas a las que les queda contenido por definir</p>
                 </div>
 
@@ -54,7 +58,7 @@
                 <span class="texto-produccion">En producción</span>
 
                 <span class="interruptor">
-                    <span class="circulo"></span>
+                    <svg class="icono"><use href="../icons/spline.svg#icon-circle"></use></svg>
                     <span class="estado">OFF</span>
                 </span>
             </button>
