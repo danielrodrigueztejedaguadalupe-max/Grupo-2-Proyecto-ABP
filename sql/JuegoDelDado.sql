@@ -41,7 +41,7 @@ CREATE TABLE estados (
     idCategoria TINYINT UNSIGNED NOT NULL,
     CONSTRAINT pk_id_estados PRIMARY KEY (id),
     CONSTRAINT fk_id_categoria FOREIGN KEY (idCategoria) REFERENCES categorias (id)
-    ON UPDATE CASCADE /*Por defecto on delete restrict*/
+    ON DELETE RESTRICT ON UPDATE CASCADE 
 );
 
 CREATE TABLE barreras (
