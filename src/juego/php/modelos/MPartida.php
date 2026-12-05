@@ -1,5 +1,5 @@
 <?php
-    require_once 'Datos/conexion.php';
+    require_once 'conexion.php';
 
     class MPartida extends Conexion {
 

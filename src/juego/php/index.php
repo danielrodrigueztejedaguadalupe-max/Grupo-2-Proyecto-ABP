@@ -1,11 +1,6 @@
 <?php
     session_start();
 
-    define('SERVIDOR', 'localhost');
-    define('BBDD', 'JuegoDelDado');
-    define('USUARIO', 'root');
-    define('PASSWORD', '');
-
     require_once 'Controladores/CPartida.php';
 
     $controlador = new CPartida();
