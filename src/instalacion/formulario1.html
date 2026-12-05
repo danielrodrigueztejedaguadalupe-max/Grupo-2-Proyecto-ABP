@@ -8,13 +8,14 @@
   <title>Configuración de la base de datos</title>
 </head>
 <body>
-  <div id="imagen-dado">
-    <img src="../../disenio/MOCKUP_PROYECTO_ABP_GRUPO_2/public/images/dado.png">
-  </div>
-  <form action="index.php" method="post">
-    <h3>INSTALACIÓN DE LA APLICACIÓN DADO DE LA VIDA</h3>
-    <div class="campo">
-      <label for="bd">Nombre de la base de datos</label>
+<form action="index.php" method="post">
+  <?php if ($error != '') { ?>
+    <p class="error"><?php echo $error; ?></p>
+  <?php } ?>
+
+  <div class="campo">
+    <label for="bd">Nombre de la base de datos</label>
+    <div class="contenido">
       <input type="text" id="bd" name="bd" placeholder="wordpress" value="<?= DB_NAME ?>">
       <p class="ayuda">El nombre de la base de datos que quieres usar en el juego del dado.</p>
     </div>

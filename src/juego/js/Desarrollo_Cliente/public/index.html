@@ -38,8 +38,7 @@
             </section>
             <section id="section-partida">
                 <p data-es="Nombre de la partida:" data-en="Name of game:">Nombre de la partida:</p>
-                <input type="text" id="input-nombre-partida" placeholder="Ejemplo: Rubi" data-es-placeholder="Ejemplo: Rubi" data-en-placeholder="Example: Rubi"/>
-                <a href="./vida_generada.html"><button data-es="LANZAR EL DADO" data-en="Roll the dice">LANZAR EL DADO</button></a>
+                <input type="text" id="input-nombre-partida" maxlength="30" placeholder="Ejemplo: Rubi" data-es-placeholder="Ejemplo: Rubi" data-en-placeholder="Example: Rubi"/>                <a href="./vida_generada.html"><button data-es="LANZAR EL DADO" data-en="Roll the dice">LANZAR EL DADO</button></a>
             </section>
             <section id="section-mensaje">
                 <div class="contenedor-mensaje-informativo">
@@ -59,6 +58,7 @@
         </footer>
         <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
         <script src="./Script/traduccion.js"></script>
+        <script type="module" src="./Script/censura.js"></script>
         <script src="./Script/lente.js"></script>
     </body>
 </html>

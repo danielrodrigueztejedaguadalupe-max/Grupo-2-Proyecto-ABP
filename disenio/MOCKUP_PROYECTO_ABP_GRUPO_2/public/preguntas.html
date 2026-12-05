@@ -1,68 +1,69 @@
+
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
-        <title>EL DADO</title>
-        <link href="./styles/index.css" rel="stylesheet"/>
-        <link href="./styles/preguntas.css" rel="stylesheet"/>
-    </head>
-    <body>
-        <header>
-            <nav class="nav-cerrado">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text-align-justify preview-icon"><path d="M3 5h18"/><path d="M3 12h18"/><path d="M3 19h18"/></svg>
-            </nav>
-        </header>
-        <main>
-            <section id="section-progreso">
-                <h1>ETAPA 1 · INFANCIA / EDUCACIÓN</h1>
-                <h2>Decide tu camino</h2>
-                <svg><!-- Supongo que será una forma geométrica compleja que va creciendo -->
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+    <title>EL DADO</title>
+    <link href="./styles/index.css" rel="stylesheet"/>
+    <link href="./styles/preguntas.css" rel="stylesheet"/>
+</head>
+<body>
+    <header>
+        <nav class="nav-cerrado">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"> <path d="M3 5h18M3 12h18M3 19h18"/> </svg>
+        </nav>
+    </header>
 
-                </svg>
-                <p>Volver</p>
-            </section>
-            <section id="section-pregunta">
-                <h1><i>"Quiero conocer a mis compañeros de clase"</i></h1>
-            </section>
-            <section id="section-respuestas">
-                <div>
-                    <svg>
+    <main>
+        <section id="section-progreso">
+            <h1>ETAPA 1 · INFANCIA / EDUCACIÓN</h1>
+            <h2>Decide tu camino</h2>
 
-                    </svg>
-                    <p>Invitarlos a mi cumpleaños en casa</p>
-                </div>
-                <div>
-                    <svg>
+            <div class="barra-progreso">
+                <div></div>
+            </div>
 
-                    </svg>
-                    <p>Presentarme en voz alta ante toda la clase</p>
-                </div>
-                <div>
-                    <svg>
+            <a href="./vida_generada.html" id="volver">← Volver</a>
+        </section>
 
-                    </svg>
-                    <p>Unirme al juego del recreo al que juegan los demás</p>
-                </div>
-                <div>
-                    <svg>
+        <section id="section-pregunta">
+            <h1>"Quiero conocer a mis compañeros de clase"</h1>
+        </section>
 
-                    </svg>
-                    <p>Pedir a la profesora una dinámica de presentación por grupos</p>
-                </div>
-            </section>
-            <section id="section-informativo-confirmar">
-                <div>
-                    <p>*Mensaje genérico motivo bloqueo* etnia| Valor bloqueo: con_riesgo</p>
-                </div>
-                <button>
-                    <p>CONFIRMAR</p>
-                </button>
-            </section>
-        </main>
-        <footer>
+        <section id="section-respuestas">
 
-        </footer>
-    </body>
+            <div class="respuesta bloqueada">
+                <svg class="icono"><use href="../../icons/spline.svg#icon-lock"></use></svg>
+                <p>Invitarlos a mi cumpleaños en casa</p>
+            </div>
+
+            <div class="respuesta bloqueada">
+                <svg class="icono"><use href="../../icons/spline.svg#icon-lock"></use></svg>
+                <p>Presentarme en voz alta ante toda la clase</p>
+            </div>
+
+            <div class="respuesta bloqueada">
+                <svg class="icono"><use href="../../icons/spline.svg#icon-lock"></use></svg>
+                <p>Unirme al juego del recreo al que juegan los demás</p>
+            </div>
+
+            <div class="respuesta seleccionable">
+                <p>Pedir a la profesora una dinámica de presentación por grupos</p>
+            </div>
+
+        </section>
+
+        <section id="section-informativo-confirmar">
+            <div>
+                <p><strong>*Mensaje genérico motivo bloqueo*</strong> etnia | Valor bloqueo: con_riesgo</p>
+            </div>
+
+            <button type="button" id="boton-confirmar">
+                CONFIRMAR
+            </button>
+        </section>
+    </main>
+</body>
 </html>
