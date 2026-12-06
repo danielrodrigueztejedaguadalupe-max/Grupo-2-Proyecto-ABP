@@ -1,6 +1,4 @@
 <?php
-    session_start();
-
     require_once 'Controladores/CPartida.php';
 
     $controlador = new CPartida();
@@ -9,12 +7,13 @@
         $accion = $_GET['accion'];
         $datos = $controlador->$accion();
     } else {
+
         $datos = [
             'ok' => false,
             'mensaje' => 'Acción no válida'
         ];
     }
-
+    
     echo json_encode($datos);
 ?>
 

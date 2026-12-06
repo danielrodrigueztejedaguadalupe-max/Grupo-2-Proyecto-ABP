@@ -2,14 +2,33 @@
     require_once 'Modelos/MPartida.php';
 
     class CPartida {
-        public function progreso(){
-            if(empty($_SESSION['vida'])){
+        // Devuelve todas las categorías con sus estados, para que el cliente pueda lanzar el dado
+        public function traerEstados(){
+            $modelo = new MPartida();
+            $categorias = $modelo->obtenerCategorias();
+
+            if(empty($categorias)){
                 return [
                     'ok' => false,
-                    'mensaje' => 'Primero hay que lanzar el dado'
+                    'mensaje' => 'No hay datos en la base de datos'
                 ];
             }
 
+            // Mete los estados dentro de su categoría
+            foreach($categorias as $i => $categoria){
+                $categorias[$i]['estados'] = $modelo->obtenerEstadosCategoria($categoria['id']);
+            }
+
+            return [
+                'ok' => true,
+                'categorias' => $categorias
+            ];
+        }
+
+        // Devuelve la etapa con sus preguntas, sus respuestas y los requerimientos de cada respuesta
+        // El cliente es el que decide qué respuestas están bloqueadas con la vida que le ha salido en el dado
+        public function progreso(){
+            // La etapa llega por la URL (?idEtapa=...)
             if(empty($_GET['idEtapa'])){
                 return [
                     'ok' => false,
@@ -18,7 +37,6 @@
             }
 
             $idEtapa = $_GET['idEtapa'];
-            $vida = $_SESSION['vida'];
 
             $modelo = new MPartida();
             $etapa = $modelo->obtenerEtapa($idEtapa);
@@ -30,58 +48,17 @@
                 ];
             }
 
-            $idsVida = [];
-            foreach($vida as $estado){
-                $idsVida[] = $estado['idEstado'];
-            }
-
             $preguntas = $modelo->obtenerPreguntas($idEtapa);
-            $cRespBloq = 0;
-            $cPregBloq = 0;
 
             foreach($preguntas as $i => $pregunta){
                 $respuestas = $modelo->obtenerRespuestas($pregunta['id']);
-                $bloqueadasPregunta = 0;
 
+                // Mete en cada respuesta los estados que hacen falta para poder elegirla
                 foreach($respuestas as $j => $respuesta){
-                    $requerimientos = $modelo->obtenerRequerimientos($pregunta['id'], $respuesta['numRespuesta']);
-
-                    $bloqueada = false;
-
-                    if(!empty($requerimientos)){
-                        $bloqueada = true;
-
-                        foreach($requerimientos as $requerimiento){
-                            if(in_array($requerimiento['idEstado'], $idsVida)){
-                                $bloqueada = false;
-                            }
-                        }
-                    }
-
-                    $respuestas[$j]['bloqueada'] = $bloqueada;
-                    $respuestas[$j]['categoriaBloqueo'] = null;
-                    $respuestas[$j]['valorBloqueo'] = null;
-
-                    if($bloqueada){
-                        $bloqueadasPregunta++;
-
-                        foreach($vida as $estado){
-                            if($estado['idCategoria'] == $requerimientos[0]['idCategoria']){
-                                $respuestas[$j]['categoriaBloqueo'] = $estado['categoria'];
-                                $respuestas[$j]['valorBloqueo'] = $estado['codigo'];
-                            }
-                        }
-                    } else {
-                        $respuestas[$j]['barrera'] = null;
-                    }
+                    $respuestas[$j]['requerimientos'] = $modelo->obtenerRequerimientos($pregunta['id'], $respuesta['numRespuesta']);
                 }
 
-                $cRespBloq = $cRespBloq + $bloqueadasPregunta;
-
-                if($bloqueadasPregunta > 0){
-                    $cPregBloq++;
-                }
-
+                // Mete las respuestas dentro de su pregunta
                 $preguntas[$i]['respuestas'] = $respuestas;
             }
 
@@ -89,12 +66,11 @@
                 'ok' => true,
                 'etapa' => $etapa,
                 'totalEtapas' => $modelo->contarEtapas(),
-                'preguntas' => $preguntas,
-                'cRespBloq' => $cRespBloq,
-                'cPregBloq' => $cPregBloq
+                'preguntas' => $preguntas
             ];
         }
 
+        // Dice si el juego está disponible según PRODUCCION en configuracion.php
         public function comprobarJuego(){
             if(PRODUCCION){
                 return [
