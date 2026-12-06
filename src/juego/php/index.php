@@ -15,5 +15,6 @@
         ];
     }
 
-    require_once 'Vistas/'.$controlador->vista.'.php';
+    echo json_encode($datos);
 ?>
+

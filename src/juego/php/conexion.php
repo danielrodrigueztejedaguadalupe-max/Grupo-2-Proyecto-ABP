@@ -1,8 +1,5 @@
 <?php
-    define('SERVIDOR', 'localhost');
-    define('BBDD', 'JuegoDelDado');
-    define('USUARIO', 'root');
-    define('PASSWORD', '');
+    require_once 'configuracion.php';
 
     class Conexion {
 
