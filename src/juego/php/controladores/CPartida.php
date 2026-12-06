@@ -2,43 +2,6 @@
     require_once 'Modelos/MPartida.php';
 
     class CPartida {
-        public function lanzarDado(){
-            $modelo = new MPartida();
-            $categorias = $modelo->obtenerCategorias();
-
-            if(empty($categorias)){
-                return [
-                    'ok' => false,
-                    'mensaje' => 'No hay datos en la base de datos'
-                ];
-            }
-
-            $vida = [];
-
-            foreach($categorias as $categoria){
-                $estados = $modelo->obtenerEstadosCategoria($categoria['id']);
-
-                if(!empty($estados)){
-                    $posicion = rand(0, count($estados) - 1);
-                    $estado = $estados[$posicion];
-
-                    $vida[] = [
-                        'idEstado' => $estado['id'],
-                        'codigo' => $estado['codigo'],
-                        'idCategoria' => $categoria['id'],
-                        'categoria' => $categoria['codigo']
-                    ];
-                }
-            }
-
-            $_SESSION['vida'] = $vida;
-
-            return [
-                'ok' => true,
-                'vida' => $vida
-            ];
-        }
-
         public function progreso(){
             if(empty($_SESSION['vida'])){
                 return [
@@ -129,6 +92,19 @@
                 'preguntas' => $preguntas,
                 'cRespBloq' => $cRespBloq,
                 'cPregBloq' => $cPregBloq
+            ];
+        }
+
+        public function comprobarJuego(){
+            if(PRODUCCION){
+                return [
+                    'ok' => true
+                ];
+            }
+
+            return [
+                'ok' => false,
+                'mensaje' => 'El juego no está disponible'
             ];
         }
     }

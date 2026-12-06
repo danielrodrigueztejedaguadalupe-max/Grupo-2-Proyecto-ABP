@@ -1,4 +1,5 @@
 <?php
+    define('PRODUCCION', true);
     define('SERVIDOR', 'localhost');
     define('BBDD', 'JuegoDelDado');
     define('USUARIO', '');
