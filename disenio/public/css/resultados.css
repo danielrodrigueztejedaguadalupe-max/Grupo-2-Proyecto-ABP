@@ -1,0 +1,19 @@
+main{
+    padding: 50px 80px;
+}
+.boton-lanzar-dado{
+    display:flex;
+    justify-content: space-evenly;
+    padding: 10px;
+    border: 0;
+    width: 200px;
+    border-radius: 4px;
+    color: var(--beige-claro);
+    background-color: var(--rojo-oscuro);
+}
+.boton-lanzar-dado a{
+    align-content: center;
+}
+.boton-lanzar-dado a:hover{
+    cursor: grab;
+}
