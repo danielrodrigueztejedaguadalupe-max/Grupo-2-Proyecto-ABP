@@ -82,9 +82,10 @@ nav ul li {
     font-weight: bolder;
     color: var(--rojo-oscuro);
     background-color: var(--beige-claro);
+    height: 45px;
 }
 
-nav ul li button, .nav-cerrado{
+nav ul li button, .nav-cerrado, button{
     font-size: 1rem;
     border: none;
     font-weight: bold;
