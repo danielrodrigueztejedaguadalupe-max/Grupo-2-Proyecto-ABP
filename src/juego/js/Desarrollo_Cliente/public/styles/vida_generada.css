@@ -136,3 +136,9 @@ main{
 #nav-principal ul li:nth-last-child(3){
     margin-left: auto;
 }
+
+/* Cuando el JS oculta algo con el atributo hidden (por ejemplo el botón COMENZAR
+   si el juego no está disponible), que se oculte aunque otra regla le ponga display */
+[hidden]{
+    display: none !important;
+}

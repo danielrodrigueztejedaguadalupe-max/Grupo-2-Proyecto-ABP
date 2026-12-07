@@ -1,20 +1,3 @@
-/*COPIADO PARA AUTOCOMPLETADO - POSTERIORMENTE SE BORRA PORQUE ESTÁ EN INDEX.CSS*/
-:root{
-    --rojo-oscuro: #770101;
-    --rojo-claro: #C1111E;
-    --beige-claro:  #FFEFD5;
-    --beige-oscuro: #FFD5AA;
-    --marron-claro: #B0644C;
-    --marron-oscuro: #683e31;
-    --gris-claro: #EEEEEE;
-    --gris: #ACB5B5;
-    --gris-oscuro: #545454;
-    --blanco: white;
-    --negro: black;
-    --azul-claro: #669BBB;
-    --azul-oscuro: #012F49;
-}
-
 header{
     text-align: center;
     padding: 50px;
@@ -38,20 +21,19 @@ footer{
     padding: 50px;
 }
 
-#section-inicio-sesion form{
+#section-inicio-sesion div{
     display: flex;
     flex-direction: column;
 
 }
 
-#section-inicio-sesion form label{
+#section-inicio-sesion div label{
     color: var(--rojo-oscuro);
     font-weight: bolder;
     font-size: 2rem;
 }
 
 #section-inicio-sesion input{
-    box-sizing: content-box;
     color: var(--rojo-oscuro);
     font-weight: bold;
     font-size: 1em;
@@ -99,7 +81,7 @@ footer{
     font-size: 1.4rem;
     text-align: center;
     border-radius: 4px;
-    border: none;
+    border: 4px solid transparent;
     background-color: var(--beige-oscuro);
     color: var(--marron-oscuro);
 }

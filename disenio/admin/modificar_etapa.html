@@ -13,16 +13,16 @@
             <nav>
                 <ul>
                     <li>
-                        <button id="boton-inicio">Inicio</button>
+                        <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
                     </li>
                     <li class="activo">
-                        <button id="boton-gestion-contenido">Gestión contenido</button>
+                        <a href="./modificar_etapa.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
                     </li>
                     <li>
-                        <button id="boton-info">Info</button>
+                        <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
                     <li>
-                        <button id="boton-cerrar-sesion">Cerrar Sesión</button>
+                        <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
                     </li>
                 </ul>
             </nav>
@@ -30,12 +30,7 @@
         <main>
             <div id="cabecera-modificar-etapa">
                 <button id="boton-volver" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 12H4"/>
-                        <path d="M10 6l-6 6 6 6"/>
-                    </svg>
-                    Volver
+                    <a href="./listar_etapas.html">← Volver</a>
                 </button>
                 <h1>MODIFICAR ETAPA</h1>
             </div>
@@ -52,14 +47,8 @@
                         <div class="fila-pregunta">
                             <p class="nombre-pregunta">Pregunta 1</p>
                             <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                            <button class="boton-eliminar" type="button">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                            </button>
-                            <button class="boton-desplegar desplegado" type="button">
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M6 3l15 9-15 9Z"/>
-                                </svg>
-                            </button>
+                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open"></use></svg></button>
                         </div>
 
                         <div class="lista-respuestas">
@@ -71,14 +60,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -89,14 +72,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -107,14 +84,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -125,14 +96,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar desplegado" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M6 3l15 9-15 9Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
                                 </div>
 
                                 <div class="filtros-respuesta">
@@ -165,14 +130,8 @@
                         <div class="fila-pregunta">
                             <p class="nombre-pregunta">Pregunta 2</p>
                             <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                            <button class="boton-eliminar" type="button">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                            </button>
-                            <button class="boton-desplegar desplegado" type="button">
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M6 3l15 9-15 9Z"/>
-                                </svg>
-                            </button>
+                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open"></use></svg></button>
                         </div>
 
                         <div class="lista-respuestas">
@@ -184,14 +143,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -202,14 +155,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -220,14 +167,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -238,14 +179,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar desplegado" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M6 3l15 9-15 9Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
                                 </div>
 
                                 <div class="filtros-respuesta">
@@ -278,14 +213,8 @@
                         <div class="fila-pregunta">
                             <p class="nombre-pregunta">Pregunta 3</p>
                             <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                            <button class="boton-eliminar" type="button">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                            </button>
-                            <button class="boton-desplegar desplegado" type="button">
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M6 3l15 9-15 9Z"/>
-                                </svg>
-                            </button>
+                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open"></use></svg></button>
                         </div>
 
                         <div class="lista-respuestas">
@@ -297,14 +226,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -315,14 +238,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -333,14 +250,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
 
@@ -351,14 +262,8 @@
                                     <select class="select-categoria">
                                         <option value="administrativas" selected>administrativas</option>
                                     </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar desplegado" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M6 3l15 9-15 9Z"/>
-                                        </svg>
-                                    </button>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
                                 </div>
 
                                 <div class="filtros-respuesta">
@@ -391,122 +296,11 @@
                         <div class="fila-pregunta">
                             <p class="nombre-pregunta">Pregunta 4</p>
                             <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                            <button class="boton-eliminar" type="button">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                            </button>
-                            <button class="boton-desplegar desplegado" type="button">
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M6 3l15 9-15 9Z"/>
-                                </svg>
-                            </button>
-                        </div>
-
-                        <div class="lista-respuestas">
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 1</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 2</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 3</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M3 6h18l-9 15Z"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 4</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-broom preview-icon"><path d="M13.5 10.5 22 2"/><path d="M14.734 13.841a2 2 0 00-.314-2.42L12.58 9.58a2 2 0 00-2.421-.314l-7.657 4.461A1 1 0 002.3 15.3l6.403 6.403a1 1 0 001.571-.204z"/><path d="m5 18 2-2"/><path d="m7.699 10.7 5.602 5.601"/></svg>
-                                    </button>
-                                    <button class="boton-desplegar desplegado" type="button">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M6 3l15 9-15 9Z"/>
-                                        </svg>
-                                    </button>
-                                </div>
-
-                                <div class="filtros-respuesta">
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Origen:</span>
-                                        <label><input type="checkbox" name="origen" value="desarrollado"/> Desarrollado</label>
-                                        <label><input type="checkbox" name="origen" value="en-desarrollo"/> En desarrollo</label>
-                                        <label><input type="checkbox" name="origen" value="tercer-mundo"/> Tercer mundo</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Religión:</span>
-                                        <label><input type="checkbox" name="religion" value="mayoritaria"/> Mayoritaria</label>
-                                        <label><input type="checkbox" name="religion" value="minoritaria"/> Minoritaria</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Idioma:</span>
-                                        <label><input type="checkbox" name="idioma" value="domina"/> Domina</label>
-                                        <label><input type="checkbox" name="idioma" value="aprendiendo"/> Aprendiendo</label>
-                                        <label><input type="checkbox" name="idioma" value="no-domina"/> No domina</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="mas-filtros">...</span>
-                                    </div>
-                                </div>
-                            </div>
-
+                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close"></use></svg></button>
                         </div>
                     </div>
-
-                    <button id="boton-anadir-pregunta" type="button">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 5v14M5 12h14"/>
-                        </svg>
-                    </button>
+                    <button id="boton-anadir-pregunta" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button>
                 </div>
             </section>
         </main>

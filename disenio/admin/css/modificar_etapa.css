@@ -1,18 +1,6 @@
-html {
-    width: 100%;
-    height: 100%;
-}
-
-body {
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
 main {
     flex: 1;
-    min-height: 0;
+    height: 80vh;
     display: flex;
     flex-direction: column;
     padding: 20px 40px 0;
@@ -29,9 +17,11 @@ main {
 }
 
 #cabecera-modificar-etapa h1 {
-    color: var(--rojo-oscuro);
-    font-size: 3.4rem;
+    flex-shrink: 0;
     text-align: center;
+    color: var(--rojo-oscuro);
+    font-size: 2.5rem;
+    margin: 20px;
 }
 
 #boton-volver {
@@ -45,7 +35,7 @@ main {
     background: transparent;
     border: none;
     color: var(--rojo-oscuro);
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     font-weight: bold;
     cursor: pointer;
 }
@@ -81,12 +71,12 @@ main {
 }
 
 #titulo-etapa .nombre-etapa {
-    font-size: 3rem;
+    font-size: 1.9rem;
     font-weight: bold;
 }
 
 #titulo-etapa .descripcion-etapa {
-    font-size: 2.2rem;
+    font-size: 1.8rem;
     font-weight: bold;
 }
 
@@ -116,26 +106,24 @@ main {
     border-radius: 10px;
 }
 
-/* ---------- PREGUNTA ---------- */
-
 .pregunta {
     flex-shrink: 0;
     background-color: var(--beige-oscuro);
     border-radius: 4px;
-    padding: 12px 18px 25px 20px;
+    padding: 15px;
     box-sizing: border-box;
 }
 
 .fila-pregunta {
     display: grid;
-    grid-template-columns: 230px 1fr 55px 55px;
+    grid-template-columns: 155px 1fr 55px 55px;
     align-items: center;
     gap: 12px;
 }
 
 .nombre-pregunta {
     color: var(--rojo-oscuro);
-    font-size: 2.6rem;
+    font-size: 1.6rem;
     font-weight: bold;
     white-space: nowrap;
 }
@@ -153,9 +141,7 @@ main {
     font-weight: bold;
 }
 
-.boton-eliminar,
-.boton-desplegar,
-.boton-limpiar {
+.boton-eliminar, .boton-desplegar, .boton-limpiar {
     height: 46px;
     border: none;
     border-radius: 4px;
@@ -185,13 +171,6 @@ main {
     height: 32px;
 }
 
-.boton-eliminar:hover,
-.boton-desplegar:hover,
-.boton-limpiar:hover,
-#boton-anadir-pregunta:hover {
-    filter: brightness(0.9);
-}
-
 .lista-respuestas {
     display: flex;
     flex-direction: column;
@@ -208,14 +187,14 @@ main {
 
 .fila-respuesta {
     display: grid;
-    grid-template-columns: 215px 1fr 210px 45px 50px;
+    grid-template-columns: auto 1fr auto 50px 50px;
     align-items: center;
     gap: 10px;
 }
 
 .nombre-respuesta {
     color: var(--rojo-oscuro);
-    font-size: 2.2rem;
+    font-size: 1.2rem;
     font-weight: bold;
     white-space: nowrap;
 }
@@ -229,7 +208,7 @@ main {
     background-color: var(--blanco);
     padding: 8px 14px;
     color: var(--rojo-oscuro);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: bold;
 }
 
@@ -239,7 +218,7 @@ main {
     border: none;
     border-radius: 4px;
     color: var(--rojo-oscuro);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: bold;
     padding: 0 20px 0 10px;
     cursor: pointer;
@@ -249,7 +228,7 @@ main {
 .boton-limpiar {
     height: 40px;
     background-color: var(--rosa-claro);
-    color: var(--gris-oscuro);
+    color: var(--rojo-oscuro);
 }
 
 .boton-limpiar svg {
@@ -276,7 +255,7 @@ main {
     display: flex;
     align-items: center;
     gap: 14px;
-    font-size: 1.2rem;
+    font-size: 1rem;
 }
 
 .etiqueta-filtro {
@@ -315,29 +294,21 @@ main {
 
 #boton-anadir-pregunta {
     flex-shrink: 0;
-    width: 70px;
-    height: 36px;
-    margin-top: 25px;
+    width: 75px;
+    height: 38px;
     background-color: var(--beige-oscuro);
     color: var(--rojo-oscuro);
     border: none;
     border-radius: 4px;
+    font-weight: bold;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    margin-top: 10px;
 }
-
-#boton-anadir-pregunta svg {
-    width: 24px;
-    height: 24px;
-}
-
 
 footer {
     position: static;
     flex-shrink: 0;
-    padding: 15px 50px;
+    padding: 15px 40px;
     display: flex;
     justify-content: flex-end;
 }
@@ -348,7 +319,7 @@ footer {
     border: none;
     border-radius: 4px;
     padding: 12px 18px;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     font-weight: bold;
     cursor: pointer;
 }
