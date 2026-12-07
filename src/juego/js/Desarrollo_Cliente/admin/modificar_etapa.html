@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>ADMINISTRACIÓN EL DADO</title>
+        <link href="./css/index.css" rel="stylesheet"/>
+        <link href="./css/modificar_etapa.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
+                    </li>
+                    <li class="activo">
+                        <a href="./modificar_etapa.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
+                    </li>
+                    <li>
+                        <a href="./info.html"><button id="boton-info">Info</button></a>
+                    </li>
+                    <li>
+                        <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <div id="cabecera-modificar-etapa">
+                <button id="boton-volver" type="button">
+                    <a href="./listar_etapas.html">← Volver</a>
+                </button>
+                <h1>MODIFICAR ETAPA</h1>
+            </div>
+
+            <section id="section-modificar-etapa">
+                <div id="titulo-etapa">
+                    <p class="nombre-etapa">Etapa 2</p>
+                    <p class="descripcion-etapa">JUVENTUD / TRÁMITES</p>
+                </div>
+
+                <div id="contenedor-preguntas">
+
+                    <div class="pregunta">
+                        <div class="fila-pregunta">
+                            <p class="nombre-pregunta">Pregunta 1</p>
+                            <div class="campo-traducible">
+                                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                            </div>
+                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-open"></use></svg></button>
+                        </div>
+
+                        <div class="lista-respuestas">
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 1</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 2</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 3</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 4</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-open-small"></use></svg></button>
+                                </div>
+
+                                <div class="filtros-respuesta">
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Origen:</span>
+                                        <label><input type="checkbox" name="origen" value="desarrollado"/> Desarrollado</label>
+                                        <label><input type="checkbox" name="origen" value="en-desarrollo"/> En desarrollo</label>
+                                        <label><input type="checkbox" name="origen" value="tercer-mundo"/> Tercer mundo</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Religión:</span>
+                                        <label><input type="checkbox" name="religion" value="mayoritaria"/> Mayoritaria</label>
+                                        <label><input type="checkbox" name="religion" value="minoritaria"/> Minoritaria</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Idioma:</span>
+                                        <label><input type="checkbox" name="idioma" value="domina"/> Domina</label>
+                                        <label><input type="checkbox" name="idioma" value="aprendiendo"/> Aprendiendo</label>
+                                        <label><input type="checkbox" name="idioma" value="no-domina"/> No domina</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="mas-filtros">...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="pregunta">
+                        <div class="fila-pregunta">
+                            <p class="nombre-pregunta">Pregunta 2</p>
+                            <div class="campo-traducible">
+                                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                            </div>
+                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-open"></use></svg></button>
+                        </div>
+
+                        <div class="lista-respuestas">
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 1</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 2</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 3</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 4</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-open-small"></use></svg></button>
+                                </div>
+
+                                <div class="filtros-respuesta">
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Origen:</span>
+                                        <label><input type="checkbox" name="origen" value="desarrollado"/> Desarrollado</label>
+                                        <label><input type="checkbox" name="origen" value="en-desarrollo"/> En desarrollo</label>
+                                        <label><input type="checkbox" name="origen" value="tercer-mundo"/> Tercer mundo</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Religión:</span>
+                                        <label><input type="checkbox" name="religion" value="mayoritaria"/> Mayoritaria</label>
+                                        <label><input type="checkbox" name="religion" value="minoritaria"/> Minoritaria</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Idioma:</span>
+                                        <label><input type="checkbox" name="idioma" value="domina"/> Domina</label>
+                                        <label><input type="checkbox" name="idioma" value="aprendiendo"/> Aprendiendo</label>
+                                        <label><input type="checkbox" name="idioma" value="no-domina"/> No domina</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="mas-filtros">...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="pregunta">
+                        <div class="fila-pregunta">
+                            <p class="nombre-pregunta">Pregunta 3</p>
+                            <div class="campo-traducible">
+                                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                            </div>
+                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-open"></use></svg></button>
+                        </div>
+
+                        <div class="lista-respuestas">
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 1</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 2</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 3</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 4</p>
+                                    <div class="campo-traducible">
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                        <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                                    </div>
+                                    <select class="select-categoria">
+                                        <option value="administrativas" selected>administrativas</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-open-small"></use></svg></button>
+                                </div>
+
+                                <div class="filtros-respuesta">
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Origen:</span>
+                                        <label><input type="checkbox" name="origen" value="desarrollado"/> Desarrollado</label>
+                                        <label><input type="checkbox" name="origen" value="en-desarrollo"/> En desarrollo</label>
+                                        <label><input type="checkbox" name="origen" value="tercer-mundo"/> Tercer mundo</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Religión:</span>
+                                        <label><input type="checkbox" name="religion" value="mayoritaria"/> Mayoritaria</label>
+                                        <label><input type="checkbox" name="religion" value="minoritaria"/> Minoritaria</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Idioma:</span>
+                                        <label><input type="checkbox" name="idioma" value="domina"/> Domina</label>
+                                        <label><input type="checkbox" name="idioma" value="aprendiendo"/> Aprendiendo</label>
+                                        <label><input type="checkbox" name="idioma" value="no-domina"/> No domina</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="mas-filtros">...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="pregunta">
+                        <div class="fila-pregunta">
+                            <p class="nombre-pregunta">Pregunta 4</p>
+                            <div class="campo-traducible">
+                                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero abrir una cuenta bancaria"/>
+                                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
+                                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés">Traducir</button>
+                            </div>
+                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close"></use></svg></button>
+                        </div>
+                    </div>
+                    <button id="boton-anadir-pregunta" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <button id="boton-aplicar-cambios">Aplicar cambios</button>
+        </footer>
+        <!-- Botones "Traducir": pasan el texto en español al campo en inglés (API MyMemory) -->
+        <script type="module" src="./Script/MVC/app.js"></script>
+    </body>
+</html>

@@ -38,13 +38,11 @@
                 </div>
             </section>
             <section id="section-vida">
-                <div id="contenedor-texto-vida">
-                    <p id="origen_cultural" data-es="Has nacido en un país en desarrollo." data-en="You were born in a developing country.">Has nacido en un país en desarrollo.</p>
-                    <p id="idioma" data-es="Estás aprendiendo el idioma." data-en="You are learning the language.">Estás aprendiendo el idioma.</p>
-                    <p id="religion" data-es="Tu religión es minoritaria." data-en="Your religion is a minority religion.">Tu religión es minoritaria.</p>
-                    <p id="etnia" data-es="Tienes riesgo de sufrir racismo por tu etnia." data-en="You are at risk of experiencing racism because of your ethnicity.">Tienes riesgo de sufrir racismo por tu etnia.</p>
-                    <p id="sexo_genero" data-es="No tienes limitación por tu género." data-en="Your gender does not limit you.">No tienes limitación por tu género.</p>
-                    <p id="situacion_administrativa" data-es="Tus papeles están en trámite." data-en="Your documents are being processed.">Tus papeles están en trámite.</p>
+                <!-- F2.3: los estados ya no están escritos aquí. El JavaScript los pide a PHP,
+                     elige uno al azar de cada categoría y la Vista crea los párrafos dentro de este div.
+                     Mientras tanto se ve el texto "Lanzando el dado..." -->
+                <div id="contenedor-texto-vida" aria-live="polite">
+                    <p data-es="Lanzando el dado..." data-en="Rolling the dice...">Lanzando el dado...</p>
                 </div>
                 <div id="contenedor-imagen-camino">
                     <img src="./images/camino.png" alt="Imagen camino"/>
@@ -59,9 +57,7 @@
 
         </footer>
         <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
-        <script src="./Script/traduccion.js"></script>
-        <script type="module" src="./Script/censura.js"></script>
-        <script src="./Script/lente.js"></script>
+        <script type="module" src="./Script/MVC/app.js"></script>
     </body>
 </html>
 
