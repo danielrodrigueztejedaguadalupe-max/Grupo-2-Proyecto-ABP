@@ -3,7 +3,7 @@
     // Va en un archivo porque PHP borra sus variables al acabar cada petición.
     // Lo escribe el interruptor del administrador (cambiarProduccion) y lo
     // lee comprobarJuego. Tiene que existir siempre.
-    define('ARCHIVO_PRODUCCION', __DIR__.'/produccion.txt');
+    define('ARCHIVO_PRODUCCION', __DIR__ . '/../../../admin/php/config/produccion.txt');
 
     // Datos de conexión a la base de datos. No se escriben aquí: se leen de
     // las variables de entorno del servidor (en Plesk, en la configuración
