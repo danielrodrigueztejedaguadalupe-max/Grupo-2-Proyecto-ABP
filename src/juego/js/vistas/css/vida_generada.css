@@ -1,9 +1,10 @@
 main {
     padding: 25px 80px;
     display: flex;
-    height: 100vh;
+    min-height: 90vh;
     flex-direction: column;
     justify-content: space-between;
+    box-sizing: border-box;
 }
 
 #section-titulo {
@@ -73,6 +74,7 @@ main {
     border-radius: 4px;
     padding: 10px 30px;
     animation: latido 4.2s ease-in-out infinite;
+    cursor: pointer;
 }
 
 #contenedor-imagen-dado {
@@ -82,4 +84,82 @@ main {
 #contenedor-imagen-dado img {
     width: 100%;
     height: auto;
+}
+
+header.header-menu {
+    display: flex;
+    align-items: center;
+}
+
+#btn-abrir-menu {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--rojo-oscuro);
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.7);
+}
+
+#btn-abrir-menu svg {
+    width: 40px;
+    height: 40px;
+}
+
+/* El nav ya NO es fixed, fluye en el documento y empuja el main */
+#nav-principal {
+    width: 100vw;
+    box-sizing: border-box;
+    background-color: var(--rojo-oscuro);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: -20px; /* Para pegar al borde si el header tiene padding */
+}
+
+.nav-izquierda {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-derecha {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+#nav-principal button {
+    font-size: 1rem;
+    border: none;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 4px;
+    color: var(--rojo-oscuro);
+    background-color: var(--beige-claro);
+    display: flex;
+    align-items: center;
+}
+
+#nav-principal button#btn-cerrar-menu {
+    background-color: transparent;
+    color: var(--beige-claro);
+    padding: 0;
+    margin-right: 10px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+#nav-principal .boton-deshabilitado,
+#nav-principal .boton-deshabilitado button {
+    background-color: var(--gris-claro) !important;
+    color: var(--gris-oscuro) !important;
 }

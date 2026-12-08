@@ -1,6 +1,4 @@
 <?php
-    require_once __DIR__ . '/config/configuracion.php';
-
     class Conexion {
 
         protected $conexion;
@@ -25,6 +23,7 @@
 
         protected function ejecutar($sql, $params = []){
             try{
+
                 if(!empty($params)){
                     $resultado = $this->conexion->prepare($sql);
                     $resultado->execute($params);

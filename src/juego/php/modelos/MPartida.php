@@ -1,7 +1,7 @@
 <?php
-    require_once __DIR__ . '/../conexion.php';
+    require_once __DIR__ . '/MConexion.php';
 
-    class MPartida extends Conexion {
+    class MPartida extends MConexion {
 
         public function obtenerCategorias(){
             $sql = "SELECT id, codigo FROM ".PREFIJO."categorias ORDER BY id";
