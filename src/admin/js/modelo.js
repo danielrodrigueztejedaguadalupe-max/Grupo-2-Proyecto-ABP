@@ -12,7 +12,7 @@ export class Modelo {
     const opciones = datos
       ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) }
       : {};
-    const respuesta = await fetch(`../../../php/index.php?accion=${accion}`, opciones);
+    const respuesta = await fetch(`./php/index.php?accion=${accion}`, opciones);
     // fetch no da error con un 404 o un 500, así que se comprueba aquí
     if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
     return respuesta.json();
