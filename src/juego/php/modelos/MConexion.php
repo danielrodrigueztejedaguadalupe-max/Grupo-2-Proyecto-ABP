@@ -1,7 +1,7 @@
 <?php
-    require_once __DIR__ . '/config/configuracion.php';
+    require_once __DIR__ . '/../config/configuracion.php';
 
-    class Conexion {
+    class MConexion {
 
         protected $conexion;
 
