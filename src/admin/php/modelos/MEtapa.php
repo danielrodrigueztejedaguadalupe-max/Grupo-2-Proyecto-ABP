@@ -4,8 +4,18 @@
     class MEtapa extends MConexion {
 
         /*
-            Cuando se 
+            Al mover por lo menos una etapa, se pone en cola una orden de update
+            que se ejecutará al darle al botón "aplicar cambios".
+            Cada vez que modifiques una, se añaden sus nuevos datos, incluyendo su id,
+            al array que se le mande a este modelo, que ejecutará la orden tantas veces
+            como veces hayas movido/cambiado texto.
+
+            Al crear por lo menos una etapa, también se pone en cola una orden de insertar, 
+            que insertará nuevas etapas en bucle. Para que sepa cuando tomar los datos, podríamos ponerle 
+            un botón de "ok" para terminar de rellenar una nueva etapa, 
+            y así acumule sus datos en el array etapas.
             
+            Con borrar sería como modificar, exactamente igual.
         */
 
         public function crearEtapa($etapas = []){
