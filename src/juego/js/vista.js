@@ -40,7 +40,7 @@ export class Vista {
     irregular: { es: "Estás en situación irregular.", en: "Your immigration status is irregular." },
   };
 
-  constructor() {
+    constructor() {
     // Se guardan referencias a los controles de esta página. Como las páginas
     // comparten la Vista, algunos elementos no existen en todas ellas; por eso
     // se comprueba su existencia antes de utilizarlos.
@@ -51,15 +51,23 @@ export class Vista {
     this.btnEn = document.getElementById("btnEn");
     this.liEs = document.getElementById("idioma-es");
     this.liEn = document.getElementById("idioma-en");
-    this.dialogoLente = document.querySelector(".dlg-lente");
+    
+    // Corregido para buscar específicamente el diálogo de la lente
+    this.dialogoLente = document.querySelector('dialog[aria-labelledby="titulo-lente"]');
+    
     this.botonesLente = document.querySelectorAll(".btn-lente");
     this.inputNombre = document.getElementById("input-nombre-partida");
     this.nombreUsuario = document.getElementById("nombre-usuario");
     this.contenedorVida = document.getElementById("contenedor-texto-vida");
     this.botonComenzar = document.querySelector("#section-descripcion button");
     this.btnLanzar = document.getElementById("btn-lanzar-dado");
-    this.btnMenu = document.getElementById("menuIdiomasBtn");
+    
+    this.btnAbrirMenu = document.getElementById("btn-abrir-menu");
+    this.btnCerrarMenu = document.getElementById("btn-cerrar-menu");
     this.nav = document.getElementById("nav-principal");
+    
+    this.btnTerminar = document.getElementById("btn-terminar-partida");
+    this.dialogoSalida = document.getElementById("dlg-confirmar-salida");
   }
 
   /**
@@ -73,9 +81,21 @@ export class Vista {
     this.btnEn?.addEventListener("click", () => controlador.cambiarIdioma("en"));
     this.botonesLente.forEach((boton) => boton.addEventListener("click", () => controlador.abrirSelectorLente()));
     this.dialogoLente?.addEventListener("close", () => controlador.confirmarLente());
-    this.btnMenu?.addEventListener("click", () => controlador.alternarMenu());
+    
+    this.btnAbrirMenu?.addEventListener("click", () => controlador.alternarMenu());
+    this.btnCerrarMenu?.addEventListener("click", () => controlador.alternarMenu());
+    
     this.inputNombre?.addEventListener("input", () => controlador.actualizarNombre(this.inputNombre.value));
     this.btnLanzar?.addEventListener("click", (evento) => controlador.continuarPartida(evento));
+    this.btnTerminar?.addEventListener("click", () => controlador.terminarPartida());
+    this.dialogoSalida?.addEventListener("close", () => controlador.confirmarTerminarPartida());
+  }
+
+  alternarMenu() {
+    if (!this.nav) return;
+    const abierto = this.nav.hidden;
+    this.nav.hidden = !abierto;
+    if (this.btnAbrirMenu) this.btnAbrirMenu.hidden = abierto;
   }
 
   /**
@@ -201,19 +221,5 @@ export class Vista {
     const destino = new URL("./vida_generada.html", window.location.href);
     destino.searchParams.set("nombre", nombre.trim());
     return destino.href;
-  }
-
-  /**
-   * Cambia el estado oculto/visible de la navegación. También sincroniza
-   * aria-expanded y aria-label con el nuevo estado del botón de menú.
-   */
-  alternarMenu() {
-    // hidden cambia lo que se ve. Los atributos aria-* comunican el nuevo
-    // estado a lectores de pantalla y otras tecnologías de asistencia.
-    if (!this.nav || !this.btnMenu) return;
-    const abierto = this.nav.hidden;
-    this.nav.hidden = !abierto;
-    this.btnMenu.setAttribute("aria-expanded", String(abierto));
-    this.btnMenu.setAttribute("aria-label", abierto ? "Cerrar navegación" : "Abrir navegación");
   }
 }

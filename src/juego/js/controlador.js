@@ -25,7 +25,7 @@ export class Controlador {
     this.cambiarIdioma(this.modelo.obtenerIdioma());
     const modo = this.modelo.obtenerModoLente();
     this.vista.aplicarModoLente(modo);
-    if (this.vista.nombreUsuario) this.vista.mostrarNombre(this.modelo.obtenerNombreDeUrl());
+    //if (this.vista.nombreUsuario) this.vista.mostrarNombre(this.modelo.obtenerNombreDeUrl());
     // Solo en vida_generada: generar y mostrar la vida
     if (this.vista.contenedorVida) this.cargarVida();
   }
@@ -78,7 +78,7 @@ export class Controlador {
 
   /** Llama a php/index.php?accion=... y devuelve su JSON como objeto. */
   async pedirAPhp(accion) {
-    const respuesta = await fetch(`../../../php/index.php?accion=${accion}`);
+    const respuesta = await fetch(`./php/index.php?accion=${accion}`);
     if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
     return respuesta.json();
   }
@@ -108,7 +108,28 @@ export class Controlador {
    */
   continuarPartida(evento) {
     evento.preventDefault();
+    
+    // Comprobación de que el input no está vacío
+    const nombrePartida = this.vista.inputNombre?.value.trim();
+    if (!nombrePartida) {
+      alert("Por favor, escribe un nombre para la partida antes de lanzar el dado.");
+      this.vista.inputNombre?.focus();
+      return;
+    }
+
     if (this.nombreCensurado) return this.vista.mostrarErrorCensura();
-    window.location.href = this.vista.actualizarDestino(this.vista.inputNombre?.value || "");
+    window.location.href = this.vista.actualizarDestino(nombrePartida);
+  }
+
+    /** Abre el diálogo para confirmar que se quiere terminar la partida. */
+  terminarPartida() {
+    this.vista.dialogoSalida?.showModal();
+  }
+
+  /** Si se pulsa "Aceptar" en el diálogo, redirige al inicio. */
+  confirmarTerminarPartida() {
+    if (this.vista.dialogoSalida?.returnValue === "aceptar") {
+      window.location.href = "./index.html";
+    }
   }
 }
