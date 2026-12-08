@@ -1,4 +1,6 @@
 /*
+  Es una especie de index.js?
+
  * ESTO LO QUE HACE ES: INICIO / COMPOSICIÓN MVC
  *
  * Es el punto de entrada que referencia el HTML. Crea los tres componentes y
