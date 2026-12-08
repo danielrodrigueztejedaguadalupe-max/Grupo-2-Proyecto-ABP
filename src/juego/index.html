@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>EL DADO</title>
+        <link href="./css/index.css" rel="stylesheet"/>
+        <link href="./css/inicio.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <a href="./registro_partidas.html">
+                        <li><svg class="icono"><use href="./icons/spline.svg#icon-stats"></use></svg></li>
+                    </a>
+                    <a href="./saber_mas.html">
+                        <li data-es="Saber más" data-en="Learn more">Saber más</li>
+                    </a>
+                    <li id="idioma-es">
+                        <button id="btnEs">Español</button>
+                    </li>
+                    <li id="idioma-en" class="boton-deshabilitado">
+                        <button id="btnEn">English</button>
+                    </li>
+                    <li>
+                        <button class="btn-lente" type="button" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg></button>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <section id="section-titulo">
+                <h1 data-es="¿Naciste incluido" data-en="Were you born included">¿Naciste incluido</h1>
+                <h2 data-es="o el dado decidió por ti?" data-en="or did the dice decide for you?">o el dado decidió por ti?</h2>
+            </section>
+            <section id="section-partida">
+                <p data-es="Nombre de la partida:" data-en="Name of game:">Nombre de la partida:</p>
+                <input type="text" id="input-nombre-partida" placeholder="Ejemplo: Rubi" maxlength="30" data-es-placeholder="Ejemplo: Rubi" data-en-placeholder="Example: Rubi"/>
+                <button id="btn-lanzar-dado" type="button" data-es="LANZAR EL DADO" data-en="Roll the dice">LANZAR EL DADO</button>
+            </section>
+            <section id="section-mensaje">
+                <div class="contenedor-mensaje-informativo">
+                    <svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg>
+                    <h2 data-es="Configuración de disposición para daltonismo" data-en="Color settings for color blindness">Configuración de disposición para daltonismo</h2>
+                    <p data-es="Si pulsas el icono de la parte superior derecha podrás configurar los colores de la página según el tipo de daltonismo seleccionado." data-en="Click the icon in the upper right to adjust the page colors for the selected type of color blindness.">Si pulsas el icono de la parte superior derecha podrás configurar los colores de la página según el tipo de daltonismo seleccionado.</p>
+                </div>
+            </section>
+            <section id="section-dado">
+                <div>
+                    <img src="./img/dado.png" alt="Foto de dado"/>
+                </div>
+            </section>
+        </main>
+        <footer>
+        </footer>
+        <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
+        <script type="module" src="./js/app.js"></script>
+    </body>
+</html>
