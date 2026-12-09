@@ -13,12 +13,17 @@
             return $this->consultarEtapas();
         }
 
-        public function datosEtapa(){
-            return $this->consultarEtapa();
-        }
-
         public function aplicarCambios($idsEtapasBorrar = [], $etapasEditar = [], $etapasCrear = []){
-            return $this->modelo->aplicarCambios($idsEtapasBorrar,$etapasEditar,$etapasCrear);
+            $resultado = [];
+            try{
+                $this->modelo->empezarTransaccion();
+                $resultado[] = $this->modelo->aplicarCambios($idsEtapasBorrar,$etapasEditar,$etapasCrear);
+                $this->modelo->confirmarTransaccion();
+            }
+            catch(PDOEXCEPTION $e){
+                $this->modelo->deshacerTransaccion();
+            }
+            return $resultado;
         }
 
     }
