@@ -6,12 +6,14 @@
         public $error = '';
 
         public function existenTablas(){
-            $sql = "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?";
+            $sql = "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME LIKE ?";
 
-            return $this->existe($sql, [BBDD, PREFIJO.'etapas']);
+            return $this->existe($sql, [BBDD, PREFIJO.'%']);
         }
 
         public function crearTablas(){
+            $this->borrarTablas();
+
             $p = PREFIJO;
 
             $tablas = [
@@ -24,7 +26,7 @@
                 )",
 
                 "CREATE TABLE {$p}etapas(
-                    id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                    id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
                     posicion TINYINT UNSIGNED NOT NULL,
                     texto_es VARCHAR(150) NOT NULL,
                     texto_en VARCHAR(150) NULL,
@@ -146,7 +148,7 @@
         }
 
         public function instalarDatos($admin, $password, $tipo){
-            require __DIR__ . '/php/modelos/datosIniciales.php';
+            require __DIR__ . '/datosIniciales.php';
 
             $p = PREFIJO;
 
@@ -156,11 +158,11 @@
 
             $tablas = [
                 ["INSERT INTO {$p}usuario_admin (usuario, password, tipo) VALUES (?, ?, ?)", $usuarios],
-                ["INSERT INTO {$p}etapas (texto_es, texto_en) VALUES (?, ?)", $etapas],
-                ["INSERT INTO {$p}categorias (codigo) VALUES (?)", $categorias],
-                ["INSERT INTO {$p}estados (codigo, idCategoria) VALUES (?, ?)", $estados],
-                ["INSERT INTO {$p}barreras (codigo) VALUES (?)", $barreras],
-                ["INSERT INTO {$p}preguntas (idEtapa, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?)", $preguntas],
+                ["INSERT INTO {$p}etapas (id, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?)", $etapas],
+                ["INSERT INTO {$p}categorias (id, codigo) VALUES (?, ?)", $categorias],
+                ["INSERT INTO {$p}estados (id, codigo, idCategoria) VALUES (?, ?, ?)", $estados],
+                ["INSERT INTO {$p}barreras (id, codigo) VALUES (?, ?)", $barreras],
+                ["INSERT INTO {$p}preguntas (id, idEtapa, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?, ?)", $preguntas],
                 ["INSERT INTO {$p}respuestas (idPregunta, numRespuesta, texto_es, texto_en, idBarrera) VALUES (?, ?, ?, ?, ?)", $respuestas],
                 ["INSERT INTO {$p}requerimientos (idPregunta, numRespuesta, idEstado) VALUES (?, ?, ?)", $requerimientos]
             ];
