@@ -1,6 +1,6 @@
 <?php
-    require_once __DIR__ . './MConexion.php';
-
+    require_once __DIR__ . '/MConexion.php';
+    require_once __DIR__ . '/../config/configuracion.php';
     class MEtapa extends MConexion {
 
         public function consultarEtapas(){

@@ -1,7 +1,7 @@
 <?php
 
-    require_once __DIR__ . '../modelos/MEtapa.php';
-    require_once __DIR__ . '../config/configuracion.php';
+    require_once __DIR__ . '/../modelos/MEtapa.php';
+    require_once __DIR__ . '/../config/configuracion.php';
     class CEtapa {
 
         private $modelo;
@@ -10,7 +10,7 @@
         }
 
         public function datosEtapas(){
-            return $this->consultarEtapas();
+            return $this->modelo->consultarEtapas();
         }
 
         public function aplicarCambios($idsEtapasBorrar = [], $etapasEditar = [], $etapasCrear = []){
