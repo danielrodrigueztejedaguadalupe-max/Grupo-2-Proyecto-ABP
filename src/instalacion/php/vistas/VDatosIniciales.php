@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="./css/index.css" rel="stylesheet"/>
-  <link href="./css/instalacion.css" rel="stylesheet"/>
-<title>Datos iniciales</title>
+  <link href="css/index.css" rel="stylesheet"/>
+  <link href="css/instalacion.css" rel="stylesheet"/>
+  <title>Datos iniciales</title>
 </head>
 <body>
   <div id="imagen-dado">
-    <img src="./img/dado.png">
+    <img src="img/dado.png">
   </div>
-  <form action="./error.html" method="">
+  <form action="index.php" method="post">
     <h3>CONFIGURACIÓN DE LA APLICACIÓN</h3>
 
     <div class="campo">
-      <label for="admin">Título del sitio</label>
+      <label for="titulo">Título del sitio</label>
       <input type="text" id="titulo" name="titulo" maxlength="40">
       <p class="ayuda">El nombre del sitio web.</p>
     </div>

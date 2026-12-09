@@ -1,5 +1,5 @@
 <?php
-    require_once 'Modelos/MInstalacion.php';
+    require_once __DIR__ . '/../modelos/MInstalacion.php';
 
     class CInstalacion {
 
@@ -45,7 +45,7 @@
 
             $this->guardarConfiguracion($bd, $usuario, $password, $host, $prefijo, '');
 
-            require_once 'configuracion.php';
+            require_once __DIR__ . '/../config/configuracion.php';
 
             try{
                 $modelo = new MInstalacion();
@@ -108,7 +108,7 @@
                 return;
             }
 
-            require_once 'configuracion.php';
+            require_once __DIR__ . '/../config/configuracion.php';
 
             try{
                 $modelo = new MInstalacion();
@@ -135,7 +135,7 @@
         }
 
         private function guardarConfiguracion($bd, $usuario, $password, $host, $prefijo, $titulo){
-            $fichero = fopen('configuracion.php', 'w');
+            $fichero = fopen(__DIR__ . '/../config/configuracion.php', 'w');
 
             fwrite($fichero, "<?php\n");
             fwrite($fichero, "    define('SERVIDOR', '".$host."');\n");

@@ -1,7 +1,7 @@
 <?php
-    require_once 'Datos/conexion.php';
+    require_once __DIR__ . '/./MConexion.php';
 
-    class MInstalacion extends Conexion {
+    class MInstalacion extends MConexion {
 
         public $error = '';
 
@@ -25,20 +25,22 @@
 
                 "CREATE TABLE {$p}etapas(
                     id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                    posicion TINYINT UNSIGNED NOT NULL,
                     texto_es VARCHAR(150) NOT NULL,
                     texto_en VARCHAR(150) NULL,
-                    CONSTRAINT pk_id_etapas PRIMARY KEY (id)
+                    CONSTRAINT pk_id_etapas PRIMARY KEY (id),
+                    CONSTRAINT uq_posicion_etapas UNIQUE (posicion)
                 )",
 
                 "CREATE TABLE {$p}categorias(
                     id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
-                    codigo VARCHAR(20) NOT NULL,
+                    codigo VARCHAR(30) NOT NULL,
                     CONSTRAINT pk_id_categoria PRIMARY KEY (id)
                 )",
 
                 "CREATE TABLE {$p}preguntas (
-                    id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
-                    idEtapa TINYINT UNSIGNED NULL,
+                    id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                    idEtapa SMALLINT UNSIGNED NULL,
                     posicion TINYINT UNSIGNED NULL,
                     texto_es VARCHAR(255) NOT NULL,
                     texto_en VARCHAR(255) NULL,
@@ -49,7 +51,7 @@
 
                 "CREATE TABLE {$p}estados (
                     id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
-                    codigo VARCHAR(20) NOT NULL,
+                    codigo VARCHAR(30) NOT NULL,
                     idCategoria TINYINT UNSIGNED NOT NULL,
                     CONSTRAINT pk_id_estados PRIMARY KEY (id),
                     CONSTRAINT {$p}fk_id_categoria FOREIGN KEY (idCategoria) REFERENCES {$p}categorias (id)
@@ -58,12 +60,12 @@
 
                 "CREATE TABLE {$p}barreras (
                     id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
-                    codigo VARCHAR(20) NOT NULL,
+                    codigo VARCHAR(30) NOT NULL,
                     CONSTRAINT pk_id_barrera PRIMARY KEY (id)
                 )",
 
                 "CREATE TABLE {$p}respuestas (
-                    idPregunta TINYINT UNSIGNED NOT NULL,
+                    idPregunta SMALLINT UNSIGNED NOT NULL,
                     numRespuesta TINYINT UNSIGNED NOT NULL,
                     texto_es VARCHAR(255) NULL DEFAULT NULL,
                     texto_en VARCHAR(255) NULL DEFAULT NULL,
@@ -76,7 +78,7 @@
                 )",
 
                 "CREATE TABLE {$p}requerimientos (
-                    idPregunta TINYINT UNSIGNED NOT NULL,
+                    idPregunta SMALLINT UNSIGNED NOT NULL,
                     numRespuesta TINYINT UNSIGNED NOT NULL,
                     idEstado TINYINT UNSIGNED NOT NULL,
                     CONSTRAINT pk_requerimientos PRIMARY KEY (idPregunta, numRespuesta, idEstado),
@@ -86,15 +88,15 @@
                     ON DELETE CASCADE ON UPDATE CASCADE
                 )",
 
-                "CREATE TABLE {$p}partida(
-                    id SMALLINT NOT NULL AUTO_INCREMENT,
+                "CREATE TABLE {$p}partidas(
+                    id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
                     nombre VARCHAR(30) NOT NULL,
-                    preguntaB TINYINT UNSIGNED NOT NULL,
-                    respuestaB TINYINT UNSIGNED NOT NULL,
+                    preguntasB TINYINT UNSIGNED NOT NULL,
+                    respuestasB TINYINT UNSIGNED NOT NULL,
                     vida_es VARCHAR(255) NOT NULL,
                     vida_en VARCHAR(255) NULL,
-                    camino_es VARCHAR(65535) NOT NULL,
-                    camino_en VARCHAR(65535) NULL,
+                    camino_es TEXT NOT NULL,
+                    camino_en TEXT NULL,
                     CONSTRAINT pk_id_partida PRIMARY KEY(id)
                 )"
             ];
@@ -144,7 +146,7 @@
         }
 
         public function instalarDatos($admin, $password, $tipo){
-            require 'Datos/datosIniciales.php';
+            require __DIR__ . '/php/modelos/datosIniciales.php';
 
             $p = PREFIJO;
 
