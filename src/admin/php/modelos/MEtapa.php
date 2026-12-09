@@ -3,52 +3,65 @@
 
     class MEtapa extends MConexion {
 
-        /*
-            Modificar esto, las etapas se insertan y modifican una a una.
-            Pero el borrado puede permanecer como algo en bucle
-        */
+        public function consultarEtapas(){
+            $sql = "SELECT * FROM ".PREFIJO."etapas";
+            return $this->fetchTodo($sql);
+        }
 
-        public function crearEtapa($etapas = []){
-           /* Qué contendría el array:
-            * $etapas[0] = [7,"texto etapa numero 7","text of milestone number 7"]
-            * $etapas[1] = [8,"texto etapa numero 8","text of milestone number 8"]
-            * $etapas[2] = [9,"texto etapa numero 9","text of milestone number 9"]
-            */
+        public function consultarEtapa(){
+            $sql = "SELECT * FROM ".PREFIJO."etapas as eti
+                    WHERE idEtapa = ? inner join preguntas as p
+                    ON eti.idEtapa = ? and p.idEtapa = ?";
+            return $this->fetchTodo($sql);
+        }
+
+        public function crearEtapa($etapaCrear){
             $sql = "INSERT INTO ".PREFIJO."etapas(posicion,texto_es,texto_en) VALUES(
                         ?,?,?
                     )";
-            $operaciones = [];
-            // Ejecuta la consulta por cada etapa creada (el array etapas es rellenado en js)
-            foreach($etapas as $etapa){
-                $operaciones[] = $this->fetchTodo($sql, [$etapa["posicion"],$etapa["texto_es"],$etapa["texto_en"]]);
-            }
-            return $operaciones;
+            return $this->fetchTodo($sql, [$etapaCrear["posicion"],$etapaCrear["texto_es"],$etapaCrear["texto_en"]]);
         }
 
-        public function editarEtapas($etapas = []){
-            // $etapas es un array bidimensional de etapa(s). Cada etapa tiene a su vez sus id, posiciones y textos
+        public function editarEtapa($etapaEditar){
             $sql = "UPDATE ".PREFIJO."etapas SET
                         posicion = ?,texto_es = ?, texto_en = ?
                         WHERE idEtapa = ? 
                     ";
-            $operaciones = [];
-            foreach($etapas as $etapa){
-                $operaciones[] = $this->fetchTodo($sql, [$etapa["posicion"],$etapa["texto_es"],$etapa["texto_en"],$etapa["idEtapa"]]);
-            }
-            return $operaciones;
+            return $this->fetchTodo($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["idEtapa"]]);
         }
 
-        public function borrarEtapas($idsEtapa = []){
+        public function borrarEtapas($idsEtapas){
             // Cada vez que le des a borrar, se añade un idEtapa al array
             $sql = "DELETE FROM ".PREFIJO."etapas
                         WHERE idEtapa = ? 
                     ";
-            $operaciones = [];
+            $borrados = [];
             foreach($idsEtapas as $idEtapa){
-                $operaciones[] = $this->fetchTodo($sql, $idEtapa);
+                $borrados[] = $this->fetchUno($sql, $idEtapa);
             }
-            return $operaciones;
+            return $borrados;
         }
 
+
+        public function aplicarCambios($idsEtapasBorrar,$etapasEditar,$etapasCrear){
+            try{
+                $this->empezarTransaccion();
+                    foreach($idsEtapasBorrar as $idEtapaBorrar){
+                        $this->borrarEtapas($idEtapaBorrar);
+                    }
+                    foreach($etapasEditar as $etapaEditar){
+                        $this->editarEtapas($etapaEditar);
+                    }
+                    foreach($etapasCrear as $etapaCrear){
+                        $this->crearEtapas($etapaCrear);
+                    }
+                $this->confirmarTransaccion();
+            }
+            catch(PDOEXCEPTION $e){
+                $this->deshacerTransaccion();
+                throw $e
+            }
+            
+        }
     }
 ?>

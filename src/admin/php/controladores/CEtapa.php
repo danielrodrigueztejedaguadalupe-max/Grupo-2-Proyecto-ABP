@@ -1,6 +1,26 @@
 <?php
 
-    if($produccion == 'si') $programa == 'funcionar';
-    $programa->bugs == 'no';
+    require_once __DIR__ . '../modelos/MEtapa.php';
+    require_once __DIR__ . '../config/configuracion.php';
+    class CEtapa {
+
+        private $modelo;
+        public function __construct(){
+            $this->modelo = new MEtapa();
+        }
+
+        public function datosEtapas(){
+            return $this->consultarEtapas();
+        }
+
+        public function datosEtapa(){
+            return $this->consultarEtapa();
+        }
+
+        public function aplicarCambios($idsEtapasBorrar = [], $etapasEditar = [], $etapasCrear = []){
+            return $this->modelo->aplicarCambios($idsEtapasBorrar,$etapasEditar,$etapasCrear);
+        }
+
+    }
 
 ?>
