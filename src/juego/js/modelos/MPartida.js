@@ -1,13 +1,10 @@
-// MODELO: datos (localStorage, censura, sorteo y peticiones a PHP). No toca el HTML.
 import AllProfanity from "https://esm.sh/allprofanity";
 
-// Se ejecuta una sola vez, al cargar el módulo
 AllProfanity.loadLanguage("spanish");
 
 const MODOS_LENTE = ["original", "protanopia", "deuteranopia", "tritanopia"];
 
 export class MPartida {
-  // ---------- Preferencias ----------
   obtenerIdioma() {
     return localStorage.getItem("idioma") === "en" ? "en" : "es";
   }
@@ -27,20 +24,39 @@ export class MPartida {
     return modoValido;
   }
 
-  // ---------- Nombre y sorteo ----------
   censurarNombre(nombre) {
     return AllProfanity.clean(nombre);
   }
 
-  // Elige al azar un estado de cada categoría
   generarVidaAleatoria(categorias) {
     return categorias
       .filter((categoria) => categoria.estados.length > 0)
       .map((categoria) => categoria.estados[Math.floor(Math.random() * categoria.estados.length)]);
   }
 
-  // ---------- Peticiones a PHP ----------
-  // La ruta parte de la carpeta del HTML, no de la de este archivo
+  guardarPartida(partida) {
+    sessionStorage.setItem("partida", JSON.stringify(partida));
+  }
+
+  obtenerPartida() {
+    return JSON.parse(sessionStorage.getItem("partida"));
+  }
+
+  obtenerProgreso(partida) {
+    const estados = partida.vida.map((estado) => estado.id).join(",");
+    return this.pedirAPhp(`obtenerPreguntas&estados=${estados}`);
+  }
+
+  retrocederPartida() {
+    const partida = this.obtenerPartida();
+    if (!partida || partida.indice <= 0) return partida;
+
+    partida.camino.pop();
+    partida.indice--;
+    this.guardarPartida(partida);
+    return partida;
+  }
+
   async pedirAPhp(accion) {
     const respuesta = await fetch(`./php/index.php?accion=${accion}`);
     if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);

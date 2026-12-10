@@ -22,6 +22,7 @@ section {
     width: 100%;
     justify-self: center;
     clear: both;
+    scroll-margin-top: 100px; /*si no ponemos esto no se ve bien el titulo al darle a cualquier url de indice*/
 }
 
 section p {
@@ -33,6 +34,7 @@ section ul {
     font-weight: bold;
     line-height: 2em;
 }
+
 
 .cajita-enfasis-informativa {
     color: var(--marron-oscuro);

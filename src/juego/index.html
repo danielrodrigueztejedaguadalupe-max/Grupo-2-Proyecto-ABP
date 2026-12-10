@@ -56,6 +56,15 @@
         <footer>
         </footer>
         <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
+        <dialog id="dlg-aviso" class="dlg-lente" aria-labelledby="titulo-aviso">
+            <form method="dialog">
+                <h2 id="titulo-aviso" data-es="Aviso" data-en="Warning">Aviso</h2>
+                <p id="texto-aviso"></p>
+                <div class="acciones">
+                    <button value="aceptar" data-es="Aceptar" data-en="Accept">Aceptar</button>
+                </div>
+            </form>
+        </dialog>
         <script type="module" src="./js/vistas/VInicio.js"></script>
     </body>
 </html>

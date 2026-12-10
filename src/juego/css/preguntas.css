@@ -1,6 +1,6 @@
 main {
     width: 90%;
-    margin: 85px auto 40px;
+    margin: 60px auto 40px;
     padding: 0;
 }
 
@@ -43,6 +43,11 @@ main {
     width: fit-content;
 }
 
+#volver:disabled {
+    color: var(--gris);
+    cursor: default;
+}
+
 #section-pregunta {
     margin: 25px 0 85px;
     text-align: center;
@@ -81,7 +86,7 @@ main {
 }
 
 .bloqueada {
-    background-color: var(--gris-claro);;
+    background-color: var(--gris-claro);
     color: var(--gris-oscuro);
 }
 
@@ -123,6 +128,20 @@ main {
     box-sizing: border-box;
 }
 
+#caja-bloqueo {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease 0.4s, transform 0.25s ease 0.4s;
+    pointer-events: none;
+}
+
+#caja-bloqueo.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease 0s, transform 0.25s ease 0s;
+    pointer-events: auto;
+}
+
 #section-informativo-confirmar p {
     font-size: 1.7rem;
     font-style: italic;
@@ -131,7 +150,6 @@ main {
 #section-informativo-confirmar button {
     min-height: 110px;
     padding: 15px 25px;
-    border: 8px solid var(--rojo-oscuro);
     border-radius: 8px;
     background-color: white;
     color: var(--rojo-oscuro);
@@ -139,3 +157,29 @@ main {
     font-weight: bold;
     cursor: pointer;
 }
+
+#section-informativo-confirmar button:disabled {
+    background-color: var(--gris-claro);
+    color: var(--gris-oscuro);
+    cursor: default;
+}
+
+#section-informativo-confirmar button:not(:disabled) {
+    background-color: var(--rojo-oscuro);
+    color: var(--beige-claro);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.3s ease;
+}
+
+#section-informativo-confirmar button:not(:disabled):hover {
+    transform: scale(1.1);
+}
+
+.respuesta.seleccionada {
+    color: var(--blanco);
+    background-color: var(--rojo-oscuro);
+}
+
+#section-respuestas div:hover{
+    cursor: pointer;
+}
+

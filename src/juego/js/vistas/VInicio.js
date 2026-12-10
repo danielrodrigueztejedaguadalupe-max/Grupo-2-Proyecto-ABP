@@ -5,9 +5,21 @@ import { iniciarComun } from "./VComun.js";
 const controlador = new Controlador();
 const input = document.getElementById("input-nombre-partida");
 const boton = document.getElementById("btn-lanzar-dado");
+const dialogoAviso = document.getElementById("dlg-aviso");
+const textoAviso = document.getElementById("texto-aviso");
 let nombreCensurado = false;
 
 iniciarComun();
+
+function mostrarAviso(mensajeEs, mensajeEn) {
+  textoAviso.dataset.es = mensajeEs;
+  textoAviso.dataset.en = mensajeEn;
+
+  const idiomaActual = document.documentElement.lang;
+  textoAviso.textContent = idiomaActual === "en" ? mensajeEn : mensajeEs;
+
+  dialogoAviso.showModal();
+}
 
 // Censura mientras se escribe
 input.addEventListener("input", () => {
@@ -24,13 +36,19 @@ boton.addEventListener("click", () => {
   const nombre = input.value.trim();
 
   if (!nombre) {
-    alert("Por favor, escribe un nombre para la partida antes de lanzar el dado.");
+    mostrarAviso(
+      "Por favor, escribe un nombre para la partida antes de lanzar el dado.",
+      "Please, enter a name for the game before rolling the dice."
+    );
     input.focus();
     return;
   }
 
   if (nombreCensurado) {
-    alert("El nombre contenía una palabra censurada. Borra el nombre y escribe otro para continuar.");
+    mostrarAviso(
+      "El nombre contenía una palabra censurada. Borra el nombre y escribe otro para continuar.",
+      "The name contained a censored word. Please remove it and write another one to continue."
+    );
     input.focus();
     return;
   }

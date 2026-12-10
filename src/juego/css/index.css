@@ -99,8 +99,6 @@ nav ul li:nth-last-child(3) {
     margin: 0 0 0 auto;
 }
 
-
-
 .btn-lente {
     display: flex;
     align-items: center;
@@ -113,18 +111,18 @@ nav ul li:nth-last-child(3) {
 }
 
 .btn-lente:focus-visible {
-    outline: 3px solid var(--azul-claro);
+    outline: 4px solid var(--azul-claro);
     outline-offset: 3px;
 }
 
 .dlg-lente {
-    border: 2px solid var(--azul-oscuro);
+    border: 4px solid var(--marron-oscuro);
     border-radius: 12px;
     background: var(--beige-claro);
     color: var(--azul-oscuro);
-    padding: 1.5rem;
+    padding: 2.85rem;
     margin: auto;
-    min-width: min(320px, calc(100vw - 48px));
+    min-width: 900px;
 }
 
 .dlg-lente::backdrop {
@@ -132,13 +130,30 @@ nav ul li:nth-last-child(3) {
 }
 
 .dlg-lente h2 {
-    margin-bottom: 1rem;
+    margin: 0 0 2rem 0;
 }
 
 .dlg-lente label {
     display: block;
-    margin: .65rem 0;
+    margin: 0.65rem 0;
     cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.dlg-lente input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid var(--rojo-oscuro);
+    border-radius: 20px;
+    background-color: var(--blanco);
+    cursor: pointer;
+}
+
+.dlg-lente input[type="radio"]:checked {
+    background-color: var(--rojo-oscuro);
+    box-shadow: inset 0 0 0 2px var(--blanco);
 }
 
 .acciones {
@@ -150,16 +165,15 @@ nav ul li:nth-last-child(3) {
 
 .acciones button {
     padding: .5rem .75rem;
-    border: 1px solid var(--azul-oscuro);
     border-radius: 4px;
-    background: var(--azul-oscuro);
+    background: var(--rojo-oscuro);
     color: var(--blanco);
     cursor: pointer;
 }
 
 .acciones button:first-child {
-    background: transparent;
-    color: var(--azul-oscuro);
+    background: var(--azul-oscuro);
+    color: var(--blanco);
 }
 
 .boton-deshabilitado {
@@ -199,4 +213,78 @@ nav ul li:nth-last-child(3) {
     28% { transform: scale(1); }
     42% { transform: scale(1.04); }
     70% { transform: scale(1); }
+}
+
+header.header-menu {
+    display: flex;
+    align-items: center;
+}
+
+#btn-abrir-menu {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--rojo-oscuro);
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.7);
+}
+
+#btn-abrir-menu svg {
+    width: 40px;
+    height: 40px;
+}
+
+#nav-principal {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--rojo-oscuro);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-izquierda {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-derecha {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+#nav-principal button {
+    font-size: 1rem;
+    border: none;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 4px;
+    color: var(--rojo-oscuro);
+    background-color: var(--beige-claro);
+    display: flex;
+    align-items: center;
+}
+
+#nav-principal button#btn-cerrar-menu {
+    background-color: transparent;
+    color: var(--beige-claro);
+    padding: 0;
+    margin-right: 10px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#nav-principal .boton-deshabilitado, #nav-principal .boton-deshabilitado button {
+    background-color: var(--gris-claro) !important;
+    color: var(--gris-oscuro) !important;
 }
