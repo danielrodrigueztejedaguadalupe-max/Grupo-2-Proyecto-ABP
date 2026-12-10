@@ -17,13 +17,21 @@
             $resultado = [];
             try{
                 $this->modelo->empezarTransaccion();
-                $resultado[] = $this->modelo->aplicarCambios($idsEtapasBorrar,$etapasEditar,$etapasCrear);
+                    if(!empty($idsEtapasBorrar))
+                        foreach($idsEtapasBorrar as $idEtapaBorrar)
+                            $this->modelo->borrarEtapas($idEtapaBorrar);
+                    if(!empty($idsEtapasBorrar))
+                        foreach($etapasEditar as $etapaEditar)
+                            $this->modelo->editarEtapas($etapaEditar);
+                    if(!empty($idsEtapasBorrar))
+                        foreach($etapasCrear as $etapaCrear)
+                            $this->modelo->crearEtapas($etapaCrear);
                 $this->modelo->confirmarTransaccion();
             }
             catch(PDOEXCEPTION $e){
                 $this->modelo->deshacerTransaccion();
+                throw $e;
             }
-            return $resultado;
         }
 
     }
