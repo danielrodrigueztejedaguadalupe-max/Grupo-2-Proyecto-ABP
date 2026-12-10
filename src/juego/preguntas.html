@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+    <title>EL DADO</title>
+    <link href="./css/index.css" rel="stylesheet"/>
+    <link href="./css/preguntas.css" rel="stylesheet"/>
+</head>
+<body>
+    <header>
+        <button class="nav-cerrado">
+            <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
+        </button>
+    </header>
+
+    <main>
+        <section id="section-progreso">
+            <h1>ETAPA 1 · INFANCIA / EDUCACIÓN</h1>
+            <h2>Decide tu camino</h2>
+
+            <div class="barra-progreso">
+                <div></div>
+            </div>
+
+            <a href="./vida_generada.html" id="volver">← Volver</a>
+        </section>
+
+        <section id="section-pregunta">
+            <h1>"Quiero conocer a mis compañeros de clase"</h1>
+        </section>
+
+        <section id="section-respuestas">
+
+            <div class="respuesta bloqueada">
+                <svg class="icono"><use href="./icons/spline.svg#icon-lock"></use></svg>
+                <p>Invitarlos a mi cumpleaños en casa</p>
+            </div>
+
+            <div class="respuesta bloqueada">
+                <svg class="icono"><use href="./icons/spline.svg#icon-lock"></use></svg>
+                <p>Presentarme en voz alta ante toda la clase</p>
+            </div>
+
+            <div class="respuesta bloqueada">
+                <svg class="icono"><use href="./icons/spline.svg#icon-lock"></use></svg>
+                <p>Unirme al juego del recreo al que juegan los demás</p>
+            </div>
+
+            <div class="respuesta seleccionable">
+                <p>Pedir a la profesora una dinámica de presentación por grupos</p>
+            </div>
+
+        </section>
+
+        <section id="section-informativo-confirmar">
+            <div>
+                <p><strong>*Mensaje genérico motivo bloqueo*</strong> etnia | Valor bloqueo: con_riesgo</p>
+            </div>
+
+            <a href="./resultados.html"><button type="button" id="boton-confirmar">
+                CONFIRMAR
+            </button></a>
+        </section>
+    </main>
+    <script type="module" src="./js/vistas/VPreguntas.js"></script>
+</body>
+</html>

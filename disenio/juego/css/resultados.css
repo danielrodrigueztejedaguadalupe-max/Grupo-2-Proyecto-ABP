@@ -1,0 +1,180 @@
+html {
+    overflow: hidden;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+    padding: 50px 100px;
+    display: grid;
+    grid-template-columns: 60% 40%;
+    align-items: stretch;
+    box-sizing: border-box;
+}
+
+#seccion-camino {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    height: 100%;
+}
+
+#seccion-camino h1 {
+    flex-shrink: 0;
+}
+
+#seccion-numeros {
+    padding: 0 0 0 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    height: 100%;
+}
+
+#caja-hecha-para-meter-un-scroll {
+    background-color: var(--beige-claro);
+    border-radius: 10px;
+    padding: 20px;
+    display: grid;
+    margin: 20px 0 0 0;
+    flex: 1;
+    min-height: 0;
+}
+
+#your-way {
+    color: var(--rojo-oscuro);
+    padding: 0 40px 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: space-evenly;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+#your-way::-webkit-scrollbar {
+    width: 14px;
+}
+
+#your-way::-webkit-scrollbar-track {
+    background-color: var(--beige-oscuro);
+    border-radius: 10px;
+}
+
+#your-way::-webkit-scrollbar-thumb {
+    background-color: var(--rojo-oscuro);
+    border-radius: 10px;
+}
+
+#your-way h1 {
+    color: var(--marron-claro);
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+}
+
+.barra-progreso {
+    margin: auto 0;
+    height: 90%;
+    width: 15px;
+    background-color: var(--beige-oscuro);
+    border-radius: 20px;
+}
+
+.barra-progreso div {
+    transition: 0.5s;
+    height: 50px;
+    background-color: var(--rojo-oscuro);
+    border-radius: 20px;
+}
+
+.barra-progreso div:hover {
+    transition: 0.5s;
+    background-color: var(--rojo-claro);
+}
+
+#cajita-circulos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    grid-auto-flow: row;
+    justify-items: end;
+}
+
+.circulo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-weight: bolder;
+    border-radius: 100%;
+    width: 250px;
+    height: 250px;
+    text-align: center;
+}
+
+.circulo h3 {
+    font-size: 2rem;
+}
+
+.circulo-claro {
+    background-color: var(--beige-oscuro);
+    color: var(--rojo-oscuro);
+}
+
+.circulo-oscuro {
+    background-color: var(--marron-claro);
+    color: var(--beige-claro);
+}
+
+.numerito {
+    font-size: 4rem;
+}
+
+.circulo-claro .numerito {
+    color: var(--marron-claro);
+}
+
+.circulo-oscuro .numerito {
+    color: var(--beige-oscuro);
+}
+
+#frase-dado {
+    color: var(--marron-claro);
+    font-style: italic;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+}
+
+#boton-lanzar-dado {
+    transition: 1s;
+    display: flex;
+    justify-content: space-evenly;
+    margin: 10px 0 0 auto;
+    padding: 10px;
+    border: 0;
+    width: 250px;
+    border-radius: 4px;
+    color: var(--beige-claro);
+    background-color: var(--rojo-oscuro);
+    align-items: center;
+}
+
+#boton-lanzar-dado:hover {
+    transition: 0.5s;
+    cursor: pointer;
+    color: var(--blanco);
+    font-size: 1.05rem;
+}
