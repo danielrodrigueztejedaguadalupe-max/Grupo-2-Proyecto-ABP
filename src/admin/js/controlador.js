@@ -1,19 +1,27 @@
 // CONTROLADOR (administración): decide y devuelve datos a las vistas.
 import { MGestionContenido } from "./modelos/MGestionContenido.js";
+import { MEtapa } from "./modelos/MEtapa.js";
+/*import { MPregunta } from "./modelos/MPregunta.js";
+import { MUsuario } from "./modelos/MUsuario.js";*/
 
 export class Controlador {
-  modelo = new MGestionContenido();
+
+
+  mGestionContenido = new MGestionContenido();
+  mEstapa = new MEtapa();
+
+  // ----------------- GESTION CONTENIDO --------------------
 
   obtenerProduccion() {
-    return this.modelo.obtenerProduccion();
+    return this.mGestionContenido.obtenerProduccion();
   }
 
   contarSinTraducir() {
-    return this.modelo.contarSinTraducir();
+    return this.mGestionContenido.contarSinTraducir();
   }
 
   cambiarProduccion(produccion) {
-    return this.modelo.cambiarProduccion(produccion);
+    return this.mGestionContenido.cambiarProduccion(produccion);
   }
 
   // Encendido siempre se puede apagar; apagado solo se enciende si está todo traducido
@@ -22,6 +30,13 @@ export class Controlador {
   }
 
   traducirAlIngles(texto) {
-    return this.modelo.traducirTextoDinamico(texto, "es", "en");
+    return this.mGestionContenido.traducirTextoDinamico(texto, "es", "en");
   }
+
+  // --------------------- ETAPAS ------------------------------
+
+  obtenerEtapas() {
+      return this.mEstapa.obtenerEtapas();
+  }
+
 }

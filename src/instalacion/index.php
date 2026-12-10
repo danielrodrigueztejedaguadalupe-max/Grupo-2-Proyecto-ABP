@@ -1,6 +1,12 @@
 <?php
     session_start();
 
+    if(isset($_GET['reiniciar'])){
+        unset($_SESSION['paso']);
+        header('Location: index.php');
+        exit;
+    }
+
     require_once __DIR__ .'/php/controladores/CInstalacion.php';
 
     $controlador = new CInstalacion();

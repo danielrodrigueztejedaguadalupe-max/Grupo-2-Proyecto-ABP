@@ -5,7 +5,12 @@ header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/config/configuracion.php';
 
 $controlador = $_GET['controlador'] ?? '';
-$accion      = $_GET['accion'] ?? '';
+$accion = $_GET['accion'] ?? '';
+/*
+$datos = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $datos = json_decode(file_get_contents('php://input'), true);
+}*/
 
 $archivo = __DIR__ . '/controladores/' . $controlador . '.php';
 if ($controlador !== '' && file_exists($archivo)) {

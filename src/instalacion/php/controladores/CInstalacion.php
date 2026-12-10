@@ -13,7 +13,12 @@
 
         public function inicio(){
             if(isset($_SESSION['paso']) && $_SESSION['paso'] == 2){
-                $this->vista = 'VDatosIniciales';
+                $ruta = __DIR__ . '/../config/configuracion.php';
+                if(file_exists($ruta)){
+                    $this->vista = 'VDatosIniciales';
+                } else {
+                    unset($_SESSION['paso']);
+                }
             }
         }
 
@@ -32,7 +37,7 @@
             }
 
             if(!preg_match('/^[a-zA-Z0-9_]+$/', $prefijo)){
-                $this->mensaje = 'El prefijo solo puede tener letras, números y _';
+                $this->mensaje = 'El prefijo solo puede tener letras, numeros y _';
                 return;
             }
 
@@ -45,7 +50,7 @@
 
             $this->guardarConfiguracion($bd, $usuario, $password, $host, $prefijo, '');
 
-            require_once __DIR__ . '/../config/configuracion.php';
+            require __DIR__ . '/../config/configuracion.php';
 
             try{
                 $modelo = new MInstalacion();
@@ -55,7 +60,7 @@
             }
 
             if($modelo->existenTablas()){
-                $this->mensaje = 'Ya hay una instalación con el prefijo '.$prefijo.'. Usa otro prefijo';
+                $this->mensaje = 'Ya hay una instalacion con el prefijo '.$prefijo.'. Usa otro prefijo';
                 return;
             }
 
@@ -84,31 +89,31 @@
             $tipo = $_POST['tipo'];
 
             if($titulo == '' || $admin == '' || $password == ''){
-                $this->mensaje = 'Rellena el título, el usuario y la contraseña';
+                $this->mensaje = 'Rellena el titulo, el usuario y la contrasena';
                 return;
             }
 
             if(strlen($titulo) > 40){
-                $this->mensaje = 'El título no puede tener más de 40 caracteres';
+                $this->mensaje = 'El titulo no puede tener mas de 40 caracteres';
                 return;
             }
 
             if(str_contains($titulo, "'") || str_contains($titulo, "\\")){
-                $this->mensaje = 'El título no puede tener comillas simples ni barras \\';
+                $this->mensaje = 'El titulo no puede tener comillas simples ni barras \\';
                 return;
             }
 
             if(strlen($admin) > 40){
-                $this->mensaje = 'El usuario no puede tener más de 40 caracteres';
+                $this->mensaje = 'El usuario no puede tener mas de 40 caracteres';
                 return;
             }
 
             if($tipo != 'a' && $tipo != 's'){
-                $this->mensaje = 'El tipo de usuario no es válido';
+                $this->mensaje = 'El tipo de usuario no es valido';
                 return;
             }
 
-            require_once __DIR__ . '/../config/configuracion.php';
+            require __DIR__ . '/../config/configuracion.php';
 
             try{
                 $modelo = new MInstalacion();

@@ -1,8 +1,8 @@
 import { iniciarTraduccion } from "./VComun.js";
-import { CEtapa } from "../controladores/CEtapa.js";
+import { Controlador } from "../controlador.js";
 
 iniciarTraduccion(document.getElementById("section-listar-etapas"));
-const controladorEtapas = new CEtapa();
+const controladorEtapas = new Controlador();
 const etapas = await controladorEtapas.obtenerEtapas();
 const seccion = document.getElementById("section-listar-etapas");
 let contadorEpico = 1;
