@@ -2,6 +2,7 @@ import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador();
 
+/* Aplicar idioma a todo el documento */
 function aplicarIdioma(idioma) {
   document.querySelectorAll("[data-es][data-en]").forEach((elemento) => {
     elemento.textContent = elemento.dataset[idioma];
@@ -15,16 +16,19 @@ function aplicarIdioma(idioma) {
   document.dispatchEvent(new CustomEvent("idioma-cambiado", { detail: { idioma } }));
 }
 
+/* Aplicar modo de lente al documento */
 function aplicarModoLente(modo) {
   if (modo === "original") document.documentElement.removeAttribute("data-lente");
   else document.documentElement.dataset.lente = modo;
 }
 
+/* Cambiar idioma y guardarlo */
 function cambiarIdioma(idioma) {
   controlador.guardarIdioma(idioma);
   aplicarIdioma(idioma);
 }
 
+/* Menú desplegable y diálogo de salida */
 function enlazarMenu() {
   const nav = document.getElementById("nav-principal");
   const btnAbrir = document.getElementById("btn-abrir-menu");
@@ -54,6 +58,7 @@ function enlazarMenu() {
   }
 }
 
+/* Inicializar todo lo común */
 export function iniciarComun() {
   const dialogo = document.querySelector('dialog[aria-labelledby="titulo-lente"]');
 
@@ -82,6 +87,7 @@ export function iniciarComun() {
   enlazarMenu();
 }
 
+/* Textos de los estados de la vida */
 export const TEXTOS_ESTADOS = {
   desarrollado: { es: "Has nacido en un país desarrollado.", en: "You were born in a developed country." },
   en_desarrollo: { es: "Has nacido en un país en desarrollo.", en: "You were born in a developing country." },

@@ -6,6 +6,7 @@ const contenedorVida = document.getElementById("contenedor-texto-vida");
 
 let vidaActual = null;
 
+/* Crear párrafo bilingüe */
 function crearParrafo(texto) {
   const parrafo = document.createElement("p");
   parrafo.dataset.es = texto.es;
@@ -14,12 +15,14 @@ function crearParrafo(texto) {
   return parrafo;
 }
 
+/* Mostrar la vida generada */
 function mostrarVida(vida) {
   contenedorVida.replaceChildren(...vida.map((estado) =>
     crearParrafo(TEXTOS_ESTADOS[estado.codigo] ?? { es: estado.codigo, en: estado.codigo })
   ));
 }
 
+/* Mostrar aviso y ocultar botón/imagen */
 function mostrarAviso(texto) {
   contenedorVida.replaceChildren(crearParrafo(texto));
   const botonComenzar = document.querySelector("#section-descripcion button");
@@ -28,10 +31,7 @@ function mostrarAviso(texto) {
   if (camino) camino.hidden = true;
 }
 
-document.addEventListener("idioma-cambiado", () => {
-  if (vidaActual) mostrarVida(vidaActual);
-});
-
+/* Cargar vida al iniciar */
 async function cargarVida() {
   try {
     const vida = await controlador.generarVida();
@@ -62,5 +62,11 @@ async function cargarVida() {
   }
 }
 
+/* Listener de cambio de idioma */
+document.addEventListener("idioma-cambiado", () => {
+  if (vidaActual) mostrarVida(vidaActual);
+});
+
+/* Inicialización */
 iniciarComun();
 cargarVida();

@@ -9,8 +9,10 @@ const dialogoAviso = document.getElementById("dlg-aviso");
 const textoAviso = document.getElementById("texto-aviso");
 let nombreCensurado = false;
 
+/* Inicializar lo común (idioma, lente, menú) */
 iniciarComun();
 
+/* Mostrar aviso en el diálogo */
 function mostrarAviso(mensajeEs, mensajeEn) {
   textoAviso.dataset.es = mensajeEs;
   textoAviso.dataset.en = mensajeEn;
@@ -21,7 +23,7 @@ function mostrarAviso(mensajeEs, mensajeEn) {
   dialogoAviso.showModal();
 }
 
-// Censura mientras se escribe
+/* Censurar mientras se escribe */
 input.addEventListener("input", () => {
   const limpio = controlador.censurarNombre(input.value);
   if (limpio !== input.value) {
@@ -32,6 +34,7 @@ input.addEventListener("input", () => {
   }
 });
 
+/* Lanzar el dado */
 boton.addEventListener("click", () => {
   const nombre = input.value.trim();
 

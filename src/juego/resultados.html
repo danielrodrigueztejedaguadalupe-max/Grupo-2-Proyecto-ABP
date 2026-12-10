@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configuración y recursos -->
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
@@ -9,21 +10,28 @@
     <link href="./css/resultados.css" rel="stylesheet"/>
 </head>
 <body>
+
+    <!-- Cabecera con navegación -->
     <header>
         <nav>
             <ul>
+                <!-- Enlace a registro de partidas -->
                 <a href="./registro_partidas.html">
                     <li><svg class="icono"><use href="./icons/spline.svg#icon-stats"></use></svg></li>
                 </a>
+                <!-- Enlace a saber más -->
                 <a href="./saber_mas.html">
                     <li>Saber más</li>
                 </a>
+                <!-- Selector de idioma español -->
                 <li id="idioma-es">
                     <button>Español</button>
                 </li>
+                <!-- Selector de idioma inglés -->
                 <li id="idioma-en" class="boton-deshabilitado">
                     <button>English</button>
                 </li>
+                <!-- Botón para elegir modo de color (daltonismo) -->
                 <li>
                     <button class="btn-lente"><svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg></button>
                 </li>
@@ -31,8 +39,10 @@
         </nav>
     </header>
 
+    <!-- Contenido principal -->
     <main>
-        
+
+        <!-- Columna izquierda: camino recorrido -->
         <section id="seccion-camino">
             <h1>Partida terminada</h1>
             <div id="caja-hecha-para-meter-un-scroll">
@@ -60,11 +70,15 @@
                     <p>.........................................................................................................................................................................</p>
                     <h3><i>"..."</i></h3>
                     <p>.........................................................................................................................................................................</p>
+                    <h3><i>"..."</i></h3>
+                    <p>.........................................................................................................................................................................</p>
                 </div>
             </div>
         </section>
 
+        <!-- Columna derecha: estadísticas y botón -->
         <section id="seccion-numeros">
+            <!-- Círculos con estadísticas -->
             <div id="cajita-circulos">
                 <div class="circulo circulo-claro">
                     <p class="numerito">20</p>
@@ -87,7 +101,9 @@
                     <p>con limitación</p>
                 </div>
             </div>
+            <!-- Frase final -->
             <p id="frase-dado"><i>Y ahora, ¿crees que el dado ha decidido por ti?</i></p>
+            <!-- Botón para volver a lanzar el dado -->
             <a id="boton-lanzar-dado" href="./index.html">
                 <h3>LANZAR EL DADO</h3>
                 <svg class="icono"><use href="./icons/spline.svg#icon-dice-light"></use></svg>
@@ -95,6 +111,8 @@
         </section>
 
     </main>
+
+    <!-- Script de la vista -->
     <script type="module" src="./js/vistas/VResultados.js"></script>
 </body>
 </html>

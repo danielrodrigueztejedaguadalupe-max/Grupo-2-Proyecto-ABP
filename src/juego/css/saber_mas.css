@@ -1,3 +1,4 @@
+/* Contenedor principal (main + aside) */
 .principal {
     display: flex;
     justify-content: center;
@@ -6,6 +7,7 @@
     padding-bottom: 50px;
 }
 
+/* Header fijo arriba */
 header {
     width: 100%;
     position: sticky;
@@ -13,11 +15,13 @@ header {
     z-index: 10;
 }
 
+/* Columna principal de contenido */
 main {
     width: 60%;
     padding: 0 50px;
 }
 
+/* Secciones con scroll-margin para el índice */
 section {
     width: 100%;
     justify-self: center;
@@ -35,7 +39,7 @@ section ul {
     line-height: 2em;
 }
 
-
+/* Caja de énfasis informativa */
 .cajita-enfasis-informativa {
     color: var(--marron-oscuro);
     background-color: var(--beige-oscuro);
@@ -61,6 +65,7 @@ section ul {
     font-size: 1.5rem;
 }
 
+/* Imagen dentro de una sección */
 .div-imagen-sections {
     margin: 30px auto 0 auto;
     width: 500px;
@@ -71,43 +76,7 @@ section ul {
     width: 100%;
 }
 
-aside {
-    position: sticky;
-    top: 130px; 
-    align-self: flex-start;
-    justify-self: center;
-    width: 400px;
-}
-
-aside h2 {
-    margin-top: 20px;
-    color: var(--negro);
-}
-
-aside ul {
-    margin: 20px 50px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    gap: 20px;
-}
-
-aside a {
-    transition: 1s;
-    text-decoration: none;
-    color: var(--gris-oscuro);
-}
-
-aside hr{
-    width: 90%;
-}
-
-aside a:hover {
-    transition: 0.5s;
-    margin-left: 20px;
-    color: var(--negro);
-}
-
+/* Lista ordenada con números circulares */
 .ol-chulo {
     margin: 50px;
     list-style: none;
@@ -138,6 +107,7 @@ aside a:hover {
     justify-content: center;
 }
 
+/* Lista con iconos SVG */
 .ul-svg {
     list-style: none;
     padding: 0;
@@ -165,6 +135,7 @@ aside a:hover {
     display: inline-block;
 }
 
+/* Tarjetas de asociaciones */
 .tarjeta {
     transition: 1s;
     padding: 20px;
@@ -208,6 +179,45 @@ aside a:hover {
     margin: 10px 0;
 }
 
+/* Barra lateral (índice + enlaces) */
+aside {
+    position: sticky;
+    top: 130px; 
+    align-self: flex-start;
+    justify-self: center;
+    width: 400px;
+}
+
+aside h2 {
+    margin-top: 20px;
+    color: var(--negro);
+}
+
+aside ul {
+    margin: 20px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+aside a {
+    transition: 1s;
+    text-decoration: none;
+    color: var(--gris-oscuro);
+}
+
+aside hr{
+    width: 90%;
+}
+
+aside a:hover {
+    transition: 0.5s;
+    margin-left: 20px;
+    color: var(--negro);
+}
+
+/* Footer */
 footer {
     width: 100%;
     padding: 30px;

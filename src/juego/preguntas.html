@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configuración y recursos -->
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
@@ -9,12 +10,17 @@
     <link href="./css/preguntas.css" rel="stylesheet"/>
 </head>
 <body>
+
+    <!-- Cabecera con menú desplegable -->
     <header class="header-menu">
+        <!-- Botón para abrir el menú -->
         <button id="btn-abrir-menu" class="boton-menu" type="button" aria-label="Abrir navegación">
             <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
         </button>
 
+        <!-- Menú desplegable -->
         <nav id="nav-principal" class="nav-desplegable" aria-label="Navegación principal" hidden>
+            <!-- Zona izquierda: acciones de partida -->
             <div class="nav-izquierda">
                 <button id="btn-cerrar-menu" class="boton-menu" type="button" aria-label="Cerrar navegación">
                     <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
@@ -23,6 +29,7 @@
                 <button id="btn-terminar-partida" type="button" data-es="Terminar partida" data-en="End game">Terminar partida</button>
             </div>
 
+            <!-- Zona derecha: idioma y lente -->
             <div class="nav-derecha">
                 <button id="idioma-es" type="button"><span id="btnEs">Español</span></button>
                 <button id="idioma-en" type="button" class="boton-deshabilitado"><span id="btnEn">English</span></button>
@@ -33,7 +40,9 @@
         </nav>
     </header>
 
+    <!-- Contenido principal -->
     <main>
+        <!-- Progreso de la partida -->
         <section id="section-progreso">
             <h1 id="titulo-etapa">Cargando...</h1>
             <h2 data-es="Decide tu camino" data-en="Choose your path">Decide tu camino</h2>
@@ -45,12 +54,15 @@
             <button id="volver" type="button" data-es="← Volver" data-en="← Back" disabled>← Volver</button>
         </section>
 
+        <!-- Texto de la pregunta actual -->
         <section id="section-pregunta">
             <h1 id="texto-pregunta"></h1>
         </section>
 
+        <!-- Respuestas (se generan con JS) -->
         <section id="section-respuestas"></section>
 
+        <!-- Mensaje de bloqueo + botón confirmar -->
         <section id="section-informativo-confirmar">
             <div id="caja-bloqueo">
                 <p id="mensaje-bloqueo" aria-live="polite"></p>
@@ -62,6 +74,8 @@
         </section>
     </main>
 
+    <!-- Diálogos -->
+    <!-- Diálogo de confirmar salida -->
     <dialog id="dlg-confirmar-salida" class="dlg-lente" aria-labelledby="titulo-salida">
         <form method="dialog">
             <h2 id="titulo-salida" data-es="¿Terminar partida?" data-en="End game?">¿Terminar partida?</h2>
@@ -74,6 +88,7 @@
         </form>
     </dialog>
 
+    <!-- Diálogo de info de la partida -->
     <dialog id="dlg-info-partida" class="dlg-lente" aria-labelledby="titulo-info-partida">
         <form method="dialog">
             <h2 id="titulo-info-partida" data-es="Info de la partida" data-en="Game info">Info de la partida</h2>
@@ -84,8 +99,10 @@
         </form>
     </dialog>
 
+    <!-- Diálogo de selección de lente de color -->
     <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
 
+    <!-- Script de la vista -->
     <script type="module" src="./js/vistas/VPreguntas.js"></script>
 </body>
 </html>

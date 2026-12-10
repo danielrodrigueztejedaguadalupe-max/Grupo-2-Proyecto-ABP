@@ -3,6 +3,7 @@
 
     class CPartida {
 
+        /* Obtener categorías con sus estados */
         public function obtenerEstados(){
             $modelo = new MPartida();
             $categorias = $modelo->obtenerCategorias();
@@ -24,6 +25,7 @@
             ];
         }
 
+        /* Contar contenido sin traducir */
         public function contarSinTraducir(){
             $modelo = new MPartida();
             $sinTraducir = $modelo->contarSinTraducir();
@@ -41,6 +43,7 @@
             ];
         }
 
+        /* Comprobar si el juego está en producción */
         public function comprobarJuego(){
             if(trim(file_get_contents(ARCHIVO_PRODUCCION)) === '1'){
                 return [
@@ -54,6 +57,7 @@
             ];
         }
 
+        /* Cambiar estado de producción (solo POST) */
         public function cambiarProduccion(){
             if($_SERVER['REQUEST_METHOD'] !== 'POST'){
                 return [
@@ -85,6 +89,7 @@
             ];
         }
 
+        /* Obtener preguntas según los estados de la vida */
         public function obtenerPreguntas(){
             if(empty($_GET['estados'])){
                 return ['ok' => false, 'mensaje' => 'Primero hay que lanzar el dado'];
@@ -92,6 +97,7 @@
 
             $modelo = new MPartida();
 
+            /* Reconstruir la vida a partir de los IDs de estado */
             $vida = [];
             $idsVida = [];
             foreach(explode(',', $_GET['estados']) as $id){
@@ -104,6 +110,7 @@
 
             $etapas = $modelo->obtenerTodasLasPreguntas();
 
+            /* Recorrer etapas/preguntas/respuestas y bloquear según requerimientos */
             $preguntasPlanas = [];
             $cRespBloq = 0;
             $cPregBloq = 0;

@@ -1,6 +1,7 @@
 import { Controlador } from "../controlador.js";
 import { iniciarComun, TEXTOS_ESTADOS } from "./VComun.js";
 
+/* Textos de barreras (motivos de bloqueo) */
 const TEXTOS_BARRERAS = {
   administrativas: {
     es: "No puedes elegir esta opción porque tu situación administrativa te lo impide.",
@@ -44,6 +45,7 @@ const TEXTOS_BARRERAS = {
   },
 };
 
+/* Referencias del DOM y estado */
 const controlador = new Controlador();
 const contenedorRespuestas = document.getElementById("section-respuestas");
 const mensajeBloqueo = document.getElementById("mensaje-bloqueo");
@@ -58,12 +60,14 @@ let datos = null;
 let indiceActual = 0;
 let numElegida = null;
 
+/* Poner texto bilingüe en un elemento */
 function ponerTexto(elemento, es, en) {
   elemento.dataset.es = es;
   elemento.dataset.en = en || es;
   elemento.textContent = elemento.dataset[document.documentElement.lang];
 }
 
+/* Mostrar/ocultar mensaje de bloqueo */
 function mostrarMensaje(es, en) {
   ponerTexto(mensajeBloqueo, es, en);
   cajaMensaje.classList.add("visible");
@@ -73,6 +77,7 @@ function ocultarMensaje() {
   cajaMensaje.classList.remove("visible");
 }
 
+/* Mostrar motivo de bloqueo de una respuesta */
 function mostrarMotivoBloqueo(respuesta) {
   const texto = TEXTOS_BARRERAS[respuesta.barrera] ?? {
     es: `No puedes elegir esta opción (${respuesta.barrera ?? "sin barrera"}).`,
@@ -81,6 +86,7 @@ function mostrarMotivoBloqueo(respuesta) {
   mostrarMensaje(texto.es, texto.en);
 }
 
+/* Seleccionar una respuesta */
 function seleccionar(div, numRespuesta) {
   numElegida = numRespuesta;
   contenedorRespuestas.querySelectorAll(".seleccionada").forEach((otra) => otra.classList.remove("seleccionada"));
@@ -89,6 +95,7 @@ function seleccionar(div, numRespuesta) {
   botonConfirmar.disabled = false;
 }
 
+/* Crear el div de una respuesta */
 function crearRespuesta(respuesta) {
   const div = document.createElement("div");
   const parrafo = document.createElement("p");
@@ -108,6 +115,7 @@ function crearRespuesta(respuesta) {
   return div;
 }
 
+/* Actualizar el título de la etapa */
 function actualizarTituloEtapa(etapa) {
   ponerTexto(
     document.getElementById("titulo-etapa"),
@@ -116,6 +124,7 @@ function actualizarTituloEtapa(etapa) {
   );
 }
 
+/* Mostrar la pregunta actual */
 function mostrarPregunta(conservarSeleccion = false) {
   const pregunta = datos.preguntas[indiceActual];
   const seleccionPrevia = conservarSeleccion ? numElegida : null;
@@ -150,6 +159,7 @@ function mostrarPregunta(conservarSeleccion = false) {
     `${((indiceActual + 1) / datos.totalPreguntas) * 100}%`;
 }
 
+/* Mostrar fin de partida */
 function mostrarFinPartida() {
   contenedorRespuestas.replaceChildren();
   ocultarMensaje();
@@ -158,6 +168,7 @@ function mostrarFinPartida() {
   ponerTexto(document.getElementById("texto-pregunta"), "Fin de la partida", "End of the game");
 }
 
+/* Construir el contenido del diálogo de info de partida */
 function construirInfoPartida() {
   const partida = controlador.obtenerPartida();
   if (!partida) return;
@@ -219,6 +230,27 @@ function construirInfoPartida() {
   contenidoInfoPartida.replaceChildren(fragmento);
 }
 
+/* Cargar preguntas al iniciar */
+async function cargarPreguntas() {
+  try {
+    datos = await controlador.obtenerProgreso();
+
+    if (datos.totalPreguntas === 0) {
+      mostrarMensaje("No hay preguntas.", "There are no questions.");
+      return;
+    }
+
+    indiceActual = controlador.obtenerPartida().indice;
+
+    if (indiceActual < datos.totalPreguntas) mostrarPregunta();
+    else mostrarFinPartida();
+  } catch (error) {
+    console.error("No se pudo cargar la partida:", error);
+    mostrarMensaje(error.message, "The game could not be loaded.");
+  }
+}
+
+/* Listeners */
 botonConfirmar.addEventListener("click", () => {
   if (numElegida === null) return;
 
@@ -253,25 +285,7 @@ document.addEventListener("idioma-cambiado", () => {
   if (dlgInfoPartida?.open) construirInfoPartida();
 });
 
-async function cargarPreguntas() {
-  try {
-    datos = await controlador.obtenerProgreso();
-
-    if (datos.totalPreguntas === 0) {
-      mostrarMensaje("No hay preguntas.", "There are no questions.");
-      return;
-    }
-
-    indiceActual = controlador.obtenerPartida().indice;
-
-    if (indiceActual < datos.totalPreguntas) mostrarPregunta();
-    else mostrarFinPartida();
-  } catch (error) {
-    console.error("No se pudo cargar la partida:", error);
-    mostrarMensaje(error.message, "The game could not be loaded.");
-  }
-}
-
+/* Inicialización */
 iniciarComun();
 ocultarMensaje();
 cargarPreguntas();

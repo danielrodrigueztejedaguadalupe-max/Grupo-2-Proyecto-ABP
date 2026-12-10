@@ -1,3 +1,4 @@
+/* Layout base (sin scroll en la página) */
 html {
     overflow: hidden;
 }
@@ -19,6 +20,7 @@ main {
     box-sizing: border-box;
 }
 
+/* Columna izquierda: sección del camino */
 #seccion-camino {
     display: flex;
     flex-direction: column;
@@ -29,15 +31,6 @@ main {
 
 #seccion-camino h1 {
     flex-shrink: 0;
-}
-
-#seccion-numeros {
-    padding: 0 0 0 50px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 0;
-    height: 100%;
 }
 
 #caja-hecha-para-meter-un-scroll {
@@ -83,6 +76,7 @@ main {
     margin-bottom: 30px;
 }
 
+/* Barra de progreso vertical */
 .barra-progreso {
     margin: auto 0;
     height: 90%;
@@ -101,6 +95,16 @@ main {
 .barra-progreso div:hover {
     transition: 0.5s;
     background-color: var(--rojo-claro);
+}
+
+/* Columna derecha: sección de números */
+#seccion-numeros {
+    padding: 0 0 0 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    height: 100%;
 }
 
 #cajita-circulos {
@@ -149,6 +153,7 @@ main {
     color: var(--beige-oscuro);
 }
 
+/* Frase final y botón lanzar dado */
 #frase-dado {
     color: var(--marron-claro);
     font-style: italic;

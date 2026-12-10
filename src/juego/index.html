@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+    <!-- Configuración y recursos -->
     <head>
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -9,37 +10,51 @@
         <link href="./css/inicio.css" rel="stylesheet"/>
     </head>
     <body>
+
+        <!-- Cabecera con navegación -->
         <header>
             <nav>
                 <ul>
+                    <!-- Enlace a registro de partidas -->
                     <a href="./registro_partidas.html">
                         <li><svg class="icono"><use href="./icons/spline.svg#icon-stats"></use></svg></li>
                     </a>
+                    <!-- Enlace a saber más -->
                     <a href="./saber_mas.html">
                         <li data-es="Saber más" data-en="Learn more">Saber más</li>
                     </a>
+                    <!-- Selector de idioma español -->
                     <li id="idioma-es">
                         <button id="btnEs">Español</button>
                     </li>
+                    <!-- Selector de idioma inglés -->
                     <li id="idioma-en" class="boton-deshabilitado">
                         <button id="btnEn">English</button>
                     </li>
+                    <!-- Botón para elegir modo de color (daltonismo) -->
                     <li>
                         <button class="btn-lente" type="button" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg></button>
                     </li>
                 </ul>
             </nav>
         </header>
+
+        <!-- Contenido principal -->
         <main>
+            <!-- Título de la página -->
             <section id="section-titulo">
                 <h1 data-es="¿Naciste incluido" data-en="Were you born included">¿Naciste incluido</h1>
                 <h2 data-es="o el dado decidió por ti?" data-en="or did the dice decide for you?">o el dado decidió por ti?</h2>
             </section>
+
+            <!-- Nombre de partida + botón lanzar dado -->
             <section id="section-partida">
                 <p data-es="Nombre de la partida:" data-en="Name of game:">Nombre de la partida:</p>
                 <input type="text" id="input-nombre-partida" placeholder="Ejemplo: Rubi" maxlength="30" data-es-placeholder="Ejemplo: Rubi" data-en-placeholder="Example: Rubi" required/>
                 <button id="btn-lanzar-dado" type="button" data-es="LANZAR EL DADO" data-en="Roll the dice">LANZAR EL DADO</button>
             </section>
+
+            <!-- Mensaje informativo sobre daltonismo -->
             <section id="section-mensaje">
                 <div class="contenedor-mensaje-informativo">
                     <svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg>
@@ -47,15 +62,24 @@
                     <p data-es="Si pulsas el icono de la parte superior derecha podrás configurar los colores de la página según el tipo de daltonismo seleccionado." data-en="Click the icon in the upper right to adjust the page colors for the selected type of color blindness.">Si pulsas el icono de la parte superior derecha podrás configurar los colores de la página según el tipo de daltonismo seleccionado.</p>
                 </div>
             </section>
+
+            <!-- Imagen del dado -->
             <section id="section-dado">
                 <div>
                     <img src="./img/dado.png" alt="Foto de dado"/>
                 </div>
             </section>
         </main>
+
+        <!-- Pie de página (vacío) -->
         <footer>
         </footer>
+
+        <!-- Diálogos -->
+        <!-- Diálogo de selección de lente de color -->
         <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
+
+        <!-- Diálogo de aviso -->
         <dialog id="dlg-aviso" class="dlg-lente" aria-labelledby="titulo-aviso">
             <form method="dialog">
                 <h2 id="titulo-aviso" data-es="Aviso" data-en="Warning">Aviso</h2>
@@ -65,6 +89,8 @@
                 </div>
             </form>
         </dialog>
+
+        <!-- Script de la vista -->
         <script type="module" src="./js/vistas/VInicio.js"></script>
     </body>
 </html>
