@@ -3,6 +3,7 @@
 
     class MEstados extends MConexion {
 
+        // Usado por el controlador de Estados
         public function consultarEstados(){
             $sql = "SELECT estados.id,estados.codigo AS codigoEstado,estados.idCategoria,categorias.codigo AS codigoCategoria
                     FROM ".PREFIJO."estados AS estados
@@ -10,7 +11,7 @@
             ";
             return $this->fetchTodo($sql);
         }
-
+        // Usado por el controlador de Estados
         public function consultarRequerimientos(){
             $sql = "SELECT requerimientos.idPregunta,requerimientos.numRespuesta,requerimientos.idEstado
                     FROM ".PREFIJO."requerimientos AS requerimientos
@@ -19,7 +20,7 @@
             ";
             return $this->fetchTodo($sql);
         }
-
+        // Usado por el controlador de Preguntas y Respuestas
         public function crearRequerimientos($idPregunta,$numRespuesta,$idEstado){
             $sql = "INSERT INTO ".PREFIJO."requerimientos VALUES(
                     ?,?,?
