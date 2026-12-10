@@ -14,16 +14,15 @@
         }
 
         public function aplicarCambios($idsEtapasBorrar = [], $etapasEditar = [], $etapasCrear = []){
-            $resultado = [];
             try{
                 $this->modelo->empezarTransaccion();
                     if(!empty($idsEtapasBorrar))
                         foreach($idsEtapasBorrar as $idEtapaBorrar)
                             $this->modelo->borrarEtapas($idEtapaBorrar);
-                    if(!empty($idsEtapasBorrar))
+                    if(!empty($etapasEditar))
                         foreach($etapasEditar as $etapaEditar)
                             $this->modelo->editarEtapas($etapaEditar);
-                    if(!empty($idsEtapasBorrar))
+                    if(!empty($etapasCrear))
                         foreach($etapasCrear as $etapaCrear)
                             $this->modelo->crearEtapas($etapaCrear);
                 $this->modelo->confirmarTransaccion();

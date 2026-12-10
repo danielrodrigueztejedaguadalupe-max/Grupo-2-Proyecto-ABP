@@ -20,10 +20,10 @@
                         posicion = ?,texto_es = ?, texto_en = ?
                         WHERE id = ? 
                     ";
-            return $this->fetchUno($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["idEtapa"]]);
+            return $this->fetchUno($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["id"]]);
         }
 
-        public function borrarEtapas($idsEtapa){
+        public function borrarEtapa($idEtapa){
             $sql = "DELETE FROM ".PREFIJO."etapas
                         WHERE id = ? 
                     ";

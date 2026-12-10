@@ -20,7 +20,7 @@
                         idEtapa= ?, posicion = ?,texto_es = ?, texto_en = ?
                         WHERE id = ? 
                     ";
-            return $this->fetchUno($sql, [$preguntaEditar["idEtapa"],$preguntaEditar["posicion"],$preguntaEditar["texto_es"],$preguntaEditar["texto_en"],$preguntaEditar["idPregunta"]]);
+            return $this->fetchUno($sql, [$preguntaEditar["idEtapa"],$preguntaEditar["posicion"],$preguntaEditar["texto_es"],$preguntaEditar["texto_en"],$preguntaEditar["id"]]);
         }
 
         public function borrarPregunta($idPreguntaBorrar){
