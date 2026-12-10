@@ -18,14 +18,14 @@
         public function editarEtapa($etapaEditar){
             $sql = "UPDATE ".PREFIJO."etapas SET
                         posicion = ?,texto_es = ?, texto_en = ?
-                        WHERE idEtapa = ? 
+                        WHERE id = ? 
                     ";
             return $this->fetchTodo($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["idEtapa"]]);
         }
 
         public function borrarEtapas($idsEtapas){
             $sql = "DELETE FROM ".PREFIJO."etapas
-                        WHERE idEtapa = ? 
+                        WHERE id = ? 
                     ";
             $borrados = [];
             foreach($idsEtapas as $idEtapa){
