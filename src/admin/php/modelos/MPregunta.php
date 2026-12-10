@@ -1,7 +1,7 @@
 <?php
     require_once __DIR__ . './MConexion.php';
 
-    class MEtapa extends MConexion {
+    class MPregunta extends MConexion {
 
         public function consultarPreguntas(){
             $sql = "SELECT * FROM ".PREFIJO."preguntas";
@@ -29,7 +29,6 @@
                     ";
             return $this->fetchUno($sql, $idPreguntaBorrar);;
         }
-
 
     }
 ?>

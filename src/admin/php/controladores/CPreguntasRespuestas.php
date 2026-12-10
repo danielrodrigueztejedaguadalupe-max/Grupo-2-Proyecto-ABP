@@ -10,27 +10,36 @@
             $this->modeloRespuestas = new MRespuesta();
         }
 
-        public function datosPreguntasRespuestas(){
-            $retorno = [];
-            $retorno[] = $this->modelo->consultarPreguntas();
-            $retorno[] = this->modeloRespuestas->consultarRespuestas();
-            return $retorno;
+        public function datosPreguntas(){
+            return $this->modeloPreguntas->consultarPreguntas();
         }
 
-        public function aplicarCambios($ = [], $ = [], $ = [], $ = [], $ = [], $ = []){
+        public function datosRespuestas($idPregunta){
+            return this->modeloRespuestas->consultarRespuestas($idPregunta);
+        }
+
+        public function aplicarCambios($idsPreguntasBorrar = [], $preguntasEditar = [], $preguntasCrear = [], $respuestasEditar = []){
             try{
                 $this->modelo->empezarTransaccion();
-                    if(!empty($))
-                        foreach($ as $){
-                            $this->modelo->borrar($);
-
+                    if(!empty($idsPreguntasBorrar))
+                        foreach($idsPreguntasBorrar as $idPreguntaBorrar){
+                            $this->modeloPreguntas->borrarPregunta($idPreguntaBorrar);
+                            for($numRespuestaBorrar = 1; $numRespuestaBorrar < 4; $numRespuestaBorrar++)
+                                $this->modeloRespuestas->borrarRespuesta($numRespuestaBorrar,$idPreguntaBorrar);
                         }
-                    if(!empty($))
-                        foreach($ as $)
-                            $this->modelo->editar($);
-                    if(!empty($))
-                        foreach($ as $)
-                            $this->modelo->crear($);
+                    if(!empty($preguntasEditar))
+                        foreach($preguntasEditar as $preguntaEditar)
+                            $this->modeloPreguntas->editarPregunta($preguntaEditar);
+                    if(!empty($preguntasCrear))
+                        foreach($preguntasCrear as $preguntaCrear){
+                            $this->modeloPreguntas->crearPregunta($preguntaCrear);
+                            //no, coger el último id insertado, continuar trabajando en ello
+                            for($respuestaCrear = 1; $respuestaCrear < 4; $respuestaCrear++)//esta variable no se usa, puesto que se crean 4 respuestas vacías
+                                $this->modeloRespuestas->crearRespuesta($preguntaCrear,$respuestaCrear);
+                        }
+                    if(!empty($respuestasEditar))
+                        foreach($respuestasEditar as $numrespuestaEditar)
+                            $this->modelo->editarRespuesta($numrespuestaEditar);
                 $this->modelo->confirmarTransaccion();
             }
             catch(PDOEXCEPTION $e){
