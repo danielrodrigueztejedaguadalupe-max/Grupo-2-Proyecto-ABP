@@ -46,8 +46,17 @@ export class MPartida {
     sessionStorage.setItem("partida", JSON.stringify(partida));
   }
 
+  guardarEstadisticasPartida(estadisticas) {
+    sessionStorage.setItem("estadisticas", JSON.stringify(estadisticas));
+  }
+
   obtenerPartida() {
     return JSON.parse(sessionStorage.getItem("partida"));
+  }
+
+  limpiarInfoPartidaYEstadistica() {
+    sessionStorage.removeItem("partida");
+    sessionStorage.removeItem("estadisticas");
   }
 
   /* Obtener progreso de la partida (preguntas según estados) */

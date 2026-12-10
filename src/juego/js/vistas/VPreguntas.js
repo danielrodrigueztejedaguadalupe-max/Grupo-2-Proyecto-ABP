@@ -155,8 +155,7 @@ function mostrarPregunta(conservarSeleccion = false) {
     }
   }
 
-  document.getElementById("barra-relleno").style.width =
-    `${((indiceActual + 1) / datos.totalPreguntas) * 100}%`;
+  document.getElementById("barra-relleno").style.width = `${((indiceActual + 1) / datos.totalPreguntas) * 100}%`;
 }
 
 /* Mostrar fin de partida */
@@ -166,7 +165,17 @@ function mostrarFinPartida() {
   botonConfirmar.disabled = true;
   botonVolver.disabled = indiceActual === 0;
   ponerTexto(document.getElementById("texto-pregunta"), "Fin de la partida", "End of the game");
+  
+  let estadisticas = {totalPreguntas: datos.totalPreguntas, 
+                      cPregInclusionTotal: datos.cPregInclusionTotal, 
+                      totalRespuestas: datos.totalRespuestas, 
+                      cRespBloq: datos.cRespBloq};
+
+  controlador.guardarEstadisticas(estadisticas);
+  
 }
+
+
 
 /* Construir el contenido del diálogo de info de partida */
 function construirInfoPartida() {
@@ -189,11 +198,7 @@ function construirInfoPartida() {
   const filas = [
     [textos.nombre, partida.nombre ?? "—"],
     [textos.respondidas, String(partida.indice)],
-    [textos.total, datos ? String(datos.totalPreguntas) : "—"],
-    [textos.respDisponibles, datos ? String(datos.cRespDisponibles ?? "—") : "—"],
-    [textos.respBloqueadas, datos ? String(datos.cRespBloq) : "—"],
-    [textos.pregInclusion, datos ? String(datos.cPregInclusionTotal) : "—"],
-    [textos.pregLimitacion, datos ? String(datos.cPregBloq) : "—"],
+    [textos.total, datos ? String(datos.totalPreguntas) : "—"]
   ];
 
   const fragmento = document.createDocumentFragment();

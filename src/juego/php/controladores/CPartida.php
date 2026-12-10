@@ -113,14 +113,16 @@
             /* Recorrer etapas/preguntas/respuestas y bloquear según requerimientos */
             $preguntasPlanas = [];
             $cRespBloq = 0;
-            $cPregBloq = 0;
             $cPregInclusionTotal = 0;
+            $cRespuestas = 0; // Técnicamente podemos hacer un preguntas x 4 pero si ese 4 cambia, ya no es escalable
 
             foreach($etapas as $etapa){
                 foreach($etapa['preguntas'] as $pregunta){
                     $bloqueadasPregunta = 0;
 
                     foreach($pregunta['respuestas'] as $j => $respuesta){
+                        $cRespuestas++;
+                        
                         $requerimientos = $modelo->obtenerRequerimientos($pregunta['id'], $respuesta['numRespuesta']);
                         $bloqueada = false;
 
@@ -150,8 +152,8 @@
                         }
                     }
 
+                    
                     $cRespBloq += $bloqueadasPregunta;
-                    if($bloqueadasPregunta > 0) $cPregBloq++;
                     if($bloqueadasPregunta === 0) $cPregInclusionTotal++;
 
                     $preguntasPlanas[] = [
@@ -171,11 +173,11 @@
 
             return [
                 'ok' => true,
-                'totalPreguntas' => count($preguntasPlanas),
                 'preguntas' => $preguntasPlanas,
-                'cRespBloq' => $cRespBloq,
-                'cPregBloq' => $cPregBloq,
+                'totalPreguntas' => count($preguntasPlanas),
                 'cPregInclusionTotal' => $cPregInclusionTotal,
+                'totalRespuestas' => $cRespuestas,
+                'cRespBloq' => $cRespBloq
             ];
         }
     }

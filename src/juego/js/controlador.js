@@ -47,6 +47,11 @@ export class Controlador {
     return this.modelo.obtenerPartida();
   }
 
+  /* Almacenar estadísticas partida */
+  guardarEstadisticas(estadisticas) {
+    this.modelo.guardarEstadisticasPartida(estadisticas);
+  }
+  
   /* Obtener progreso de la partida */
   async obtenerProgreso() {
     const partida = this.modelo.obtenerPartida();
@@ -69,5 +74,10 @@ export class Controlador {
   /* Retroceder respuesta */
   retrocederRespuesta() {
     return this.modelo.retrocederPartida();
+  }
+
+  /* Eliminar registro de Partida y Estadistica de Session Storage*/
+  limpiarInfoPartidaYEstadistica(){
+    this.modelo.limpiarInfoPartidaYEstadistica();
   }
 }

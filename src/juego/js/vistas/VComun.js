@@ -53,7 +53,10 @@ function enlazarMenu() {
     });
 
     dialogoSalida.addEventListener("close", () => {
-      if (dialogoSalida.returnValue === "aceptar") window.location.href = "./index.html";
+      if (dialogoSalida.returnValue === "aceptar"){
+          window.location.href = "./index.html";
+          controlador.limpiarInfoPartidaYEstadistica();
+      }
     });
   }
 }
