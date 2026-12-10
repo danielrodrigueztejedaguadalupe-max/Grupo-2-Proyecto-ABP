@@ -4,7 +4,9 @@
     class MPregunta extends MConexion {
 
         public function consultarPreguntas(){
-            $sql = "SELECT * FROM ".PREFIJO."preguntas";
+            $sql = "SELECT * FROM ".PREFIJO."preguntas
+                    ORDER BY posicion
+            ";
             return $this->fetchTodo($sql);
         }
 
