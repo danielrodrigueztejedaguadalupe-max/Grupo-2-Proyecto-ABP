@@ -1,60 +1,35 @@
 <?php
     require_once __DIR__ . './MConexion.php';
 
-    class MEtapa extends MConexion {
+    class MPregunta extends MConexion {
 
         public function consultarPreguntas(){
-            $sql = "SELECT * FROM ".PREFIJO."etapas";
+            $sql = "SELECT * FROM ".PREFIJO."preguntas
+                    ORDER BY posicion
+            ";
             return $this->fetchTodo($sql);
         }
 
-        public function crearPregunta($etapaCrear){
-            $sql = "INSERT INTO ".PREFIJO."etapas(posicion,texto_es,texto_en) VALUES(
-                        ?,?,?
+        public function crearPregunta($preguntaCrear){
+            $sql = "INSERT INTO ".PREFIJO."preguntas(idEtapa,posicion,texto_es,texto_en) VALUES(
+                        ?,?,?,?
                     )";
-            return $this->fetchTodo($sql, [$etapaCrear["posicion"],$etapaCrear["texto_es"],$etapaCrear["texto_en"]]);
+            return $this->fetchUno($sql, [$preguntaCrear["idEtapa"],$preguntaCrear["posicion"],$preguntaCrear["texto_es"],$preguntaCrear["texto_en"]]);
         }
 
-        public function editarPregunta($etapaEditar){
+        public function editarPregunta($preguntaEditar){
             $sql = "UPDATE ".PREFIJO."preguntas SET
                         idEtapa= ?, posicion = ?,texto_es = ?, texto_en = ?
-                        WHERE idPregunta = ? 
+                        WHERE id = ? 
                     ";
-            return $this->fetchTodo($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["idEtapa"]]);
+            return $this->fetchUno($sql, [$preguntaEditar["idEtapa"],$preguntaEditar["posicion"],$preguntaEditar["texto_es"],$preguntaEditar["texto_en"],$preguntaEditar["id"]]);
         }
 
-        public function borrarPregunta($idsEtapas){
-            // Cada vez que le des a borrar, se añade un idEtapa al array
-            $sql = "DELETE FROM ".PREFIJO."etapas
-                        WHERE idEtapa = ? 
+        public function borrarPregunta($idPreguntaBorrar){
+            $sql = "DELETE FROM ".PREFIJO."preguntas
+                        WHERE id = ? 
                     ";
-            $borrados = [];
-            foreach($idsEtapas as $idEtapa){
-                $borrados[] = $this->fetchUno($sql, $idEtapa);
-            }
-            return $borrados;
-        }
-
-
-        public function aplicarCambios($idsEtapasBorrar,$etapasEditar,$etapasCrear){
-            try{
-                $this->empezarTransaccion();
-                    foreach($idsEtapasBorrar as $idEtapaBorrar){
-                        $this->borrarEtapas($idEtapaBorrar);
-                    }
-                    foreach($etapasEditar as $etapaEditar){
-                        $this->editarEtapas($etapaEditar);
-                    }
-                    foreach($etapasCrear as $etapaCrear){
-                        $this->crearEtapas($etapaCrear);
-                    }
-                $this->confirmarTransaccion();
-            }
-            catch(PDOEXCEPTION $e){
-                $this->deshacerTransaccion();
-                throw $e;
-            }
-            
+            return $this->fetchUno($sql, $idPreguntaBorrar);;
         }
 
     }

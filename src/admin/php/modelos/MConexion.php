@@ -23,6 +23,10 @@
             return $this->conexion->rollBack(); 
         }
 
+        public function ultimoIdInsertado() {
+            return $this->conexion->lastInsertId();
+        }
+
         protected function ejecutar($sql, $params = []){
             try{
                 if(!empty($params)){

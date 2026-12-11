@@ -175,8 +175,6 @@ function mostrarFinPartida() {
   
 }
 
-
-
 /* Construir el contenido del diálogo de info de partida */
 function construirInfoPartida() {
   const partida = controlador.obtenerPartida();

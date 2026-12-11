@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+    <title>ADMINISTRACIÓN EL DADO</title>
+    <link href="./css/index.css" rel="stylesheet"/>
+    <link href="./css/editar_etapas.css" rel="stylesheet"/>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li>
+                    <a href="./inicio.html"><button id="boton-inicio">Inicio</button> </a>
+                </li>
+                <li class="activo">
+                    <a href="./listado_etapas.html"><button id="boton-gestion-contenido">Gestión contenido</button> </a>
+                </li>
+                <li>
+                    <a href="./info.html"><button id="boton-info">Info</button></a>
+                </li>
+                <li>
+                    <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <button id="boton-volver" type="button">← Volver</button>
+        <h1>EDITAR ETAPAS</h1>
+
+        <section id="section-listar-etapas">
+
+        </section>
+        <button id="boton-anadir-etapa" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button>
+    </main>
+    <footer>
+        <a href="./listado_etapas.html"><button id="boton-aplicar-cambios">Aplicar cambios</button></a>
+    </footer>
+
+    <dialog id="dialogo-borrar-etapa" class="dlg-borrar-etapa">
+        <h2>Eliminar etapa</h2>
+        <p>Esta etapa tiene preguntas asociadas. Si la eliminas, sus preguntas pasarán a un borrador (backlog). ¿Quieres continuar?</p>
+        <div class="acciones">
+            <button type="button" id="boton-cancelar-borrado">Cancelar</button>
+            <button type="button" id="boton-confirmar-borrado">Eliminar</button>
+        </div>
+    </dialog>
+    <dialog id="dialogo-volver" class="dlg-lente">
+        <h2>Salir sin aplicar</h2>
+        <p>Los cambios que no hayas aplicado se perderán. ¿Quieres volver igualmente?</p>
+        <div class="acciones">
+            <button type="button" id="boton-cancelar-volver">Seguir editando</button>
+            <button type="button" id="boton-confirmar-volver">Salir sin guardar</button>
+        </div>
+    </dialog>
+    <script type="module" src="./js/vistas/VModificarListado.js"></script>
+</body>
+</html>

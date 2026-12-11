@@ -12,7 +12,7 @@
             $sql = "INSERT INTO ".PREFIJO."etapas(posicion,texto_es,texto_en) VALUES(
                         ?,?,?
                     )";
-            return $this->fetchTodo($sql, [$etapaCrear["posicion"],$etapaCrear["texto_es"],$etapaCrear["texto_en"]]);
+            return $this->fetchUno($sql, [$etapaCrear["posicion"],$etapaCrear["texto_es"],$etapaCrear["texto_en"]]);
         }
 
         public function editarEtapa($etapaEditar){
@@ -20,35 +20,15 @@
                         posicion = ?,texto_es = ?, texto_en = ?
                         WHERE id = ? 
                     ";
-            return $this->fetchTodo($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["idEtapa"]]);
+            return $this->fetchUno($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["id"]]);
         }
 
-        public function borrarEtapas($idsEtapas){
+        public function borrarEtapa($idEtapa){
             $sql = "DELETE FROM ".PREFIJO."etapas
                         WHERE id = ? 
                     ";
-            $borrados = [];
-            foreach($idsEtapas as $idEtapa){
-                $borrados[] = $this->fetchUno($sql, $idEtapa);
-            }
-            return $borrados;
+            return $this->fetchUno($sql, $idEtapa);
         }
 
-
-        public function aplicarCambios($idsEtapasBorrar = [],$etapasEditar = [],$etapasCrear = []){
-            $operaciones = [];
-            if(!empty($idsEtapasBorrar))
-                foreach($idsEtapasBorrar as $idEtapaBorrar)
-                    $operaciones[] = $this->borrarEtapas($idEtapaBorrar);
-        
-            if(!empty($etapasEditar))
-                foreach($etapasEditar as $etapaEditar)
-                    $operaciones[] = $this->editarEtapas($etapaEditar);
-            
-            if(!empty($etapasCrear))
-                foreach($etapasCrear as $etapaCrear)
-                    $operaciones[] = $this->crearEtapas($etapaCrear);
-            return $operaciones;
-        }
     }
 ?>
