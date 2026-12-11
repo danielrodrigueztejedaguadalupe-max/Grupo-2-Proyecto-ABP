@@ -18,13 +18,13 @@
                 $this->modelo->empezarTransaccion();
                     if(!empty($idsEtapasBorrar))
                         foreach($idsEtapasBorrar as $idEtapaBorrar)
-                            $this->modelo->borrarEtapas($idEtapaBorrar);
+                            $this->modelo->borrarEtapa($idEtapaBorrar);
                     if(!empty($etapasEditar))
                         foreach($etapasEditar as $etapaEditar)
-                            $this->modelo->editarEtapas($etapaEditar);
+                            $this->modelo->editarEtapa($etapaEditar);
                     if(!empty($etapasCrear))
                         foreach($etapasCrear as $etapaCrear)
-                            $this->modelo->crearEtapas($etapaCrear);
+                            $this->modelo->crearEtapa($etapaCrear);
                 $this->modelo->confirmarTransaccion();
             }
             catch(PDOEXCEPTION $e){

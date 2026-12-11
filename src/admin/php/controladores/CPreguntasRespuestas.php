@@ -9,7 +9,7 @@
         public function __construct(){
             $this->modeloPreguntas = new MPregunta();
             $this->modeloRespuestas = new MRespuesta();
-            $this->modeloRespuestas = new MEstados();
+            $this->modeloEstados = new MEstados();
         }
 
         public function datosPreguntas(){
@@ -17,7 +17,22 @@
         }
 
         public function datosRespuestas(){
-            return this->modeloRespuestas->consultarRespuestas();
+            return $this->modeloRespuestas->consultarRespuestas();
+        }
+
+        // Devuelve las preguntas de una etapa (idEtapa llega por GET), cada una con sus respuestas dentro
+        public function datosPreguntasRespuestas(){
+            $idEtapa = $_GET['idEtapa'] ?? 0;
+            $preguntas = $this->modeloPreguntas->consultarPreguntasPorEtapa($idEtapa);
+            $respuestas = $this->modeloRespuestas->consultarRespuestasPorEtapa($idEtapa);
+
+            foreach($preguntas as $indice => $pregunta){
+                $preguntas[$indice]['respuestas'] = [];
+                foreach($respuestas as $respuesta)
+                    if($respuesta['idPregunta'] == $pregunta['id'])
+                        $preguntas[$indice]['respuestas'][] = $respuesta;
+            }
+            return $preguntas;
         }
 
         public function aplicarCambios($idsPreguntasBorrar = [], $preguntasEditar = [], $preguntasCrear = [], $respuestasEditar = [], $respuestasCrear = []){

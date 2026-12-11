@@ -1,5 +1,5 @@
 <?php
-    require_once __DIR__ . './MConexion.php';
+    require_once __DIR__ . '/MConexion.php';
 
     class MEstados extends MConexion {
 
