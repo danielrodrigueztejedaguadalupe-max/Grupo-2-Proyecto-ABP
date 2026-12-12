@@ -144,6 +144,9 @@ function mostrarPregunta(conservarSeleccion = false) {
   botonConfirmar.disabled = true;
   botonVolver.disabled = indiceActual === 0;
 
+  if (indiceActual === datos.totalPreguntas - 1) ponerTexto(botonConfirmar, "TERMINAR", "FINISH");
+  else ponerTexto(botonConfirmar, "CONFIRMAR", "CONFIRM");
+
   if (seleccionPrevia !== null) {
     const div = [...contenedorRespuestas.children].find(
       (el, i) => pregunta.respuestas[i]?.numRespuesta === seleccionPrevia
@@ -164,7 +167,6 @@ function mostrarFinPartida() {
   ocultarMensaje();
   botonConfirmar.disabled = true;
   botonVolver.disabled = indiceActual === 0;
-  ponerTexto(document.getElementById("texto-pregunta"), "Fin de la partida", "End of the game");
   
   let estadisticas = {totalPreguntas: datos.totalPreguntas, 
                       cPregInclusionTotal: datos.cPregInclusionTotal, 
@@ -172,8 +174,11 @@ function mostrarFinPartida() {
                       cRespBloq: datos.cRespBloq};
 
   controlador.guardarEstadisticas(estadisticas);
-  
+  window.location.href = "./resultados.html";
+
 }
+
+
 
 /* Construir el contenido del diálogo de info de partida */
 function construirInfoPartida() {

@@ -52,6 +52,10 @@ export class Controlador {
     this.modelo.guardarEstadisticasPartida(estadisticas);
   }
   
+  obtenerEstadisticas() {
+    return this.modelo.obtenerEstadisticasPartida();
+  }
+
   /* Obtener progreso de la partida */
   async obtenerProgreso() {
     const partida = this.modelo.obtenerPartida();

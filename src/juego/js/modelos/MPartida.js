@@ -50,6 +50,10 @@ export class MPartida {
     sessionStorage.setItem("estadisticas", JSON.stringify(estadisticas));
   }
 
+  obtenerEstadisticasPartida() {
+    return JSON.parse(sessionStorage.getItem("estadisticas"));
+  }
+
   obtenerPartida() {
     return JSON.parse(sessionStorage.getItem("partida"));
   }
