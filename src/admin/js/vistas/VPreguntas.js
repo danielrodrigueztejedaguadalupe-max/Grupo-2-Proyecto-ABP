@@ -1,15 +1,80 @@
 // Vista de modificar_etapa.html
-import { iniciarTraduccion } from "./VComun.js"; // importa la función que activa los botones de traducir
+import { iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador(); // objeto Controlador, sirve para pedir las etapas, preguntas y respuestas a la BD
 const tituloEtapa = document.getElementById("titulo-etapa"); // el <div> con el nombre y la descripción de la etapa
 const contenedor = document.getElementById("contenedor-preguntas"); // el <div> donde se pintan todas las preguntas
-const botonAnadirPregunta = document.getElementById("boton-anadir-pregunta"); // botón "+", las preguntas se colocan antes que él
+const botonAnadirPregunta = document.getElementById("boton-anadir-pregunta"); // botón "+" del footer, añade una pregunta nueva al final
 const idEtapa = new URLSearchParams(window.location.search).get("idEtapa"); // lee el idEtapa de la URL (modificar_etapa.html?idEtapa=2)
 
+let estados = []; // todos los estados de la BD (se piden una vez al cargar); con ellos se pintan los filtros de cada respuesta
+let barreras = []; // todas las barreras de la BD (se piden una vez al cargar); con ellas se rellena el select de cada respuesta
+const idsPreguntasBorrar = []; // ids de las preguntas a borrar de la BD (se usará al aplicar cambios)
+
+const dialogoEliminar = document.getElementById("dialogo-eliminar-pregunta"); // ventana emergente de "¿eliminar pregunta?"
+const botonCancelarEliminar = document.getElementById("boton-cancelar-eliminar"); // botón "Cancelar" de esa ventana
+const botonConfirmarEliminar = document.getElementById("boton-confirmar-eliminar"); // botón "Eliminar" de esa ventana
+const RESPUESTAS_POR_PREGUNTA = 4; // una pregunta nueva siempre tiene cuatro respuestas
+
+// pasa un código de la BD a texto para mostrar: "en-desarrollo" -> "En desarrollo"
+function formatearCodigo(codigo) {
+    const texto = (codigo ?? "").replaceAll("-", " ");
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+// crea los filtros de una respuesta: un grupo por categoría y un checkbox por estado (devuelve el div, no lo añade)
+// respuesta (sus datos, "estados" son los ids de los estados que ya tiene marcados)
+function crearFiltrosHTML(respuesta) {
+    const filtros = document.createElement("div");
+    filtros.classList.add("filtros-respuesta", "oculta"); // empieza oculto, se abre con la flecha
+
+    const grupos = new Map(); // codigo de la categoría -> su div .grupo-filtros (así los estados de una misma categoría van juntos)
+    estados.forEach(estado => { // recorre cada estado de la BD
+        const categoria = estado.codigoCategoria ?? "otros"; // si no tiene categoría va al grupo "otros"
+        if (!grupos.has(categoria)) { // si todavía no existe el grupo de esa categoría, lo crea
+            const grupo = document.createElement("div");
+            grupo.classList.add("grupo-filtros");
+            const etiqueta = document.createElement("span");
+            etiqueta.classList.add("etiqueta-filtro");
+            etiqueta.textContent = `${formatearCodigo(categoria)}:`;
+            grupo.append(etiqueta);
+            grupos.set(categoria, grupo);
+            filtros.append(grupo);
+        }
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = categoria; // todos los checkbox de una categoría comparten name
+        checkbox.value = estado.id; // el valor es el id del estado, es lo que se guardará en la BD
+        checkbox.checked = (respuesta.estados ?? []).includes(Number(estado.id)); // marcado si la respuesta ya tiene ese estado
+        label.append(checkbox, ` ${formatearCodigo(estado.codigoEstado)}`);
+        grupos.get(categoria).append(label);
+    });
+    return filtros;
+}
+
+// rellena el select de una respuesta con "Sin barrera" y todas las barreras de la BD
+// select (el <select> de la respuesta), idBarrera (la barrera que tiene la respuesta, null si no tiene o es nueva)
+function rellenarSelectBarreras(select, idBarrera) {
+    const sinBarrera = document.createElement("option"); // primera opción: sin barrera
+    sinBarrera.value = ""; // value vacío = sin barrera (en la BD será null)
+    sinBarrera.textContent = "Sin barrera";
+    select.append(sinBarrera);
+
+    barreras.forEach(barrera => { // recorre cada barrera de la BD
+        const opcion = document.createElement("option");
+        opcion.value = barrera.id; // el valor es el id de la barrera, es lo que se guardará en la BD
+        opcion.textContent = barrera.texto_es ?? barrera.codigo; // se muestra su texto (si no tiene, su código)
+        select.append(opcion);
+    });
+
+    select.value = idBarrera ?? ""; // deja marcada la de la BD; si no tiene (null) queda "Sin barrera"
+}
+
 // crea el HTML de una respuesta y lo devuelve (no lo añade a la página)
-// respuesta (sus datos: numRespuesta, texto_es, texto_en, idBarrera, codigo)
+// respuesta (sus datos: numRespuesta, texto_es, texto_en, idBarrera)
 function crearRespuestaHTML(respuesta) {
     const item = document.createElement("div");
     item.classList.add("respuesta");
@@ -18,40 +83,43 @@ function crearRespuestaHTML(respuesta) {
         <div class="fila-respuesta">
             <p class="nombre-respuesta">Respuesta ${respuesta.numRespuesta}</p>
             <div class="campo-traducible">
+                <span>ES</span>
                 <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
+                <span>EN</span>
                 <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
             </div>
-            <select class="select-categoria"><option></option></select>
+            <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
+            <select class="select-categoria" aria-label="Barrera"></select>
             <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
             <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
         </div>
-    `;
+    `; // la flecha empieza en close-small porque los filtros empiezan ocultos
     // los textos se ponen por .value y no dentro del HTML de arriba: así unas comillas en el texto no rompen el input
     item.querySelector(".texto-es").value = respuesta.texto_es ?? "";
     item.querySelector(".texto-en").value = respuesta.texto_en ?? "";
-    const opcion = item.querySelector(".select-categoria option"); // por ahora el select solo tiene la barrera que ya tiene la respuesta
-    opcion.value = respuesta.idBarrera ?? ""; // si no tiene barrera (null) queda vacío
-    opcion.textContent = respuesta.codigo ?? "sin categoría";
+    rellenarSelectBarreras(item.querySelector(".select-categoria"), respuesta.idBarrera); // select con todas las barreras y la de la respuesta marcada
+    item.append(crearFiltrosHTML(respuesta)); // los filtros van debajo de la fila de la respuesta
     return item; // devuelve el div terminado para que quien llame lo añada a la página
 }
 
 // crea el HTML de una pregunta con todas sus respuestas dentro y lo devuelve (no lo añade a la página)
-// pregunta (sus datos y su array "respuestas"), posPregunta (el número que se muestra)
-function crearPreguntaHTML(pregunta, posPregunta) {
+// pregunta (sus datos y su array "respuestas"), posPregunta (el número que se muestra), vieneDeBD (true si ya existe en la BD)
+function crearPreguntaHTML(pregunta, posPregunta, vieneDeBD) {
     const item = document.createElement("div");
     item.classList.add("pregunta");
-    item.setAttribute("data-id-pregunta", pregunta.id); // guarda el id de la pregunta en el div para localizarla luego
+    if (vieneDeBD) item.setAttribute("data-id-pregunta", pregunta.id); // si ya existe en la BD, guarda su id en el div para localizarla luego
     item.innerHTML = `
         <div class="fila-pregunta">
             <p class="nombre-pregunta">Pregunta ${posPregunta}</p>
             <div class="campo-traducible">
+                <span>ES</span>
                 <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
+                <span>EN</span>
                 <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
             </div>
+            <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
             <button class="boton-eliminar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
-            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-open"></use></svg></button>
+            <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close"></use></svg></button>
         </div>
     `;
     item.querySelector(".texto-es").value = pregunta.texto_es ?? ""; // igual que en las respuestas, los textos se ponen por .value
@@ -59,7 +127,7 @@ function crearPreguntaHTML(pregunta, posPregunta) {
 
     if (pregunta.respuestas.length > 0) { // si la pregunta no tiene respuestas, no se crea la lista
         const listaRespuestas = document.createElement("div");
-        listaRespuestas.classList.add("lista-respuestas");
+        listaRespuestas.classList.add("lista-respuestas", "oculta"); // empieza oculta, se abre con la flecha
         pregunta.respuestas.forEach(respuesta => { // recorre cada respuesta de esta pregunta
             listaRespuestas.append(crearRespuestaHTML(respuesta)); // la crea y la añade a la lista
         });
@@ -90,12 +158,14 @@ async function listarPreguntas() {
         return;
     }
     try {
+        estados = await controlador.obtenerEstados(); // pide todos los estados; hacen falta antes de pintar las respuestas
+        barreras = await controlador.obtenerBarreras(); // pide todas las barreras; también hacen falta antes de pintar las respuestas
         const preguntas = await controlador.obtenerPreguntasRespuestas(idEtapa); // pide las preguntas (cada una con sus respuestas) y espera la respuesta
         let posPregunta = 1; // contador para numerar las preguntas desde 1
 
         preguntas.forEach(pregunta => { // recorre cada pregunta recibida
-            const item = crearPreguntaHTML(pregunta, posPregunta); // crea su div con sus respuestas dentro
-            botonAnadirPregunta.before(item); // lo coloca justo antes del botón "+", que se queda al final
+            const item = crearPreguntaHTML(pregunta, posPregunta, true); // crea su div con sus respuestas dentro (true = viene de la BD)
+            contenedor.append(item); // la añade al final del contenedor
             posPregunta++; // suma 1 al contador
         });
     } catch (error) {
@@ -103,6 +173,98 @@ async function listarPreguntas() {
     }
 }
 
+// muestra u oculta un bloque y cambia el icono de su flecha
+// boton (la flecha pulsada), bloque (lo que se pliega), iconoAbierto / iconoCerrado (ids del icono en spline.svg)
+function alternarDesplegable(boton, bloque, iconoAbierto, iconoCerrado) {
+    const oculto = bloque.classList.toggle("oculta"); // display: none si pasa a oculto, vuelve a verse si deja de estarlo
+    boton.classList.toggle("desplegado", !oculto); // "desplegado" solo mientras el bloque se ve
+    boton.querySelector("use").setAttribute("href", `./icons/spline.svg#${oculto ? iconoCerrado : iconoAbierto}`); // cambia el icono
+}
+
+// deja la respuesta vacía: textos en blanco y filtros sin marcar (el select no se toca)
+function limpiarRespuesta(respuesta) {
+    respuesta.querySelectorAll("input").forEach(input => {
+        if (input.type === "checkbox") input.checked = false; // los checkbox se desmarcan
+        else input.value = ""; // los textos se vacían
+    });
+}
+
+// elimina una pregunta de la pantalla (y apunta su id si venía de la BD)
+// pregunta (el div .pregunta que se quiere eliminar)
+async function eliminarPregunta(pregunta) {
+    const confirmado = await pedirConfirmacion(dialogoEliminar, botonConfirmarEliminar, botonCancelarEliminar); // espera (await) a que el usuario responda en el diálogo
+    if (!confirmado) return; // si cancela, sale de la función sin borrar nada
+
+    const idPregunta = pregunta.getAttribute("data-id-pregunta"); // lee el id guardado en el div (null si es una pregunta nueva)
+    if (idPregunta) idsPreguntasBorrar.push(Number(idPregunta)); // si existe en la BD, guarda su id (convertido a número) para borrarla al aplicar cambios
+
+    pregunta.remove(); // quita el div de la página
+    renumerarPreguntas(); // actualiza los números de las que quedan
+}
+
+// click dentro del contenedor: un solo listener para todos los botones (delegación de eventos), también los de lo que se pinta después
+contenedor.addEventListener("click", (evento) => {
+    const botonLimpiar = evento.target.closest(".boton-limpiar"); // busca si lo pulsado es (o está dentro de) un botón de limpiar
+    if (botonLimpiar) {
+        limpiarRespuesta(botonLimpiar.closest(".respuesta"));
+        return;
+    }
+
+    const botonEliminar = evento.target.closest(".boton-eliminar"); // lo mismo con el botón de eliminar pregunta
+    if (botonEliminar) {
+        eliminarPregunta(botonEliminar.closest(".pregunta"));
+        return;
+    }
+
+    const botonDesplegar = evento.target.closest(".boton-desplegar"); // lo mismo con la flecha
+    if (!botonDesplegar) return; // si no es ninguno de los tres, sale
+
+    const respuesta = botonDesplegar.closest(".respuesta"); // si está dentro de una respuesta, es la flecha de esa respuesta
+    if (respuesta) {
+        alternarDesplegable(botonDesplegar, respuesta.querySelector(".filtros-respuesta"), "icon-open-small", "icon-close-small"); // pliega sus filtros
+    } else { // si no, es la flecha de la pregunta
+        const lista = botonDesplegar.closest(".pregunta").querySelector(".lista-respuestas");
+        if (lista) alternarDesplegable(botonDesplegar, lista, "icon-open", "icon-close"); // pliega sus respuestas (una pregunta sin lista no hace nada)
+    }
+});
+
+// click en "+": añade una pregunta nueva vacía con sus cuatro respuestas vacías
+botonAnadirPregunta.addEventListener("click", () => {
+    const respuestas = []; // las cuatro respuestas vacías
+    for (let numRespuesta = 1; numRespuesta <= RESPUESTAS_POR_PREGUNTA; numRespuesta++) {
+        respuestas.push({ numRespuesta, texto_es: "", texto_en: "", idBarrera: null, codigo: null, estados: [] });
+    }
+    const posPregunta = contenedor.querySelectorAll(".pregunta").length + 1; // cuenta las preguntas que hay y suma 1 para el número de la nueva
+    const item = crearPreguntaHTML({ texto_es: "", texto_en: "", respuestas }, posPregunta, false); // false = no viene de la BD
+    contenedor.append(item); // la añade al final
+    item.scrollIntoView({ behavior: "smooth" }); // baja hasta ella para que se vea
+});
+
+// DRAG AND DROP (solo entre preguntas)
+
+// recorre las preguntas y les pone "Pregunta 1", "Pregunta 2" según su orden actual
+function renumerarPreguntas() {
+    renumerar(contenedor, ".pregunta", ".nombre-pregunta", "Pregunta"); // usa la función común de VComun.js
+}
+
+// una pregunta solo se puede arrastrar si se agarra por su nombre ("Pregunta 1"); así los inputs siguen permitiendo seleccionar texto
+contenedor.addEventListener("mousedown", (evento) => {
+    const nombre = evento.target.closest(".nombre-pregunta");
+    if (nombre) nombre.closest(".pregunta").setAttribute("draggable", "true");
+});
+
+// si se suelta el ratón sin haber arrastrado, la pregunta deja de ser arrastrable
+contenedor.addEventListener("mouseup", () => {
+    contenedor.querySelectorAll(".pregunta[draggable]").forEach(pregunta => pregunta.removeAttribute("draggable"));
+});
+
+// al soltar una pregunta deja de ser arrastrable (hasta que se agarre otra vez por el nombre) y se renumeran
+activarArrastre(contenedor, ".pregunta", (pregunta) => {
+    pregunta.removeAttribute("draggable");
+    renumerarPreguntas();
+});
+
+iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo
 iniciarTraduccion(contenedor); // activa los botones de traducir dentro del contenedor
 mostrarTituloEtapa(); // al cargar la página, pinta el título de la etapa
-listarPreguntas(); // al cargar la página, pide las preguntas y las pinta
+listarPreguntas(); // al cargar la página, pide las preguntas y las pinta

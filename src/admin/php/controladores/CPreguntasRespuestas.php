@@ -2,7 +2,6 @@
     require_once __DIR__ . '/../modelos/MPregunta.php';
     require_once __DIR__ . '/../modelos/MRespuesta.php';
     require_once __DIR__ . '/../modelos/MEstados.php';
-    require_once __DIR__ . '/../config/configuracion.php';
     class CPreguntasRespuestas {
 
         private $modeloPreguntas,$modeloRespuestas,$modeloEstados;
@@ -12,75 +11,79 @@
             $this->modeloEstados = new MEstados();
         }
 
-        public function datosPreguntas(){
-            return $this->modeloPreguntas->consultarPreguntas();
-        }
-
-        public function datosRespuestas(){
-            return $this->modeloRespuestas->consultarRespuestas();
-        }
-
         // Devuelve las preguntas de una etapa (idEtapa llega por GET), cada una con sus respuestas dentro
         public function datosPreguntasRespuestas(){
             $idEtapa = $_GET['idEtapa'] ?? 0;
             $preguntas = $this->modeloPreguntas->consultarPreguntasPorEtapa($idEtapa);
             $respuestas = $this->modeloRespuestas->consultarRespuestasPorEtapa($idEtapa);
+            $requerimientos = $this->modeloEstados->consultarRequerimientosPorEtapa($idEtapa);
 
             foreach($preguntas as $indice => $pregunta){
                 $preguntas[$indice]['respuestas'] = [];
                 foreach($respuestas as $respuesta)
-                    if($respuesta['idPregunta'] == $pregunta['id'])
+                    if($respuesta['idPregunta'] == $pregunta['id']){
+                        // ids de los estados que pide esta respuesta (los filtros marcados)
+                        $respuesta['estados'] = [];
+                        foreach($requerimientos as $requerimiento)
+                            if($requerimiento['idPregunta'] == $respuesta['idPregunta'] && $requerimiento['numRespuesta'] == $respuesta['numRespuesta'])
+                                $respuesta['estados'][] = (int)$requerimiento['idEstado'];
                         $preguntas[$indice]['respuestas'][] = $respuesta;
+                    }
             }
             return $preguntas;
         }
 
-        public function aplicarCambios($idsPreguntasBorrar = [], $preguntasEditar = [], $preguntasCrear = [], $respuestasEditar = [], $respuestasCrear = []){
-/* QUÉ TRAE CADA ARRAY: EJEMPLOS
+        public function aplicarCambios($datos){
+/* QUÉ TRAE $datos (cualquier lista puede faltar): EJEMPLOS
 
     idsPreguntasBorrar = [1,2,3...]; UNIDIMENSIONAL
 
-    índices:           id, posicion,  texto_es,       texto_en
-    preguntasEditar = [ 1,    1,   'titulo-español','title-english',]; BIDIMENSIONAL
+    preguntasEditar = [ ['id'=>1,'idEtapa'=>1,'posicion'=>1,'texto_es'=>'titulo-español','texto_en'=>'title-english'], ... ]
 
-    índices:           posicion,  texto_es,       texto_en
-    preguntasCrear = [    1,   'titulo-español','title-english',]; BIDIMENSIONAL
+    preguntasCrear = [ [
+        'idEtapa'=>1,'posicion'=>1,'texto_es'=>'titulo-español','texto_en'=>'title-english',
+        'respuestas'=>[ ['texto_es'=>'...','texto_en'=>'...','idBarrera'=>1,'estados'=>[1,2,3]], ... ]  // sus respuestas, en orden: la primera es la 1
+    ], ... ]
 
-    índices:            idPregunta, numRespuesta,    texto_es,          texto_en,      idBarrera     estados
-    respuestasEditar = [    1,            1,      'titulo-español',  'title-english',      1     ,   [1,2,3]]; BIDIMENSIONAL, CON UNIDIMENSIONAL DENTRO
-    
-    índices:               texto_es,          texto_en,      idBarrera     estados
-    respuestasCrear = [ 'titulo-español',  'title-english',      1     ,   [1,2,3]]; BIDIMENSIONAL(4), CON UNIDIMENSIONAL DENTRO
+    respuestasEditar = [ ['idPregunta'=>1,'numRespuesta'=>1,'texto_es'=>'...','texto_en'=>'...','idBarrera'=>1,'estados'=>[1,2,3]], ... ]
 */
+            $idsPreguntasBorrar = $datos['idsPreguntasBorrar'] ?? [];
+            $preguntasEditar = $datos['preguntasEditar'] ?? [];
+            $preguntasCrear = $datos['preguntasCrear'] ?? [];
+            $respuestasEditar = $datos['respuestasEditar'] ?? [];
+
             try{
-                $this->modeloPreguntas->empezarTransaccion();
-                    if(!empty($idsPreguntasBorrar))
-                        foreach($idsPreguntasBorrar as $idPreguntaBorrar)
-                            $this->modeloPreguntas->borrarPregunta($idPreguntaBorrar);
-                    if(!empty($preguntasEditar))
-                        foreach($preguntasEditar as $preguntaEditar)
-                            $this->modeloPreguntas->editarPregunta($preguntaEditar);
-                    if(!empty($preguntasCrear))
-                        foreach($preguntasCrear as $preguntaCrear){
-                            $this->modeloPreguntas->crearPregunta($preguntaCrear);
-                            $idPreguntaCreada = $this->modeloPreguntas->ultimoIdInsertado();
-                            //Crea 4 respuestas con el id de la pregunta recién creada, y números en bucle
-                            for($numRespuesta = 1; $numRespuesta < 4; $numRespuesta++){
-                                $this->modeloRespuestas->crearRespuesta($idPreguntaCreada,$numRespuesta,$respuestasCrear[$numRespuesta]);
-                                //Al crear la respuesta, insertar estados, si tiene.
-                                if(!empty($respuestasCrear[$numRespuesta]["estados"]))
-                                    foreach($respuestaCrear["estados"] as $requerimiento)
-                                        $this->modeloEstados->crearRequerimiento($idPreguntaCreada,$numRespuesta,$requerimiento);
-                            }
+                $this->modeloPreguntas->empezarTransaccion(); // los tres modelos comparten conexión, así que la transacción vale para todos
+                    foreach($idsPreguntasBorrar as $idPreguntaBorrar)
+                        $this->modeloPreguntas->borrarPregunta($idPreguntaBorrar);
+                    foreach($preguntasEditar as $preguntaEditar)
+                        $this->modeloPreguntas->editarPregunta($preguntaEditar);
+                    foreach($preguntasCrear as $preguntaCrear){
+                        $this->modeloPreguntas->crearPregunta($preguntaCrear);
+                        $idPreguntaCreada = $this->modeloPreguntas->ultimoIdInsertado();
+                        //Crea las respuestas con el id de la pregunta recién creada, numeradas desde 1
+                        foreach($preguntaCrear['respuestas'] as $indice => $respuestaCrear){
+                            $numRespuesta = $indice + 1;
+                            $this->modeloRespuestas->crearRespuesta($idPreguntaCreada,$numRespuesta,$respuestaCrear);
+                            //Al crear la respuesta, insertar estados, si tiene.
+                            foreach(($respuestaCrear['estados'] ?? []) as $idEstado)
+                                $this->modeloEstados->crearRequerimientos($idPreguntaCreada,$numRespuesta,$idEstado);
                         }
-                    if(!empty($respuestasEditar))
-                        foreach($respuestasEditar as $respuestaEditar)
-                            $this->modelo->editarRespuesta($respuestaEditar);
+                    }
+                    foreach($respuestasEditar as $respuestaEditar){
+                        $this->modeloRespuestas->editarRespuesta($respuestaEditar);
+                        //Los estados se borran todos y se vuelven a insertar los marcados
+                        $this->modeloEstados->borrarRequerimientos($respuestaEditar['idPregunta'],$respuestaEditar['numRespuesta']);
+                        foreach(($respuestaEditar['estados'] ?? []) as $idEstado)
+                            $this->modeloEstados->crearRequerimientos($respuestaEditar['idPregunta'],$respuestaEditar['numRespuesta'],$idEstado);
+                    }
                 $this->modeloPreguntas->confirmarTransaccion();
+                return ['ok' => true];
             }
-            catch(PDOEXCEPTION $e){
-                $this->modelo->deshacerTransaccion();
-                throw $e;
+            catch(PDOException $e){
+                $this->modeloPreguntas->deshacerTransaccion();
+                error_log($e->getMessage());
+                return ['ok' => false, 'mensaje' => 'No se pudieron aplicar los cambios'];
             }
         }
 

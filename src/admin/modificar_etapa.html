@@ -29,9 +29,7 @@
         </header>
         <main>
             <div id="cabecera-modificar-etapa">
-                <button id="boton-volver" type="button">
-                    <a href="./listado_etapas.html">← Volver</a>
-                </button>
+                <button id="boton-volver" type="button">← Volver</button>
                 <h1>MODIFICAR ETAPA</h1>
             </div>
 
@@ -42,13 +40,29 @@
                 </div>
 
                 <div id="contenedor-preguntas">
-                    <button id="boton-anadir-pregunta" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button>
                 </div>
             </section>
         </main>
         <footer>
+            <button id="boton-anadir-pregunta" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button>
             <button id="boton-aplicar-cambios">Aplicar cambios</button>
         </footer>
+        <dialog id="dialogo-eliminar-pregunta" class="dlg-borrar-etapa">
+            <h2>Eliminar pregunta</h2>
+            <p>Se eliminará la pregunta con todas sus respuestas cuando apliques los cambios. ¿Quieres continuar?</p>
+            <div class="acciones">
+                <button type="button" id="boton-cancelar-eliminar">Cancelar</button>
+                <button type="button" id="boton-confirmar-eliminar">Eliminar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-volver" class="dlg-lente">
+            <h2>Salir sin aplicar</h2>
+            <p>Los cambios que no hayas aplicado no se conservarán. ¿Quieres volver igualmente?</p>
+            <div class="acciones">
+                <button type="button" id="boton-cancelar-volver">Seguir editando</button>
+                <button type="button" id="boton-confirmar-volver">Salir sin guardar</button>
+            </div>
+        </dialog>
         <script type="module" src="./js/vistas/VPreguntas.js"></script>
     </body>
-</html>
+</html>

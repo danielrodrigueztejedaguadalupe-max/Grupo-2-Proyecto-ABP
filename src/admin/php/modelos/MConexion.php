@@ -4,11 +4,15 @@
     class MConexion {
 
         protected $conexion;
+        private static $conexionCompartida = null; // una única conexión para todos los modelos, así comparten la misma transacción
 
         public function __construct(){
-            $datos = "mysql:host=".SERVIDOR.";dbname=".BBDD.";charset=utf8mb4"; 
-            $this->conexion = new PDO($datos, USUARIO, PASSWORD);
-            $this->conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            if(self::$conexionCompartida === null){ // solo se conecta la primera vez
+                $datos = "mysql:host=".SERVIDOR.";dbname=".BBDD.";charset=utf8mb4"; 
+                self::$conexionCompartida = new PDO($datos, USUARIO, PASSWORD);
+                self::$conexionCompartida->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            }
+            $this->conexion = self::$conexionCompartida;
         }
 
         public function empezarTransaccion(){ 
@@ -53,6 +57,7 @@
             }
         }
 
+        // SELECT: devuelve todas las filas (una lista vacía si no hay o si falla la consulta)
         protected function fetchTodo($sql, $params = []){
 
             $res = $this->ejecutar($sql, $params);
@@ -70,33 +75,16 @@
             return $lista;
         }
 
-        protected function fetchUno($sql, $params = []){
-
-            $res = $this->ejecutar($sql, $params);
-
-            if(!$res['ok']) {
-               return null; 
-            }
-
-            $fila = $res['resultado']->fetch(PDO::FETCH_ASSOC);
-
-            if($fila === false){
-                return null;
-            }
-            return $fila;
-        }
-
-        protected function existe($sql, $params = []){
+        // INSERT, UPDATE y DELETE: devuelve cuántas filas ha tocado y, si falla, lanza la excepción para que el controlador deshaga la transacción
+        protected function ejecutarCambio($sql, $params = []){
 
             $res = $this->ejecutar($sql, $params);
 
             if(!$res['ok']){
-                return false;
+                throw new PDOException($res['error']);
             }
 
-            $fila = $res['resultado']->fetch(PDO::FETCH_ASSOC);
-            
-            return $fila !== false;
+            return $res['resultado']->rowCount();
         }
     }
 ?>

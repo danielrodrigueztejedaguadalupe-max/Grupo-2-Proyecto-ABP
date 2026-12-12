@@ -1,1 +1,0 @@
-// Vista de index.html (inicio de sesión). Pendiente: falta el PHP que compruebe el usuario

@@ -2,14 +2,17 @@
 import { MGestionContenido } from "./modelos/MGestionContenido.js";
 import { MEtapa } from "./modelos/MEtapa.js";
 import { MPregunta } from "./modelos/MPregunta.js";
-/*import { MUsuario } from "./modelos/MUsuario.js";*/
+import { MEstados } from "./modelos/MEstados.js";
+import { MBarrera } from "./modelos/MBarrera.js";
 
 export class Controlador {
 
 
   mGestionContenido = new MGestionContenido();
-  mEstapa = new MEtapa();
+  mEtapa = new MEtapa();
   mPregunta = new MPregunta();
+  mEstados = new MEstados();
+  mBarrera = new MBarrera();
 
   // ----------------- GESTION CONTENIDO --------------------
 
@@ -37,7 +40,7 @@ export class Controlador {
   // --------------------- ETAPAS ------------------------------
 
   obtenerEtapas() {
-      return this.mEstapa.obtenerEtapas();
+      return this.mEtapa.obtenerEtapas();
   }
 
   // ------------- PREGUNTAS Y RESPUESTAS --------------------
@@ -46,4 +49,16 @@ export class Controlador {
     return this.mPregunta.obtenerPreguntasRespuestas(idEtapa);
   }
 
-}
+  // ------------------------ ESTADOS ------------------------------
+
+  obtenerEstados() {
+    return this.mEstados.obtenerEstados();
+  }
+
+  // ------------------------ BARRERAS -----------------------------
+
+  obtenerBarreras() {
+    return this.mBarrera.obtenerBarreras();
+  }
+
+}

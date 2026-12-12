@@ -1,7 +1,6 @@
 <?php
 
     require_once __DIR__ . '/../modelos/MEtapa.php';
-    require_once __DIR__ . '/../config/configuracion.php';
     class CEtapa {
 
         private $modelo;
@@ -13,23 +12,26 @@
             return $this->modelo->consultarEtapas();
         }
 
-        public function aplicarCambios($idsEtapasBorrar = [], $etapasEditar = [], $etapasCrear = []){
+        // $datos trae tres listas (cualquiera puede faltar):
+        //   idsEtapasBorrar = [1,2,3...]
+        //   etapasEditar    = [ ['id'=>1,'posicion'=>1,'texto_es'=>'...','texto_en'=>'...'], ... ]
+        //   etapasCrear     = [ ['posicion'=>1,'texto_es'=>'...','texto_en'=>'...'], ... ]
+        public function aplicarCambios($datos){
             try{
                 $this->modelo->empezarTransaccion();
-                    if(!empty($idsEtapasBorrar))
-                        foreach($idsEtapasBorrar as $idEtapaBorrar)
-                            $this->modelo->borrarEtapa($idEtapaBorrar);
-                    if(!empty($etapasEditar))
-                        foreach($etapasEditar as $etapaEditar)
-                            $this->modelo->editarEtapa($etapaEditar);
-                    if(!empty($etapasCrear))
-                        foreach($etapasCrear as $etapaCrear)
-                            $this->modelo->crearEtapa($etapaCrear);
+                    foreach(($datos['idsEtapasBorrar'] ?? []) as $idEtapaBorrar)
+                        $this->modelo->borrarEtapa($idEtapaBorrar);
+                    foreach(($datos['etapasEditar'] ?? []) as $etapaEditar)
+                        $this->modelo->editarEtapa($etapaEditar);
+                    foreach(($datos['etapasCrear'] ?? []) as $etapaCrear)
+                        $this->modelo->crearEtapa($etapaCrear);
                 $this->modelo->confirmarTransaccion();
+                return ['ok' => true];
             }
-            catch(PDOEXCEPTION $e){
+            catch(PDOException $e){
                 $this->modelo->deshacerTransaccion();
-                throw $e;
+                error_log($e->getMessage());
+                return ['ok' => false, 'mensaje' => 'No se pudieron aplicar los cambios'];
             }
         }
 

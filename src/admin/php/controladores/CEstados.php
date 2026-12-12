@@ -1,8 +1,7 @@
 <?php
 
     require_once __DIR__ . '/../modelos/MEstados.php';
-    require_once __DIR__ . '/../config/configuracion.php';
-    class CEtapa {
+    class CEstados {
 
         private $modelo;
         public function __construct(){
@@ -11,10 +10,6 @@
 
         public function datosEstados(){
             return $this->modelo->consultarEstados();
-        }
-
-        public function datosRequerimientos(){
-            return $this->modelo->consultarRequerimientos();
         }
 
     }

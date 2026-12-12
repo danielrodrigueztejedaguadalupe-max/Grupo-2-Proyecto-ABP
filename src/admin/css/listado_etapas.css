@@ -100,11 +100,6 @@ main h1 {
     height: 32px;
 }
 
-.boton-eliminar {
-    background-color: white;
-    color: var(--marron-oscuro);
-}
-
 .boton-editar {
     background-color: var(--beige-claro);
     color: var(--rojo-oscuro);
@@ -143,4 +138,4 @@ footer {
     font-size: 1.4rem;
     font-weight: bold;
     cursor: pointer;
-}
+}

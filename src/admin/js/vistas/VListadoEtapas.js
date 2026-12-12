@@ -1,4 +1,3 @@
-import { iniciarTraduccion } from "./VComun.js"; // importa la función que activa los botones de traducir
 import { Controlador } from "../controlador.js";
 
 const controladorEtapas = new Controlador(); // objeto Controlador, sirve para pedir las etapas a la BD
@@ -24,5 +23,4 @@ async function listarEtapas() {
     });
 }
 
-iniciarTraduccion(seccion); // activa los botones de traducir dentro de la sección
-listarEtapas(); // al cargar la página, pide las etapas y las pinta
+listarEtapas(); // al cargar la página, pide las etapas y las pinta

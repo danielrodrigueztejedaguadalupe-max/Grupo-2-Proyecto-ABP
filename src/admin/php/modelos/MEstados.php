@@ -7,25 +7,36 @@
         public function consultarEstados(){
             $sql = "SELECT estados.id,estados.codigo AS codigoEstado,estados.idCategoria,categorias.codigo AS codigoCategoria
                     FROM ".PREFIJO."estados AS estados
-                    LEFT JOIN ".PREFIJO."categorias AS categorias ON estados.id = categorias.id
+                    LEFT JOIN ".PREFIJO."categorias AS categorias ON estados.idCategoria = categorias.id
+                    ORDER BY estados.idCategoria, estados.id
             ";
             return $this->fetchTodo($sql);
         }
-        // Usado por el controlador de Estados
-        public function consultarRequerimientos(){
+
+        // Usado por el controlador de Preguntas y Respuestas (solo los de las preguntas de una etapa)
+        public function consultarRequerimientosPorEtapa($idEtapa){
             $sql = "SELECT requerimientos.idPregunta,requerimientos.numRespuesta,requerimientos.idEstado
                     FROM ".PREFIJO."requerimientos AS requerimientos
-                    INNER JOIN ".PREFIJO."respuestas AS respuestas 
-                    ON (requerimientos.idPregunta = respuestas.idPregunta AND requerimientos.numRespuesta = respuestas.numRespuesta)
+                    INNER JOIN ".PREFIJO."preguntas AS preguntas ON requerimientos.idPregunta = preguntas.id
+                    WHERE preguntas.idEtapa = ?
             ";
-            return $this->fetchTodo($sql);
+            return $this->fetchTodo($sql,[$idEtapa]);
         }
+        
         // Usado por el controlador de Preguntas y Respuestas
         public function crearRequerimientos($idPregunta,$numRespuesta,$idEstado){
             $sql = "INSERT INTO ".PREFIJO."requerimientos VALUES(
                     ?,?,?
             )";
-            return $this->fetchUno($sql,[$idPregunta,$numRespuesta,$idEstado]);
+            return $this->ejecutarCambio($sql,[$idPregunta,$numRespuesta,$idEstado]);
+        }
+
+        // Usado por el controlador de Preguntas y Respuestas: borra todos los estados de una respuesta (para volver a insertar los marcados)
+        public function borrarRequerimientos($idPregunta,$numRespuesta){
+            $sql = "DELETE FROM ".PREFIJO."requerimientos
+                    WHERE idPregunta = ? AND numRespuesta = ?
+            ";
+            return $this->ejecutarCambio($sql,[$idPregunta,$numRespuesta]);
         }
 
     }
