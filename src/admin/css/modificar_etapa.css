@@ -1,14 +1,3 @@
-/* =====================================================================
-   MODIFICAR ETAPA
-   Colores finales (la página es blanca):
-     sección      sin fondo               textos rojo oscuro
-     pregunta     rojo oscuro             textos blancos
-     respuesta    beige oscuro            textos rojo oscuro
-     campos       blanco, texto rojo oscuro
-     botones      blanco, icono marrón oscuro (la flecha va sin fondo:
-                  blanca en la pregunta, rojo oscuro en la respuesta)
-   ===================================================================== */
-
 main {
     flex: 1;
     height: 80vh;
@@ -385,4 +374,4 @@ footer {
 
 #boton-aplicar-cambios:hover {
     filter: brightness(1.2);
-}
+}
