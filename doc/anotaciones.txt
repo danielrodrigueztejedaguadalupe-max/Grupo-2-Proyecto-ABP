@@ -1,0 +1,6 @@
+Dentro de las etiquetas dialog, ponemos aria-labelledby o aria-label: 
+    Es para que los lectores de pantalla lean el título del diálogo correctamente cuando se abre. 
+    No afecta al diseño visual, solo a la accesibilidad (personas ciegas)
+    aria-label: ponemos el texto directamente
+    aria-labelledby: indicamos el id del elemento que contiene el texto a leer
+

@@ -1,53 +1,33 @@
 <?php
-    require_once __DIR__ . './MConexion.php';
-
+    require_once __DIR__ . '/MConexion.php';
+    require_once __DIR__ . '/../config/configuracion.php';
     class MEtapa extends MConexion {
 
-        /*
-            Cuando se 
-            
-        */
+        public function consultarEtapas(){
+            $sql = "SELECT * FROM ".PREFIJO."etapas";
+            return $this->fetchTodo($sql);
+        }
 
-        public function crearEtapa($etapas = []){
-           /* Qué contendría el array:
-            * $etapas[0] = [7,"texto etapa numero 7","text of milestone number 7"]
-            * $etapas[1] = [8,"texto etapa numero 8","text of milestone number 8"]
-            * $etapas[2] = [9,"texto etapa numero 9","text of milestone number 9"]
-            */
+        public function crearEtapa($etapaCrear){
             $sql = "INSERT INTO ".PREFIJO."etapas(posicion,texto_es,texto_en) VALUES(
                         ?,?,?
                     )";
-            $operaciones = [];
-            // Ejecuta la consulta por cada etapa creada (el array etapas es rellenado en js)
-            foreach($etapas as $etapa){
-                $operaciones[] = $this->fetchTodo($sql, [$etapa["posicion"],$etapa["texto_es"],$etapa["texto_en"]]);
-            }
-            return $operaciones;
+            return $this->fetchUno($sql, [$etapaCrear["posicion"],$etapaCrear["texto_es"],$etapaCrear["texto_en"]]);
         }
 
-        public function editarEtapas($etapas = []){
-            // $etapas es un array bidimensional de etapa(s). Cada etapa tiene a su vez sus id, posiciones y textos
+        public function editarEtapa($etapaEditar){
             $sql = "UPDATE ".PREFIJO."etapas SET
                         posicion = ?,texto_es = ?, texto_en = ?
-                        WHERE idEtapa = ? 
+                        WHERE id = ? 
                     ";
-            $operaciones = [];
-            foreach($etapas as $etapa){
-                $operaciones[] = $this->fetchTodo($sql, [$etapa["posicion"],$etapa["texto_es"],$etapa["texto_en"],$etapa["idEtapa"]]);
-            }
-            return $operaciones;
+            return $this->fetchUno($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["id"]]);
         }
 
-        public function borrarEtapas($idsEtapa = []){
-            // Cada vez que le des a borrar, se añade un idEtapa al array
+        public function borrarEtapa($idEtapa){
             $sql = "DELETE FROM ".PREFIJO."etapas
-                        WHERE idEtapa = ? 
+                        WHERE id = ? 
                     ";
-            $operaciones = [];
-            foreach($idsEtapas as $idEtapa){
-                $operaciones[] = $this->fetchTodo($sql, $idEtapa);
-            }
-            return $operaciones;
+            return $this->fetchUno($sql, $idEtapa);
         }
 
     }

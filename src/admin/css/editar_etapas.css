@@ -1,0 +1,232 @@
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 35px 5%;
+    margin: 0 20px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+main h1 {
+    flex-shrink: 0;
+    text-align: center;
+    color: var(--rojo-oscuro);
+    font-size: 2.5rem;
+    margin: 0 0 40px;
+}
+
+#section-listar-etapas {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-right: 40px;
+    box-sizing: border-box;
+}
+
+#section-listar-etapas::-webkit-scrollbar {
+    width: 14px;
+}
+
+#section-listar-etapas::-webkit-scrollbar-track {
+    background-color: var(--beige-oscuro);
+    border-radius: 10px;
+}
+
+#section-listar-etapas::-webkit-scrollbar-thumb {
+    background-color: var(--rojo-oscuro);
+    border-radius: 10px;
+}
+
+.etapa {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 140px 1fr 60px 60px;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--rojo-oscuro);
+    padding: 9px 10px 9px 25px;
+    border-radius: 4px;
+    min-height: 70px;
+    box-sizing: border-box;
+}
+
+.nombre-etapa {
+    color: var(--rosa-claro);
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+    white-space: nowrap;
+    padding: 0 10px 0 0;
+}
+
+.etapa div{
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.etapa div input {
+    width: 100%;
+    height: 50px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 4px;
+    background-color: white;
+    padding: 10px 15px;
+    color: var(--rojo-oscuro);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.etapa button {
+    height: 50px;
+    width: 60px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.etapa button svg {
+    width: 32px;
+    height: 32px;
+}
+
+.boton-eliminar {
+    background-color: white;
+    color: var(--marron-oscuro);
+}
+
+.boton-traducir {
+    background-color: white;
+    color: var(--marron-oscuro);
+}
+
+.etapa button:hover, #boton-anadir-etapa:hover {
+    filter: brightness(0.9);
+}
+
+#boton-anadir-etapa {
+    flex-shrink: 0;
+    width: 75px;
+    height: 38px;
+    background-color: var(--beige-oscuro);
+    color: var(--rojo-oscuro);
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+footer {
+    flex-shrink: 0;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#boton-aplicar-cambios {
+    background-color: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+    border: none;
+    border-radius: 4px;
+    padding: 12px 18px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dlg-borrar-etapa {
+    border: 4px solid var(--marron-oscuro);
+    border-radius: 12px;
+    background: var(--beige-claro);
+    color: var(--azul-oscuro);
+    padding: 2rem;
+    margin: auto;
+    min-width: 480px;
+    max-width: 90vw;
+}
+
+.dlg-borrar-etapa::backdrop {
+    background: rgba(0,0,0,.5);
+}
+
+.dlg-borrar-etapa h2 {
+    margin: 0 0 1rem 0;
+    color: var(--rojo-oscuro);
+    font-size: 1.8rem;
+}
+
+.dlg-borrar-etapa p {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.dlg-borrar-etapa .acciones {
+    display: flex;
+    gap: .5rem;
+    justify-content: flex-end;
+}
+
+.dlg-borrar-etapa .acciones button {
+    padding: .6rem 1rem;
+    border-radius: 4px;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dlg-borrar-etapa .acciones button:first-child {
+    background: transparent;
+    color: var(--azul-oscuro);
+    border: 2px solid var(--azul-oscuro);
+}
+
+.dlg-borrar-etapa .acciones button:last-child {
+    background: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+}
+
+.dlg-borrar-etapa .acciones button:hover {
+    filter: brightness(0.9);
+}
+
+.etapa.arrastrando {
+    background-color: var(--beige-oscuro);
+}
+
+.etapa.arrastrando *{
+    color: var(--rojo-oscuro);
+}
+
+#boton-volver {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    color: var(--rojo-oscuro);
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: transparent;
+}

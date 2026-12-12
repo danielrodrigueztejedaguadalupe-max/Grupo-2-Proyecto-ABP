@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configuración y recursos -->
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
@@ -9,21 +10,29 @@
     <link href="./css/registro_partidas.css" rel="stylesheet"/>
 </head>
 <body>
+
+    <!-- Cabecera con navegación -->
     <header>
         <nav>
             <ul>
-                <a href="./index.html">
-                    <li>Lanzar el dado<svg class="icono"><use href="./icons/spline.svg#icon-dice-dark"></use></svg></li>
-                </a>
+                <!-- Enlace a lanzar el dado -->
+                <a href="./index.html"><li>
+                    <span data-es="Lanzar el dado" data-en="Roll the dice">Lanzar el dado</span>
+                    <svg class="icono"><use href="./icons/spline.svg#icon-dice-dark"></use></svg>
+                </li></a>
+                <!-- Enlace a saber más -->
                 <a href="./saber_mas.html">
                     <li>Saber más</li>
                 </a>
+                <!-- Selector de idioma español -->
                 <li id="idioma-es">
                     <button>Español</button>
                 </li>
+                <!-- Selector de idioma inglés -->
                 <li id="idioma-en" class="boton-deshabilitado">
                     <button>English</button>
                 </li>
+                <!-- Botón para elegir modo de color (daltonismo) -->
                 <li>
                    <button class="btn-lente"><svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg></button>
                 </li>
@@ -31,12 +40,15 @@
         </nav>
     </header>
 
+    <!-- Contenido principal -->
     <main>
 
         <h1>Registro partidas</h1>
 
+        <!-- Lista de partidas registradas -->
         <section id="section-listar-partidas">
 
+            <!-- Tarjeta de partida: Rubi -->
             <div class="tarjeta-partida">
                 <div class="caja-nombre-estados">
                     <h2>Rubi</h2>
@@ -93,6 +105,7 @@
                 </div>
             </div>
 
+            <!-- Tarjeta de partida: Bodes -->
             <div class="tarjeta-partida">
                 <div class="caja-nombre-estados">
                     <h2>Bodes</h2>
@@ -143,6 +156,7 @@
                 </div>
             </div>
 
+            <!-- Tarjeta de partida: Teresa -->
             <div class="tarjeta-partida">
                 <div class="caja-nombre-estados">
                     <h2>Teresa</h2>
@@ -193,6 +207,7 @@
                 </div>
             </div>
 
+            <!-- Tarjeta de partida: Daniel -->
             <div class="tarjeta-partida">
                 <div class="caja-nombre-estados">
                     <h2>Daniel</h2>
@@ -244,6 +259,8 @@
             </div>
         </section>
     </main>
+
+    <!-- Script de la vista -->
     <script type="module" src="./js/vistas/VRegistroPartidas.js"></script>
 </body>
 </html>

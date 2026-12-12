@@ -1,6 +1,8 @@
+/* Fuentes externas */
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
+/* Variables de color (modo original) */
 :root {
   --rojo-oscuro:  #770101;
   --rojo-claro:   #C1111E;
@@ -17,10 +19,12 @@
   --azul-oscuro:  #012F49;
 }
 
+/* Variables de color para cada tipo de daltonismo */
 :root[data-lente="protanopia"]{--rojo-oscuro:#9e2a00;--rojo-claro:#ff5500;--beige-oscuro:#ffe0a3;--beige-claro:#fff7e6;--azul-oscuro:#002855;--azul-claro:#3da5ff;}
 :root[data-lente="deuteranopia"]{--rojo-oscuro:#800026;--rojo-claro:#e60049;--beige-oscuro:#ffd6c9;--beige-claro:#fff2ee;--azul-oscuro:#00334e;--azul-claro:#29a8d9;}
 :root[data-lente="tritanopia"]{--rojo-oscuro:#850000;--rojo-claro:#e0001b;--beige-oscuro:#f2ccd4;--beige-claro:#fcf2f4;--azul-oscuro:#004242;--azul-claro:#00a8a8;}
 
+/* Reset global */
 * {
     margin: 0;
     padding: 0;
@@ -28,6 +32,7 @@
     font-family: "Inter", "Google Sans", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* Contenedor raíz y body */
 html {
     max-width: 1900px;
     margin: auto;
@@ -37,6 +42,7 @@ body{
     width: 100%;
 }
 
+/* Tipografía de títulos y párrafos */
 h1 {
     color: var(--rojo-oscuro);
     font-weight: bolder;
@@ -53,6 +59,7 @@ p {
     line-height: 1.5;
 }
 
+/* Enlaces */
 a, a:visited {
     text-decoration: none;
     color: inherit;
@@ -62,6 +69,7 @@ a:hover {
     cursor: pointer;
 }
 
+/* Barra de navegación (versión horizontal clásica) */
 nav {
     height: 75px;
     background-color: var(--rojo-oscuro);
@@ -99,8 +107,7 @@ nav ul li:nth-last-child(3) {
     margin: 0 0 0 auto;
 }
 
-
-
+/* Botón del selector de lente */
 .btn-lente {
     display: flex;
     align-items: center;
@@ -113,18 +120,19 @@ nav ul li:nth-last-child(3) {
 }
 
 .btn-lente:focus-visible {
-    outline: 3px solid var(--azul-claro);
+    outline: 4px solid var(--azul-claro);
     outline-offset: 3px;
 }
 
+/* Diálogo del selector de lente */
 .dlg-lente {
-    border: 2px solid var(--azul-oscuro);
+    border: 4px solid var(--marron-oscuro);
     border-radius: 12px;
     background: var(--beige-claro);
     color: var(--azul-oscuro);
-    padding: 1.5rem;
+    padding: 2.85rem;
     margin: auto;
-    min-width: min(320px, calc(100vw - 48px));
+    min-width: 900px;
 }
 
 .dlg-lente::backdrop {
@@ -132,15 +140,33 @@ nav ul li:nth-last-child(3) {
 }
 
 .dlg-lente h2 {
-    margin-bottom: 1rem;
+    margin: 0 0 2rem 0;
 }
 
 .dlg-lente label {
     display: block;
-    margin: .65rem 0;
+    margin: 0.65rem 0;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.dlg-lente input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid var(--rojo-oscuro);
+    border-radius: 20px;
+    background-color: var(--blanco);
     cursor: pointer;
 }
 
+.dlg-lente input[type="radio"]:checked {
+    background-color: var(--rojo-oscuro);
+    box-shadow: inset 0 0 0 2px var(--blanco);
+}
+
+/* Botones de acción dentro de diálogos */
 .acciones {
     display: flex;
     gap: .5rem;
@@ -150,23 +176,24 @@ nav ul li:nth-last-child(3) {
 
 .acciones button {
     padding: .5rem .75rem;
-    border: 1px solid var(--azul-oscuro);
     border-radius: 4px;
-    background: var(--azul-oscuro);
+    background: var(--rojo-oscuro);
     color: var(--blanco);
     cursor: pointer;
 }
 
 .acciones button:first-child {
-    background: transparent;
-    color: var(--azul-oscuro);
+    background: var(--azul-oscuro);
+    color: var(--blanco);
 }
 
+/* Estado deshabilitado (idioma no activo) */
 .boton-deshabilitado {
     background-color: var(--gris-claro);
     color: var(--gris-oscuro);
 }
 
+/* Botón flotante de menú cerrado */
 .nav-cerrado {
     position: absolute;
     top: 20px;
@@ -182,6 +209,7 @@ nav ul li:nth-last-child(3) {
     padding: 5px;
 }
 
+/* Iconos SVG genéricos */
 .icono {
     width: 24px;
     height: 24px;
@@ -193,10 +221,89 @@ nav ul li:nth-last-child(3) {
     stroke-width: 4;
 }
 
+/* Animación de latido para botones principales */
 @keyframes latido {
     0%, 100% { transform: scale(1); }
     14% { transform: scale(1.04); }
     28% { transform: scale(1); }
     42% { transform: scale(1.04); }
     70% { transform: scale(1); }
+}
+
+/* Header con menú desplegable */
+header.header-menu {
+    display: flex;
+    align-items: center;
+}
+
+#btn-abrir-menu {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--rojo-oscuro);
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.7);
+}
+
+#btn-abrir-menu svg {
+    width: 40px;
+    height: 40px;
+}
+
+/* Nav desplegable (izquierda/derecha) */
+#nav-principal {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--rojo-oscuro);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-izquierda {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-derecha {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+#nav-principal button {
+    font-size: 1rem;
+    border: none;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 4px;
+    color: var(--rojo-oscuro);
+    background-color: var(--beige-claro);
+    display: flex;
+    align-items: center;
+}
+
+#nav-principal button#btn-cerrar-menu {
+    background-color: transparent;
+    color: var(--beige-claro);
+    padding: 0;
+    margin-right: 10px;
+}
+
+/* Atributo hidden forzado */
+[hidden] {
+    display: none !important;
+}
+
+/* Estado deshabilitado dentro del nav desplegable */
+#nav-principal .boton-deshabilitado, #nav-principal .boton-deshabilitado button {
+    background-color: var(--gris-claro) !important;
+    color: var(--gris-oscuro) !important;
 }

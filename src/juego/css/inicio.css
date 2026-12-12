@@ -1,3 +1,4 @@
+/* Layout principal en rejilla */
 main {
     padding: 50px;
     display: grid;
@@ -9,35 +10,11 @@ main {
     height: 90vh;
 }
 
+/* Sección del título */
 #section-titulo {
     grid-area: section-titulo;
     justify-self: start;
     align-self: start;
-}
-
-#section-partida {
-    grid-area: section-partida;
-    justify-self: start;
-    align-self: end;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-
-#section-mensaje {
-    grid-area: section-mensaje;
-    justify-self: center;
-    align-self: end;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-#section-dado {
-    grid-area: section-dado;
-    justify-self: end;
-    align-self: end;
 }
 
 #section-titulo h1 {
@@ -46,6 +23,16 @@ main {
 
 #section-titulo h2 {
     font-size: 5rem;
+}
+
+/* Sección del nombre de partida y botón */
+#section-partida {
+    grid-area: section-partida;
+    justify-self: start;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 #section-partida p {
@@ -76,13 +63,14 @@ main {
     animation: latido 4.2s ease-in-out infinite;
 }
 
-#section-dado div {
-    width: 300px;
-}
-
-#section-dado img {
-    width: 100%;
-    height: auto;
+/* Sección del mensaje informativo (daltonismo) */
+#section-mensaje {
+    grid-area: section-mensaje;
+    justify-self: center;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .contenedor-mensaje-informativo {
@@ -108,4 +96,20 @@ main {
     top: 10px;
     right: 10px;
     color: var(--blanco);
+}
+
+/* Sección de la imagen del dado */
+#section-dado {
+    grid-area: section-dado;
+    justify-self: end;
+    align-self: end;
+}
+
+#section-dado div {
+    width: 300px;
+}
+
+#section-dado img {
+    width: 100%;
+    height: auto;
 }

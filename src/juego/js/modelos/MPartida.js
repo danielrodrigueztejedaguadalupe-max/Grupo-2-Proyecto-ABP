@@ -1,13 +1,14 @@
-// MODELO: datos (localStorage, censura, sorteo y peticiones a PHP). No toca el HTML.
 import AllProfanity from "https://esm.sh/allprofanity";
 
-// Se ejecuta una sola vez, al cargar el módulo
+/* Cargar idioma del censurador */
 AllProfanity.loadLanguage("spanish");
 
+/* Modos de lente permitidos */
 const MODOS_LENTE = ["original", "protanopia", "deuteranopia", "tritanopia"];
 
 export class MPartida {
-  // ---------- Preferencias ----------
+
+  /* Idioma guardado */
   obtenerIdioma() {
     return localStorage.getItem("idioma") === "en" ? "en" : "es";
   }
@@ -16,6 +17,7 @@ export class MPartida {
     localStorage.setItem("idioma", idioma);
   }
 
+  /* Modo de lente guardado */
   obtenerModoLente() {
     const modo = localStorage.getItem("lente-daltonismo");
     return MODOS_LENTE.includes(modo) ? modo : "original";
@@ -27,30 +29,66 @@ export class MPartida {
     return modoValido;
   }
 
-  // ---------- Nombre y sorteo ----------
+  /* Censurar nombre */
   censurarNombre(nombre) {
     return AllProfanity.clean(nombre);
   }
 
-  // Elige al azar un estado de cada categoría
+  /* Generar vida aleatoria a partir de categorías */
   generarVidaAleatoria(categorias) {
     return categorias
       .filter((categoria) => categoria.estados.length > 0)
       .map((categoria) => categoria.estados[Math.floor(Math.random() * categoria.estados.length)]);
   }
 
-  // ---------- Peticiones a PHP ----------
-  // La ruta parte de la carpeta del HTML, no de la de este archivo
+  /* Guardar / obtener partida en sessionStorage */
+  guardarPartida(partida) {
+    sessionStorage.setItem("partida", JSON.stringify(partida));
+  }
+
+  guardarEstadisticasPartida(estadisticas) {
+    sessionStorage.setItem("estadisticas", JSON.stringify(estadisticas));
+  }
+
+  obtenerPartida() {
+    return JSON.parse(sessionStorage.getItem("partida"));
+  }
+
+  limpiarInfoPartidaYEstadistica() {
+    sessionStorage.removeItem("partida");
+    sessionStorage.removeItem("estadisticas");
+  }
+
+  /* Obtener progreso de la partida (preguntas según estados) */
+  obtenerProgreso(partida) {
+    const estados = partida.vida.map((estado) => estado.id).join(",");
+    return this.pedirAPhp(`obtenerPreguntas&estados=${estados}`);
+  }
+
+  /* Retroceder una respuesta */
+  retrocederPartida() {
+    const partida = this.obtenerPartida();
+    if (!partida || partida.indice <= 0) return partida;
+
+    partida.camino.pop();
+    partida.indice--;
+    this.guardarPartida(partida);
+    return partida;
+  }
+
+  /* Petición genérica al PHP */
   async pedirAPhp(accion) {
     const respuesta = await fetch(`./php/index.php?accion=${accion}`);
     if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
     return respuesta.json();
   }
 
+  /* Comprobar si el juego está en producción */
   comprobarJuego() {
     return this.pedirAPhp("comprobarJuego");
   }
 
+  /* Obtener estados de la base de datos */
   obtenerEstados() {
     return this.pedirAPhp("obtenerEstados");
   }
