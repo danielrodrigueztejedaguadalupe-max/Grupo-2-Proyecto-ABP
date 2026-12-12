@@ -8,7 +8,7 @@ async function listarEtapas() {
     const etapas = await controladorEtapas.obtenerEtapas(); // pide las etapas y espera la respuesta (un array)
     let posEtapa = 1; // contador para numerar las etapas desde 1
 
-    etapas.forEach(etapa => { // recorre cada etapa recibida
+    etapas.forEach(etapa => {
         const item = document.createElement("div");
         item.classList.add("etapa");
         item.setAttribute("data-id-etapa", etapa.id); // guarda el id de la etapa en el div para localizarla luego
@@ -18,9 +18,10 @@ async function listarEtapas() {
             <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="${etapa.texto_en}" disabled/>
             <a href="./modificar_etapa.html?idEtapa=${etapa.id}"><button class="boton-editar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-pencil-line"></use></svg></button></a>
         `;
-        seccion.append(item); // lo añade al final de la sección
+        seccion.append(item);
         posEtapa++;
     });
 }
 
-listarEtapas(); // al cargar la página, pide las etapas y las pinta
+listarEtapas();
+

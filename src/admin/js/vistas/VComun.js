@@ -6,30 +6,30 @@ const controlador = new Controlador(); // objeto Controlador, sirve para llamar 
 // muestra un aviso con un diálogo (en lugar de alert) y espera a que el usuario pulse "Aceptar"
 // titulo (el encabezado del diálogo), mensaje (el texto que se muestra)
 export function mostrarAviso(titulo, mensaje) {
-  return new Promise((resolver) => { // una Promesa es "algo que se resolverá más tarde"; resolver() la termina
-    const dialogo = document.createElement("dialog"); // crea el <dialog> vacío
-    dialogo.classList.add("dlg-borrar-etapa"); // mismo estilo que el resto de diálogos de la app
+  return new Promise((resolver) => {
+    const dialogo = document.createElement("dialog");
+    dialogo.classList.add("dlg-borrar-etapa");
     dialogo.innerHTML = `
       <h2></h2>
       <p></p>
       <div class="acciones"><button type="button">Aceptar</button></div>
     `;
-    dialogo.querySelector("h2").textContent = titulo; // el título y el mensaje se ponen por .textContent para que no se interprete como HTML
+    dialogo.querySelector("h2").textContent = titulo;
     dialogo.querySelector("p").textContent = mensaje;
-    dialogo.querySelector("button").addEventListener("click", () => dialogo.close()); // al pulsar "Aceptar" se cierra
-    dialogo.addEventListener("close", () => { // se dispara al cerrarse (con el botón o con Esc)
-      dialogo.remove(); // quita el <dialog> de la página para no acumularlos
+    dialogo.querySelector("button").addEventListener("click", () => dialogo.close());
+    dialogo.addEventListener("close", () => {
+      dialogo.remove();
       resolver(); // termina la Promesa y deja continuar a quien esperaba
     });
-    document.body.append(dialogo); // lo añade a la página
-    dialogo.showModal(); // lo muestra bloqueando el resto de la página
+    document.body.append(dialogo);
+    dialogo.showModal(); // lo muestra
   });
 }
 
 // abre un diálogo de confirmación y espera a que el usuario pulse un botón
 // dialogo (el <dialog>), botonConfirmar y botonCancelar (sus dos botones); devuelve una Promesa: true si confirma, false si cancela
 export function pedirConfirmacion(dialogo, botonConfirmar, botonCancelar) {
-  return new Promise((resolver) => { // resolver(valor) termina la Promesa con ese valor
+  return new Promise((resolver) => {
     const alConfirmar = () => { limpiar(); resolver(true); }; // se ejecuta al pulsar confirmar: limpia y devuelve true
     const alCancelar = () => { limpiar(); resolver(false); }; // se ejecuta al pulsar cancelar o Esc: limpia y devuelve false
 
@@ -37,24 +37,24 @@ export function pedirConfirmacion(dialogo, botonConfirmar, botonCancelar) {
       botonConfirmar.removeEventListener("click", alConfirmar); // deja de escuchar el click en confirmar (si no, se acumularían)
       botonCancelar.removeEventListener("click", alCancelar); // deja de escuchar el click en cancelar
       dialogo.removeEventListener("cancel", alCancelar); // deja de escuchar la tecla Esc
-      dialogo.close(); // cierra el diálogo
+      dialogo.close();
     }
 
     botonConfirmar.addEventListener("click", alConfirmar); // al hacer click en confirmar ejecuta alConfirmar
     botonCancelar.addEventListener("click", alCancelar); // al hacer click en cancelar ejecuta alCancelar
     dialogo.addEventListener("cancel", alCancelar); // al pulsar Esc ejecuta alCancelar
 
-    dialogo.showModal(); // muestra el diálogo bloqueando el resto de la página
+    dialogo.showModal();
   });
 }
 
 // activa el botón "Volver" con su diálogo de "cambios sin aplicar" (los ids son los mismos en editar_etapas y modificar_etapa)
 // destino (la página a la que se vuelve si el usuario confirma)
 export function iniciarVolver(destino) {
-  const dialogo = document.getElementById("dialogo-volver"); // ventana emergente de "cambios sin aplicar"
+  const dialogo = document.getElementById("dialogo-volver");
 
   document.getElementById("boton-volver").addEventListener("click", () => {
-    dialogo.showModal(); // muestra el diálogo
+    dialogo.showModal();  
   });
 
   document.getElementById("boton-cancelar-volver").addEventListener("click", () => {

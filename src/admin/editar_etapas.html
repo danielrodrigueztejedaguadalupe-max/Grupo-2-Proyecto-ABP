@@ -39,7 +39,7 @@
         <button id="boton-anadir-etapa" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button>
     </main>
     <footer>
-        <a href="./listado_etapas.html"><button id="boton-aplicar-cambios">Aplicar cambios</button></a>
+        <button id="boton-aplicar-cambios" type="button">Aplicar cambios</button>
     </footer>
 
     <dialog id="dialogo-borrar-etapa" class="dlg-borrar-etapa">
@@ -58,6 +58,15 @@
             <button type="button" id="boton-confirmar-volver">Salir sin guardar</button>
         </div>
     </dialog>
+    <dialog id="dialogo-etapas-vaciadas" class="dlg-borrar-etapa">
+        <h2>Eliminar etapas</h2>
+        <p>Estas etapas se han quedado sin texto y se eliminarán de la base de datos. ¿Quieres continuar?</p>
+        <ul id="lista-etapas-vaciadas"></ul>
+        <div class="acciones">
+            <button type="button" id="boton-cancelar-vaciadas">Cancelar</button>
+            <button type="button" id="boton-confirmar-vaciadas">Eliminar</button>
+        </div>
+    </dialog>
     <script type="module" src="./js/vistas/VModificarListado.js"></script>
 </body>
-</html>
+</html>

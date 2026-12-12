@@ -26,6 +26,10 @@ export class Controlador {
     return this.modelo.censurarNombre(nombre);
   }
 
+  comprobarJuego() {
+    return this.modelo.comprobarJuego();
+  }
+
   /* Generar vida (comprueba juego y obtiene estados) */
   async generarVida() {
     const juego = await this.modelo.comprobarJuego();
