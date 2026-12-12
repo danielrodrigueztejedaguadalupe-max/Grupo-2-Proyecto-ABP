@@ -66,6 +66,7 @@ select:hover{
     cursor:pointer;
 }
 input[type="submit"]{
+    transition:0.5s;
     justify-self: center;
     align-self: center;
     margin-top: 25px;

@@ -24,7 +24,7 @@
 
     <div class="campo">
       <label for="usuario">Nombre de usuario</label>
-      <input type="text" id="usuario" name="usuario" class="rellenado" value="<?= USUARIO ?>">
+      <input type="text" id="usuario" name="usuario" class="rellenado" placeholder="<?= USUARIO ?>">
       <p class="ayuda">El nombre de usuario de tu base de datos.</p>
     </div>
 
@@ -36,17 +36,17 @@
 
     <div class="campo">
       <label for="host">Servidor de la base de datos</label>
-      <input type="text" id="host" name="host" value="<?= SERVIDOR ?>">
+      <input type="text" id="host" name="host" placeholder="<?= SERVIDOR ?>">
       <p class="ayuda">Si <code>localhost</code> no funciona, deberías poder obtener esta información de tu proveedor de alojamiento web.</p>
     </div>
 
     <div class="campo">
       <label for="prefijo">Prefijo de tabla</label>
-      <input type="text" id="prefijo" name="prefijo" value="<?= PREFIJO ?>">
+      <input type="text" id="prefijo" name="prefijo" placeholder="<?= PREFIJO ?>">
       <p class="ayuda">Si quieres ejecutar varias instalaciones del juego del dado en una sola base de datos cambia esto.</p>
     </div>
 
-    <input type="submit" name="enviar1">
+    <input type="submit" name="enviar1" value="Enviar">
   </form>
 </body>
 </html>
