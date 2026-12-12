@@ -4,7 +4,14 @@ import { Controlador } from "../controlador.js";
 const controlador = new Controlador();
 
 async function traducirCampo(boton) {
-  const bloque = boton.closest(".campo-traducible");
+  const etapa = boton.closest(".etapa");
+  const bloque = etapa?.querySelector(".campo-traducible");
+
+  if (!bloque) {
+    console.warn("No se encontró .campo-traducible para este botón");
+    return;
+  }
+
   const texto = bloque.querySelector(".texto-es").value.trim();
 
   if (!texto) {
@@ -12,14 +19,15 @@ async function traducirCampo(boton) {
     return;
   }
 
-  boton.disabled = true; // no se cambia el texto para no borrar el icono
+  boton.disabled = true;
   try {
     bloque.querySelector(".texto-en").value = await controlador.traducirAlIngles(texto);
   } catch (error) {
     console.error("No se pudo traducir:", error);
     alert("No se ha podido traducir el texto. Inténtalo más tarde.");
+  } finally {
+    boton.disabled = false;
   }
-  boton.disabled = false;
 }
 
 // Un solo listener para todos los botones del contenedor

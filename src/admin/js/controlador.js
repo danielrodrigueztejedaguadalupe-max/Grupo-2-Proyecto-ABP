@@ -1,14 +1,15 @@
 // CONTROLADOR (administración): decide y devuelve datos a las vistas.
 import { MGestionContenido } from "./modelos/MGestionContenido.js";
 import { MEtapa } from "./modelos/MEtapa.js";
-/*import { MPregunta } from "./modelos/MPregunta.js";
-import { MUsuario } from "./modelos/MUsuario.js";*/
+import { MPregunta } from "./modelos/MPregunta.js";
+/*import { MUsuario } from "./modelos/MUsuario.js";*/
 
 export class Controlador {
 
 
   mGestionContenido = new MGestionContenido();
   mEstapa = new MEtapa();
+  mPregunta = new MPregunta();
 
   // ----------------- GESTION CONTENIDO --------------------
 
@@ -37,6 +38,12 @@ export class Controlador {
 
   obtenerEtapas() {
       return this.mEstapa.obtenerEtapas();
+  }
+
+  // ------------- PREGUNTAS Y RESPUESTAS --------------------
+
+  obtenerPreguntasRespuestas(idEtapa) {
+    return this.mPregunta.obtenerPreguntasRespuestas(idEtapa);
   }
 
 }

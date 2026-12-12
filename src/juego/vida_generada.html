@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
     <head>
+        <!-- Configuración y recursos -->
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
@@ -9,12 +10,17 @@
         <link href="./css/vida_generada.css" rel="stylesheet"/>
     </head>
     <body>
+
+        <!-- Cabecera con menú desplegable -->
         <header class="header-menu">
+            <!-- Botón para abrir el menú -->
             <button id="btn-abrir-menu" class="boton-menu" type="button" aria-label="Abrir navegación">
                 <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
             </button>
             
+            <!-- Menú desplegable -->
             <nav id="nav-principal" class="nav-desplegable" aria-label="Navegación principal" hidden>
+                <!-- Zona izquierda: acciones de partida -->
                 <div class="nav-izquierda">
                     <button id="btn-cerrar-menu" class="boton-menu" type="button" aria-label="Cerrar navegación">
                         <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
@@ -23,6 +29,7 @@
                     <button id="btn-terminar-partida" type="button" data-es="Terminar partida" data-en="End game">Terminar partida</button>
                 </div>
                 
+                <!-- Zona derecha: idioma y lente -->
                 <div class="nav-derecha">
                     <button id="idioma-es" type="button"><span id="btnEs">Español</span></button>
                     <button id="idioma-en" type="button" class="boton-deshabilitado"><span id="btnEn">English</span></button>
@@ -32,7 +39,10 @@
                 </div>
             </nav>
         </header>
+
+        <!-- Contenido principal -->
         <main>
+            <!-- Título con imagen del dado -->
             <section id="section-titulo">
                 <div id="contenedor-imagen-dado">
                     <img src="./img/dado.png" alt="Foto de dado"/>
@@ -42,6 +52,8 @@
                     <!-- <h1 id="nombre-usuario"></h1> -->
                 </div>
             </section>
+
+            <!-- Vida generada y camino -->
             <section id="section-vida">
                 <div id="contenedor-texto-vida" aria-live="polite">
                     <p data-es="Lanzando el dado..." data-en="Rolling the dice...">Lanzando el dado...</p>
@@ -50,24 +62,36 @@
                     <img src="./img/camino.png" alt="Imagen camino"/>
                 </div>
             </section>
+
+            <!-- Descripción y botón comenzar -->
             <section id="section-descripcion">
                 <h2 data-es="Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema." data-en="Some doors will open for you with effort; others will be closed by the system.">Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema.</h2>
                 <button data-es="COMENZAR" data-en="START">COMENZAR</button>
             </section>
         </main>
+
+        <!-- Pie de página (vacío) -->
         <footer>
         </footer>
+
+        <!-- Diálogos -->
+        <!-- Diálogo de confirmar salida -->
         <dialog id="dlg-confirmar-salida" class="dlg-lente" aria-labelledby="titulo-salida">
             <form method="dialog">
                 <h2 id="titulo-salida" data-es="¿Terminar partida?" data-en="End game?">¿Terminar partida?</h2>
                 <p data-es="Perderás el progreso de esta partida." data-en="You will lose your progress in this game.">Perderás el progreso de esta partida.</p>
+                <br/><br/>
                 <div class="acciones">
                     <button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button>
                     <button value="aceptar" data-es="Aceptar" data-en="Accept">Aceptar</button>
                 </div>
             </form>
         </dialog>
+
+        <!-- Diálogo de selección de lente de color -->
         <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
+
+        <!-- Script de la vista -->
         <script type="module" src="./js/vistas/VVidaGenerada.js"></script>
     </body>
 </html>

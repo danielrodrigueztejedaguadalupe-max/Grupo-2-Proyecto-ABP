@@ -1,5 +1,5 @@
 <?php
-    require_once __DIR__ . './MConexion.php';
+    require_once __DIR__ . '/MConexion.php';
 
     class MPregunta extends MConexion {
 
@@ -8,6 +8,15 @@
                     ORDER BY posicion
             ";
             return $this->fetchTodo($sql);
+        }
+
+        // Usado por el controlador de Preguntas y Respuestas (solo las de una etapa)
+        public function consultarPreguntasPorEtapa($idEtapa){
+            $sql = "SELECT * FROM ".PREFIJO."preguntas
+                    WHERE idEtapa = ?
+                    ORDER BY posicion
+            ";
+            return $this->fetchTodo($sql,[$idEtapa]);
         }
 
         public function crearPregunta($preguntaCrear){
