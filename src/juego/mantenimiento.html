@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>EL DADO</title>
+        <link href="./css/index.css" rel="stylesheet"/>
+    </head>
+    <body>
+
+        <header>
+            <nav>
+                <ul>
+                    <li id="idioma-es">
+                        <button id="btnEs">Español</button>
+                    </li>
+                    <li id="idioma-en" class="boton-deshabilitado">
+                        <button id="btnEn">English</button>
+                    </li>
+                    <li>
+                        <button class="btn-lente" type="button" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg></button>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section id="section-mantenimiento">
+                <h1 data-es="Juego no disponible" data-en="Game not available">Juego no disponible</h1>
+                <h2 data-es="El juego todavía no está en producción o está en mantenimiento." data-en="The game is not in production yet or is under maintenance.">El juego todavía no está en producción o está en mantenimiento.</h2>
+                <p data-es="Vuelve a intentarlo más tarde." data-en="Please try again later.">Vuelve a intentarlo más tarde.</p>
+            </section>
+
+            <section id="section-dado">
+                <div>
+                    <img src="./img/dado.png" alt="Foto de dado"/>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+        </footer>
+
+        <dialog class="dlg-lente" aria-labelledby="titulo-lente">
+            <form method="dialog">
+                <h2 id="titulo-lente">Elige un modo de color</h2>
+                <label>
+                    <input type="radio" name="lente" value="original"> Original</label>
+                <label>
+                    <input type="radio" name="lente" value="protanopia"> Protanopia
+                </label>
+                <label>
+                    <input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label>
+                <label>
+                    <input type="radio" name="lente" value="tritanopia"> Tritanopia
+                </label>
+                <div class="acciones">
+                    <button value="cancelar">Cancelar</button>
+                    <button value="aplicar">Aplicar</button>
+                </div>
+            </form>
+        </dialog>
+
+        <script type="module" src="./js/vistas/VMantenimiento.js"></script>
+    </body>
+</html>
