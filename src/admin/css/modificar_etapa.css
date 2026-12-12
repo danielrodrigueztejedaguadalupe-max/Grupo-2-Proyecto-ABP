@@ -8,7 +8,7 @@ main {
 }
 
 
-/* ===== Cabecera ===== */
+/*  Cabecera  */
 #cabecera-modificar-etapa {
     flex-shrink: 0;
     position: relative;
@@ -51,7 +51,7 @@ main {
 }
 
 
-/* ===== Etapa (sin fondo) ===== */
+/*  Etapa (sin fondo)  */
 #section-modificar-etapa {
     flex: 1;
     min-height: 0;
@@ -108,7 +108,7 @@ main {
 }
 
 
-/* ===== Pregunta: tarjeta roja ===== */
+/*  Pregunta: tarjeta roja  */
 .pregunta {
     flex-shrink: 0;
     background-color: var(--rojo-oscuro);
@@ -154,7 +154,7 @@ main {
 }
 
 
-/* ===== Respuesta: tarjeta beige dentro de la pregunta ===== */
+/*  Respuesta: tarjeta beige dentro de la pregunta  */
 .lista-respuestas {
     display: flex;
     flex-direction: column;
@@ -214,7 +214,7 @@ main {
 }
 
 
-/* ===== Filtros de la respuesta ===== */
+/*  Filtros de la respuesta  */
 .filtros-respuesta {
     display: grid;
     grid-template-columns: auto auto;
@@ -261,7 +261,7 @@ main {
 }
 
 
-/* ===== Lo que comparten pregunta y respuesta =====
+/*  Lo que comparten pregunta y respuesta 
    Va después de los bloques anteriores a propósito: aquí solo hay cosas que
    son iguales en los dos niveles; lo que cambia (altura, tamaño de letra,
    color de la flecha y de ES/EN) está arriba, en su nivel. */
@@ -336,7 +336,7 @@ main {
 }
 
 
-/* ===== Añadir pregunta y pie ===== */
+/*  Añadir pregunta y pie  */
 #boton-anadir-pregunta {
     flex-shrink: 0;
     width: 75px;
