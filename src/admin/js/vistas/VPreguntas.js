@@ -267,4 +267,4 @@ activarArrastre(contenedor, ".pregunta", (pregunta) => {
 iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo
 iniciarTraduccion(contenedor); // activa los botones de traducir dentro del contenedor
 mostrarTituloEtapa(); // al cargar la página, pinta el título de la etapa
-listarPreguntas(); // al cargar la página, pide las preguntas y las pinta
+listarPreguntas(); // al cargar la página, pide las preguntas y las pinta

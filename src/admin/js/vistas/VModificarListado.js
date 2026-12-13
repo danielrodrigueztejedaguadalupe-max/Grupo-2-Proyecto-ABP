@@ -61,10 +61,10 @@ async function listarEtapas() {
         const etapas = await controladorEtapas.obtenerEtapas(); // pide las etapas y espera la respuesta (un array)
         let posEtapa = 1; // contador para numerar las etapas desde 1
 
-        etapas.forEach(etapa => { // recorre cada etapa recibida
+        etapas.forEach(etapa => {
             const item = crearEtapaHTML(etapa, posEtapa, true); // crea su div (true = viene de la BD)
-            seccion.append(item); // lo añade al final de la sección
-            posEtapa++; // suma 1 al contador
+            seccion.append(item);
+            posEtapa++;
         });
     } catch (error) {
         console.error("No se pudieron cargar las etapas:", error); 
@@ -75,7 +75,7 @@ async function listarEtapas() {
 botonAnadirEtapa.addEventListener("click", () => {
     const posEtapa = seccion.querySelectorAll(".etapa").length + 1; // cuenta las etapas que hay y suma 1 para el número de la nueva
     const item = crearEtapaHTML({ texto_es: "", texto_en: "" }, posEtapa, false); // crea la etapa con textos vacíos (false = no viene de la BD)
-    seccion.append(item); // la añade al final de la lista
+    seccion.append(item);
 });
 
 // click dentro de la lista: un solo listener para todos los botones de eliminar (delegación de eventos)
@@ -143,7 +143,7 @@ async function aplicarCambios() {
         });
         if (!respuesta.ok) throw new Error(respuesta.mensaje); // si php responde ok: false, lo trata como error
         window.location.href = "./listado_etapas.html"; // todo bien: vuelve al listado
-    } catch (error) { // si algo falló
+    } catch (error) {
         console.error("No se pudieron aplicar los cambios:", error); // lo muestra en la consola
         await mostrarAviso("No se pudieron aplicar los cambios", "Ha ocurrido un error al guardar. Inténtalo de nuevo."); // avisa con un diálogo
         botonAplicar.disabled = false; // vuelve a activar el botón para poder reintentar
@@ -155,4 +155,4 @@ botonAplicar.addEventListener("click", aplicarCambios); // al pulsar "aplicar ca
 activarArrastre(seccion, ".etapa", renumerarEtapas); // activa arrastrar etapas; al soltar se renumeran
 iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo
 iniciarTraduccion(seccion); // activa los botones de traducir dentro de la sección
-listarEtapas(); // al cargar la página, pide las etapas y las pinta
+listarEtapas();
