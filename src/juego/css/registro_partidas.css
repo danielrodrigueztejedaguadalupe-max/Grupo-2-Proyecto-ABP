@@ -1,3 +1,4 @@
+/* Layout base (sin scroll en la página) */
 html {
     overflow: hidden;
 }
@@ -22,12 +23,14 @@ main h1 {
     flex-shrink: 0;
 }
 
+/* Título de cada tarjeta */
 h2 {
     color: var(--marron-claro);
     font-size: 3.2rem;
     text-decoration: underline var(--beige-oscuro);
 }
 
+/* Tarjeta de partida */
 .tarjeta-partida {
     flex-shrink: 0;
     margin: 20px 0;
@@ -40,37 +43,11 @@ h2 {
     grid-template-rows: 200px auto;
 }
 
-.cajita-camino {
-    grid-column: 1 / -1;
-}
-
-.desplegable-camino {
-    color: var(--marron-claro);
-    font-weight: bold;
-    margin: 0 0 10px 0;
-}
-
+/* Nombre y estados de la partida */
 .caja-nombre-estados {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-}
-
-.desplegable-camino p {
-    display: inline-block;
-}
-
-.cuadro-camino {
-    background-color: var(--marron-claro);
-    border-radius: 6px;
-    padding: 10px;
-    border: none;
-    color: var(--blanco);
-    font-size: 1.2rem;
-}
-
-.cuadro-camino p {
-    line-height: 2rem;
 }
 
 .cajita-estados {
@@ -92,6 +69,7 @@ h2 {
     font-size: 1.2rem;
 }
 
+/* Cuatro cajitas de estadísticas */
 .div-4-cajitas {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -124,6 +102,35 @@ h2 {
     align-content: center;
 }
 
+/* Desplegable del camino */
+.cajita-camino {
+    grid-column: 1 / -1;
+}
+
+.desplegable-camino {
+    color: var(--marron-claro);
+    font-weight: bold;
+    margin: 0 0 10px 0;
+}
+
+.desplegable-camino p {
+    display: inline-block;
+}
+
+.cuadro-camino {
+    background-color: var(--marron-claro);
+    border-radius: 6px;
+    padding: 10px;
+    border: none;
+    color: var(--blanco);
+    font-size: 1.2rem;
+}
+
+.cuadro-camino p {
+    line-height: 2rem;
+}
+
+/* Lista de partidas con scroll */
 #section-listar-partidas {
     flex: 1;
     min-height: 0;

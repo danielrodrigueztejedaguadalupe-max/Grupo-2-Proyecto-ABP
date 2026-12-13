@@ -18,7 +18,7 @@
 
     <div class="campo">
       <label for="bd">Nombre de la base de datos</label>
-      <input type="text" id="bd" name="bd" placeholder="wordpress" value="<?= BBDD ?>">
+      <input type="text" id="bd" name="bd" placeholder="<?= BBDD ?>">
       <p class="ayuda">El nombre de la base de datos que quieres usar en el juego del dado.</p>
     </div>
 

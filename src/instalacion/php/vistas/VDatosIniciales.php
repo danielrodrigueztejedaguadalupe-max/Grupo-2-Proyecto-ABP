@@ -12,10 +12,10 @@
     <img src="img/dado.png">
   </div>
   <form action="index.php" method="post">
-    <h3>CONFIGURACIÓN DE LA APLICACIÓN</h3>
+    <h3>CONFIGURACION DE LA APLICACION</h3>
 
     <div class="campo">
-      <label for="titulo">Título del sitio</label>
+      <label for="titulo">Titulo del sitio</label>
       <input type="text" id="titulo" name="titulo" maxlength="40">
       <p class="ayuda">El nombre del sitio web.</p>
     </div>
@@ -23,13 +23,13 @@
     <div class="campo">
       <label for="admin">Usuario administrador</label>
       <input type="text" id="admin" name="admin" maxlength="40">
-      <p class="ayuda">El usuario con el que entrarás al panel de administración.</p>
+      <p class="ayuda">El usuario con el que entras al panel de administracion.</p>
     </div>
 
     <div class="campo">
-      <label for="password">Contraseña</label>
+      <label for="password">Contrasena</label>
       <input type="password" id="password" name="password">
-      <p class="ayuda">La contraseña del administrador.</p>
+      <p class="ayuda">La contrasena del administrador.</p>
     </div>
 
     <div class="campo">
@@ -43,5 +43,9 @@
 
     <input type="submit" name="enviar2" value="Enviar">
   </form>
+
+  <p class="ayuda" style="text-align:center; margin-top:15px;">
+    <a href="index.php?reiniciar=1">Volver al paso 1 (reiniciar instalacion)</a>
+  </p>
 </body>
 </html>

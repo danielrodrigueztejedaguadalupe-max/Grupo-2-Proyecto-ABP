@@ -7,35 +7,70 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <header>
-        <h1>Preguntas y respuestas</h1>
-    </header>
+    <?php require 'Vistas/VNav.php'; ?>
 
-    <div class="contenedor">
+    <main>
+        <h1>Preguntas y respuestas</h1>
+
         <?php if(!empty($datos['etapa'])){ ?>
-            <div class="tarjeta">
-                <h2>Etapa <?php echo $datos['etapa']['id']; ?>: <?php echo $datos['etapa']['texto_es']; ?></h2>
+            <div class="titulo-etapa">
+                <span class="nombre-etapa">Etapa <?php echo $datos['etapa']['posicion']; ?></span>
+                <span class="descripcion-etapa"><?php echo htmlspecialchars($datos['etapa']['texto_es']); ?></span>
+                <span class="descripcion-etapa-en"><?php echo htmlspecialchars($datos['etapa']['texto_en']); ?></span>
             </div>
         <?php } ?>
 
         <?php if($controlador->mensaje != ''){ ?>
-            <div class="tarjeta">
-                <p class="mensaje"><?php echo $controlador->mensaje; ?></p>
-            </div>
+            <p class="mensaje"><?php echo htmlspecialchars($controlador->mensaje); ?></p>
         <?php } else { ?>
             <?php foreach($datos['preguntas'] as $pregunta){ ?>
-                <div class="tarjeta pregunta">
-                    <h3><?php echo $pregunta['posicion']; ?>. <?php echo $pregunta['texto_es']; ?></h3>
-                    <ol>
+                <article class="pregunta">
+                    <div class="fila">
+                        <span class="nombre-pregunta">Pregunta <?php echo $pregunta['posicion']; ?></span>
+                        <div>
+                            <p class="texto-es"><?php echo htmlspecialchars($pregunta['texto_es']); ?></p>
+                            <p class="texto-en"><?php echo htmlspecialchars($pregunta['texto_en']); ?></p>
+                        </div>
+                    </div>
+
+                    <div class="lista-respuestas">
                         <?php foreach($pregunta['respuestas'] as $respuesta){ ?>
-                            <li><?php echo $respuesta['texto_es']; ?></li>
+                            <div class="respuesta">
+                                <div class="fila">
+                                    <span class="nombre-respuesta">Respuesta <?php echo $respuesta['numRespuesta']; ?></span>
+                                    <div>
+                                        <p class="texto-es"><?php echo htmlspecialchars($respuesta['texto_es']); ?></p>
+                                        <p class="texto-en"><?php echo htmlspecialchars($respuesta['texto_en']); ?></p>
+                                    </div>
+                                </div>
+
+                                <div class="filtros">
+                                    <div class="grupo-etiquetas">
+                                        <span class="nombre-grupo">Barrera</span>
+                                        <?php if($respuesta['barrera'] === null){ ?>
+                                            <span class="etiqueta etiqueta-vacia">ninguna</span>
+                                        <?php } else { ?>
+                                            <span class="etiqueta etiqueta-barrera"><?php echo htmlspecialchars($respuesta['barrera']); ?></span>
+                                        <?php } ?>
+                                    </div>
+
+                                    <div class="grupo-etiquetas">
+                                        <span class="nombre-grupo">Requisitos</span>
+                                        <?php if($respuesta['requisitos'] === null){ ?>
+                                            <span class="etiqueta etiqueta-vacia">ninguno</span>
+                                        <?php } else { ?>
+                                            <?php foreach(explode(',', $respuesta['requisitos']) as $requisito){ ?>
+                                                <span class="etiqueta"><?php echo htmlspecialchars($requisito); ?></span>
+                                            <?php } ?>
+                                        <?php } ?>
+                                    </div>
+                                </div>
+                            </div>
                         <?php } ?>
-                    </ol>
-                </div>
+                    </div>
+                </article>
             <?php } ?>
         <?php } ?>
-
-        <a class="boton volver" href="index.php">Volver</a>
-    </div>
+    </main>
 </body>
 </html>

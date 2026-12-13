@@ -1,5 +1,6 @@
 // Vista de inicio.html: interruptor "En producción"
 import { Controlador } from "../controlador.js";
+import { mostrarAviso } from "./VComun.js"; // importa el diálogo de aviso (sustituye al alert)
 
 const controlador = new Controlador();
 const boton = document.getElementById("boton-poner-produccion");
@@ -36,9 +37,9 @@ boton.addEventListener("click", async () => {
     mostrarProduccion(produccion);
   } catch (error) {
     console.error("No se pudo cambiar el estado de producción:", error);
-    alert("No se ha podido cambiar el estado de producción. Inténtalo más tarde.");
+    await mostrarAviso("No se pudo cambiar", "No se ha podido cambiar el estado de producción. Inténtalo más tarde."); // diálogo en lugar de alert
   }
   actualizarBloqueo();
 });
 
-cargarProduccion();
+cargarProduccion();

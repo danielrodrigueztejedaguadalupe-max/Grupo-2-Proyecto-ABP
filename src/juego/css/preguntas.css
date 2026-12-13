@@ -1,9 +1,11 @@
+/* Layout principal */
 main {
     width: 90%;
-    margin: 85px auto 40px;
+    margin: 60px auto 40px;
     padding: 0;
 }
 
+/* Sección de progreso (título, barra, volver) */
 #section-progreso {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -43,6 +45,12 @@ main {
     width: fit-content;
 }
 
+#volver:disabled {
+    color: var(--gris);
+    cursor: default;
+}
+
+/* Texto de la pregunta */
 #section-pregunta {
     margin: 25px 0 85px;
     text-align: center;
@@ -54,12 +62,17 @@ main {
     color: var(--negro);
 }
 
+/* Rejilla de respuestas */
 #section-respuestas {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 50px 35px;
     width: 95%;
     margin: 0 auto 60px;
+}
+
+#section-respuestas div:hover{
+    cursor: pointer;
 }
 
 .respuesta {
@@ -80,8 +93,9 @@ main {
     margin: 0;
 }
 
+/* Respuesta bloqueada */
 .bloqueada {
-    background-color: var(--gris-claro);;
+    background-color: var(--gris-claro);
     color: var(--gris-oscuro);
 }
 
@@ -94,6 +108,7 @@ main {
     color: var(--gris);
 }
 
+/* Respuesta seleccionable */
 .seleccionable {
     background-color: var(--beige-claro);
     color: var(--rojo-oscuro);
@@ -103,6 +118,13 @@ main {
     font-size: 1.7rem;
 }
 
+/* Respuesta seleccionada */
+.respuesta.seleccionada {
+    color: var(--blanco);
+    background-color: var(--rojo-oscuro);
+}
+
+/* Caja de mensaje + botón confirmar */
 #section-informativo-confirmar {
     display: flex;
     align-items: center;
@@ -128,14 +150,56 @@ main {
     font-style: italic;
 }
 
+/* Caja de bloqueo (mensaje de barrera) */
+#caja-bloqueo {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease 0.4s, transform 0.25s ease 0.4s;
+    pointer-events: none;
+}
+
+#caja-bloqueo.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease 0s, transform 0.25s ease 0s;
+    pointer-events: auto;
+}
+
+/* Botón confirmar */
 #section-informativo-confirmar button {
     min-height: 110px;
     padding: 15px 25px;
-    border: 8px solid var(--rojo-oscuro);
     border-radius: 8px;
     background-color: white;
     color: var(--rojo-oscuro);
     font-size: 2rem;
     font-weight: bold;
     cursor: pointer;
+}
+
+#section-informativo-confirmar button:disabled {
+    background-color: var(--gris-claro);
+    color: var(--gris-oscuro);
+    cursor: default;
+}
+
+#section-informativo-confirmar button:not(:disabled) {
+    background-color: var(--rojo-oscuro);
+    color: var(--beige-claro);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.3s ease;
+}
+
+#section-informativo-confirmar button:not(:disabled):hover {
+    transform: scale(1.1);
+}
+
+/* Listado en Info Partida */
+#contenido-info-partida ul {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0 0 0;
+    list-style-position: outside;
+}
+
+#contenido-info-partida li {
+    margin: 0.25rem 0;
 }
