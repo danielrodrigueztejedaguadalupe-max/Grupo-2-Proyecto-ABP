@@ -18,7 +18,8 @@
         //   etapasCrear     = [ ['posicion'=>1,'texto_es'=>'...','texto_en'=>'...'], ... ]
         public function aplicarCambios($datos){
             try{
-                $this->modelo->empezarTransaccion();
+                $this->modelo->empezarTransaccion(); // abre la transacción
+                    $this->modelo->liberarPosiciones(); // aparta todas las posiciones antes de editar porque sino entra en conflicto
                     foreach(($datos['idsEtapasBorrar'] ?? []) as $idEtapaBorrar)
                         $this->modelo->borrarEtapa($idEtapaBorrar);
                     foreach(($datos['etapasEditar'] ?? []) as $etapaEditar)

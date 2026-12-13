@@ -4,12 +4,19 @@
     class MPregunta extends MConexion {
 
         // Usado por el controlador de Preguntas y Respuestas (solo las de una etapa)
-        public function consultarPreguntasPorEtapa($idEtapa){
+        public function consultarPreguntasPorEtapa($idEtapa){ // con null devuelve las del backlog, porque <=> es como = pero también compara null
             $sql = "SELECT * FROM ".PREFIJO."preguntas
-                    WHERE idEtapa = ?
+                    WHERE idEtapa <=> ?
                     ORDER BY posicion
             ";
             return $this->fetchTodo($sql,[$idEtapa]);
+        }
+
+        public function liberarPosiciones($idEtapa){ // suma 100 a las posiciones de la etapa para que al reasignarlas una a una no choquen
+            $sql = "UPDATE ".PREFIJO."preguntas SET posicion = posicion + 100
+                    WHERE idEtapa = ?
+            ";
+            return $this->ejecutarCambio($sql, [$idEtapa]);
         }
 
         public function crearPregunta($preguntaCrear){

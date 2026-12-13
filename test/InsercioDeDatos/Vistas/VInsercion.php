@@ -7,43 +7,15 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <header>
+    <?php require 'Vistas/VNav.php'; ?>
+
+    <main>
         <h1>Juego del Dado</h1>
-    </header>
 
-    <div class="contenedor">
-        <div class="tarjeta">
-            <h2>Inserción masiva de datos</h2>
-            <a class="boton" href="index.php?accion=insertarDatos">Insertar datos iniciales</a>
-        </div>
-
-        <div class="tarjeta">
-            <h2>F1.1 Traer estados</h2>
-            <a class="boton" href="index.php?accion=traerEstados">Ver estados</a>
-        </div>
-
-        <div class="tarjeta">
-            <h2>F1.2 Preguntas y respuestas</h2>
-            <?php if(empty($datos)){ ?>
-                <p class="mensaje">No hay datos en la base de datos. Pulsa en "Insertar datos iniciales".</p>
-            <?php } else { ?>
-                <form action="index.php" method="get">
-                    <input type="hidden" name="accion" value="preguntasRespuestas">
-                    <label for="idEtapa">Etapa:</label>
-                    <select name="idEtapa" id="idEtapa">
-                        <?php foreach($datos as $etapa){ ?>
-                            <option value="<?php echo $etapa['id']; ?>"><?php echo $etapa['texto_es']; ?></option>
-                        <?php } ?>
-                    </select>
-                    <input class="boton" type="submit" value="Ver preguntas">
-                </form>
-            <?php } ?>
-        </div>
-
-        <div class="tarjeta">
-            <h2>Vaciar datos</h2>
-            <a class="boton boton-rojo" href="index.php?accion=vaciarDatos">Vaciar tablas</a>
-        </div>
-    </div>
+        <section class="tarjeta">
+            <p class="<?php echo $datos ? 'mensaje mensaje-ok' : 'mensaje'; ?>"><?php echo htmlspecialchars($controlador->mensaje); ?></p>
+            <a class="boton boton-secundario" href="index.php">Volver</a>
+        </section>
+    </main>
 </body>
 </html>

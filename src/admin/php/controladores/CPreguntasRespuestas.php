@@ -13,7 +13,14 @@
 
         // Devuelve las preguntas de una etapa (idEtapa llega por GET), cada una con sus respuestas dentro
         public function datosPreguntasRespuestas(){
-            $idEtapa = $_GET['idEtapa'] ?? 0;
+            return $this->montarPreguntas($_GET['idEtapa'] ?? 0);
+        }
+
+        public function datosBacklog(){ // devuelve las preguntas sin etapa, con la misma forma que las de una etapa
+            return $this->montarPreguntas(null); // null es sin etapa
+        }
+
+        private function montarPreguntas($idEtapa){ // une preguntas, respuestas y estados de una etapa, o del backlog si es null
             $preguntas = $this->modeloPreguntas->consultarPreguntasPorEtapa($idEtapa);
             $respuestas = $this->modeloRespuestas->consultarRespuestasPorEtapa($idEtapa);
             $requerimientos = $this->modeloEstados->consultarRequerimientosPorEtapa($idEtapa);
@@ -36,6 +43,8 @@
         public function aplicarCambios($datos){
 /* QUÉ TRAE $datos (cualquier lista puede faltar): EJEMPLOS
 
+    idEtapa = 1; la etapa que se está modificando
+
     idsPreguntasBorrar = [1,2,3...]; UNIDIMENSIONAL
 
     preguntasEditar = [ ['id'=>1,'idEtapa'=>1,'posicion'=>1,'texto_es'=>'titulo-español','texto_en'=>'title-english'], ... ]
@@ -47,6 +56,7 @@
 
     respuestasEditar = [ ['idPregunta'=>1,'numRespuesta'=>1,'texto_es'=>'...','texto_en'=>'...','idBarrera'=>1,'estados'=>[1,2,3]], ... ]
 */
+            $idEtapa = $datos['idEtapa'] ?? 0; // etapa que se está modificando
             $idsPreguntasBorrar = $datos['idsPreguntasBorrar'] ?? [];
             $preguntasEditar = $datos['preguntasEditar'] ?? [];
             $preguntasCrear = $datos['preguntasCrear'] ?? [];
@@ -54,8 +64,12 @@
 
             try{
                 $this->modeloPreguntas->empezarTransaccion(); // los tres modelos comparten conexión, así que la transacción vale para todos
-                    foreach($idsPreguntasBorrar as $idPreguntaBorrar)
-                        $this->modeloPreguntas->borrarPregunta($idPreguntaBorrar);
+                    foreach($idsPreguntasBorrar as $idPreguntaBorrar){
+                        $this->modeloEstados->borrarRequerimientosPregunta($idPreguntaBorrar); // primero sus estados
+                        $this->modeloRespuestas->borrarRespuestasPregunta($idPreguntaBorrar); // luego sus respuestas
+                        $this->modeloPreguntas->borrarPregunta($idPreguntaBorrar); // y al final la pregunta
+                    }
+                    $this->modeloPreguntas->liberarPosiciones($idEtapa); // aparta las posiciones de la etapa antes de editar porque si no entran en conflicto
                     foreach($preguntasEditar as $preguntaEditar)
                         $this->modeloPreguntas->editarPregunta($preguntaEditar);
                     foreach($preguntasCrear as $preguntaCrear){

@@ -44,15 +44,43 @@
             </section>
         </main>
         <footer>
-            <button id="boton-anadir-pregunta" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button>
+            <div id="botones-pregunta">
+                <button id="boton-anadir-pregunta" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button>
+                <button id="boton-backlog" type="button" title="Preguntas sin etapa (backlog)"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
+            </div>
             <button id="boton-aplicar-cambios">Aplicar cambios</button>
         </footer>
         <dialog id="dialogo-eliminar-pregunta" class="dlg-borrar-etapa">
             <h2>Eliminar pregunta</h2>
-            <p>Se eliminará la pregunta con todas sus respuestas cuando apliques los cambios. ¿Quieres continuar?</p>
+            <p>Esta pregunta se eliminará por completo, con todas sus respuestas, cuando apliques los cambios. No pasará al backlog y no se podrá recuperar. ¿Quieres continuar?</p>
             <div class="acciones">
                 <button type="button" id="boton-cancelar-eliminar">Cancelar</button>
                 <button type="button" id="boton-confirmar-eliminar">Eliminar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-backlog" class="dlg-borrar-etapa">
+            <h2>Backlog de preguntas</h2>
+            <p>Estas preguntas no pertenecen a ninguna etapa. Puedes recuperarlas en esta etapa o eliminarlas por completo.</p>
+            <div id="lista-backlog">
+            </div>
+            <div class="acciones">
+                <button type="button" id="boton-cerrar-backlog">Cerrar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-recuperar-pregunta" class="dlg-borrar-etapa">
+            <h2>Recuperar pregunta</h2>
+            <p>La pregunta se añadirá al final de esta etapa, con todas sus respuestas, y dejará de estar en el backlog cuando apliques los cambios. ¿Quieres recuperarla?</p>
+            <div class="acciones">
+                <button type="button" id="boton-cancelar-recuperar">Cancelar</button>
+                <button type="button" id="boton-confirmar-recuperar">Recuperar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-eliminar-backlog" class="dlg-borrar-etapa">
+            <h2>Eliminar pregunta del backlog</h2>
+            <p>Esta pregunta se eliminará por completo, con todas sus respuestas, cuando apliques los cambios. No se podrá recuperar. ¿Quieres continuar?</p>
+            <div class="acciones">
+                <button type="button" id="boton-cancelar-eliminar-backlog">Cancelar</button>
+                <button type="button" id="boton-confirmar-eliminar-backlog">Eliminar</button>
             </div>
         </dialog>
         <dialog id="dialogo-volver" class="dlg-lente">

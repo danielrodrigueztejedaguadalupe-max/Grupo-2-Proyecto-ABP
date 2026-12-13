@@ -1,5 +1,5 @@
 // Vista de modificar_etapa.html
-import { iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar } from "./VComun.js"; // importa las funciones que comparten las vistas
+import { iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador(); // objeto Controlador, sirve para pedir las etapas, preguntas y respuestas a la BD
@@ -16,6 +16,22 @@ const dialogoEliminar = document.getElementById("dialogo-eliminar-pregunta"); //
 const botonCancelarEliminar = document.getElementById("boton-cancelar-eliminar"); // botón "Cancelar" de esa ventana
 const botonConfirmarEliminar = document.getElementById("boton-confirmar-eliminar"); // botón "Eliminar" de esa ventana
 const RESPUESTAS_POR_PREGUNTA = 4; // una pregunta nueva siempre tiene cuatro respuestas
+
+const botonAplicar = document.getElementById("boton-aplicar-cambios"); // botón "aplicar cambios" del pie
+
+let preguntasBacklog = []; // preguntas sin etapa que siguen en el backlog (se piden una vez al cargar; al recuperar o eliminar una se quita de aquí)
+const botonBacklog = document.getElementById("boton-backlog"); // botón gris del pie, abre el backlog
+const dialogoBacklog = document.getElementById("dialogo-backlog"); // ventana emergente con la lista del backlog
+const listaBacklog = document.getElementById("lista-backlog"); // el <div> donde se pintan las preguntas del backlog
+const botonCerrarBacklog = document.getElementById("boton-cerrar-backlog"); // botón "Cerrar" de esa ventana
+
+const dialogoRecuperar = document.getElementById("dialogo-recuperar-pregunta"); // ventana de confirmación de "¿recuperar pregunta?"
+const botonCancelarRecuperar = document.getElementById("boton-cancelar-recuperar"); // botón "Cancelar" de esa ventana
+const botonConfirmarRecuperar = document.getElementById("boton-confirmar-recuperar"); // botón "Recuperar" de esa ventana
+
+const dialogoEliminarBacklog = document.getElementById("dialogo-eliminar-backlog"); // ventana de confirmación de "¿eliminar del backlog?"
+const botonCancelarEliminarBacklog = document.getElementById("boton-cancelar-eliminar-backlog"); // botón "Cancelar" de esa ventana
+const botonConfirmarEliminarBacklog = document.getElementById("boton-confirmar-eliminar-backlog"); // botón "Eliminar" de esa ventana
 
 // pasa un código de la BD a texto para mostrar: "en-desarrollo" -> "En desarrollo"
 function formatearCodigo(codigo) {
@@ -160,6 +176,7 @@ async function listarPreguntas() {
     try {
         estados = await controlador.obtenerEstados(); // pide todos los estados; hacen falta antes de pintar las respuestas
         barreras = await controlador.obtenerBarreras(); // pide todas las barreras; también hacen falta antes de pintar las respuestas
+        preguntasBacklog = await controlador.obtenerBacklogPreguntas(); // pide las preguntas sin etapa (cada una con sus respuestas) para el botón del backlog
         const preguntas = await controlador.obtenerPreguntasRespuestas(idEtapa); // pide las preguntas (cada una con sus respuestas) y espera la respuesta
         let posPregunta = 1; // contador para numerar las preguntas desde 1
 
@@ -239,6 +256,145 @@ botonAnadirPregunta.addEventListener("click", () => {
     contenedor.append(item); // la añade al final
     item.scrollIntoView({ behavior: "smooth" }); // baja hasta ella para que se vea
 });
+
+// BACKLOG (preguntas sin etapa)
+
+// pinta en el diálogo la lista de preguntas que siguen en el backlog
+function pintarBacklog() {
+    listaBacklog.innerHTML = ""; // vacía la lista para pintarla de nuevo desde cero
+
+    if (preguntasBacklog.length === 0) { // si no queda ninguna, lo avisa
+        const vacio = document.createElement("p");
+        vacio.classList.add("backlog-vacio");
+        vacio.textContent = "No hay preguntas en el backlog.";
+        listaBacklog.append(vacio);
+        return; // no hay nada más que pintar
+    }
+
+    preguntasBacklog.forEach(pregunta => { // recorre cada pregunta del backlog
+        const fila = document.createElement("div");
+        fila.classList.add("pregunta-backlog");
+        fila.setAttribute("data-id-pregunta", pregunta.id); // guarda su id en el div para saber cuál se pulsa
+        fila.innerHTML = `
+            <p class="texto-backlog"></p>
+            <button class="boton-recuperar" type="button" title="Recuperar en esta etapa"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button>
+            <button class="boton-eliminar-backlog" type="button" title="Eliminar por completo"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
+        `;
+        fila.querySelector(".texto-backlog").textContent = pregunta.texto_es || pregunta.texto_en || "(sin texto)"; // se pone por textContent para que un texto con símbolos no rompa el HTML
+        listaBacklog.append(fila);
+    });
+}
+
+// recupera una pregunta del backlog en esta etapa (se añade al final; en la BD se guarda al aplicar cambios)
+// idPregunta (el id de la pregunta que se recupera)
+async function recuperarPregunta(idPregunta) {
+    const confirmado = await pedirConfirmacion(dialogoRecuperar, botonConfirmarRecuperar, botonCancelarRecuperar); // espera a que el usuario responda en el diálogo
+    if (!confirmado) return; // si cancela, no se hace nada
+
+    const indice = preguntasBacklog.findIndex(pregunta => Number(pregunta.id) === Number(idPregunta)); // posición de esa pregunta en el array (-1 si no está)
+    if (indice === -1) return;
+    const pregunta = preguntasBacklog.splice(indice, 1)[0]; // la quita del array del backlog y la guarda en la constante
+
+    const posPregunta = contenedor.querySelectorAll(".pregunta").length + 1; // número que tendrá al final de la etapa
+    const item = crearPreguntaHTML(pregunta, posPregunta, true); // true = viene de la BD, así al aplicar se edita (con esta etapa) en lugar de crearse
+    contenedor.append(item); // la añade al final de la etapa
+
+    pintarBacklog(); // actualiza la lista del backlog sin ella
+    dialogoBacklog.close(); // cierra el backlog para que se vea la pregunta recuperada
+    item.scrollIntoView({ behavior: "smooth" }); // baja hasta ella
+}
+
+// elimina por completo una pregunta del backlog (en la BD se borra al aplicar cambios)
+// idPregunta (el id de la pregunta que se elimina)
+async function eliminarDelBacklog(idPregunta) {
+    const confirmado = await pedirConfirmacion(dialogoEliminarBacklog, botonConfirmarEliminarBacklog, botonCancelarEliminarBacklog); // espera a que el usuario responda en el diálogo
+    if (!confirmado) return; // si cancela, no se hace nada
+
+    idsPreguntasBorrar.push(Number(idPregunta)); // guarda el id para borrarla con sus respuestas al aplicar cambios
+    preguntasBacklog = preguntasBacklog.filter(pregunta => Number(pregunta.id) !== Number(idPregunta)); // la quita del array dejando todas las demás
+    pintarBacklog(); // actualiza la lista del backlog sin ella
+}
+
+// click en el botón gris: pinta el backlog y abre su diálogo
+botonBacklog.addEventListener("click", () => {
+    pintarBacklog();
+    dialogoBacklog.showModal();
+});
+
+botonCerrarBacklog.addEventListener("click", () => dialogoBacklog.close()); // cierra el backlog
+
+// click dentro de la lista del backlog: un solo listener para los botones de todas sus filas (delegación de eventos)
+listaBacklog.addEventListener("click", (evento) => {
+    const fila = evento.target.closest(".pregunta-backlog"); // fila donde se ha pulsado
+    if (!fila) return; // si no es en una fila, sale
+    const idPregunta = fila.getAttribute("data-id-pregunta"); // id de la pregunta de esa fila
+
+    if (evento.target.closest(".boton-recuperar")) recuperarPregunta(idPregunta); // botón del plus
+    else if (evento.target.closest(".boton-eliminar-backlog")) eliminarDelBacklog(idPregunta); // botón de la papelera
+});
+
+// APLICAR CAMBIOS
+
+// lee de la pantalla los datos de una respuesta
+// respuesta (el div .respuesta); los textos vacíos se mandan como null y la barrera vacía también
+function leerRespuesta(respuesta) {
+    const textoEs = respuesta.querySelector(".texto-es").value.trim(); // texto en español sin espacios sobrantes
+    const textoEn = respuesta.querySelector(".texto-en").value.trim(); // texto en inglés sin espacios sobrantes
+    const barrera = respuesta.querySelector(".select-categoria").value; // id de la barrera elegida ("" si es "Sin barrera")
+    const marcados = respuesta.querySelectorAll(".filtros-respuesta input:checked"); // checkbox de estados marcados
+
+    return {
+        numRespuesta: Number(respuesta.getAttribute("data-num-respuesta")), // número de la respuesta dentro de su pregunta
+        texto_es: textoEs === "" ? null : textoEs, // si está vacío, null
+        texto_en: textoEn === "" ? null : textoEn, // si está vacío, null
+        idBarrera: barrera === "" ? null : Number(barrera), // sin barrera, null
+        estados: [...marcados].map(checkbox => Number(checkbox.value)) // ids de los estados marcados, son los requerimientos de la respuesta
+    };
+}
+
+// recorre las preguntas, prepara las listas y las manda al servidor
+async function aplicarCambios() {
+    const preguntasEditar = []; // preguntas que ya están en la bd (también las recuperadas del backlog)
+    const preguntasCrear = []; // preguntas nuevas con sus respuestas dentro
+    const respuestasEditar = []; // respuestas de las preguntas que ya están en la bd
+    let posicion = 1; // posición que se asigna a cada pregunta que se guarda
+
+    contenedor.querySelectorAll(".pregunta").forEach(pregunta => { // recorre las preguntas en el orden en que están en pantalla
+        const idPregunta = pregunta.getAttribute("data-id-pregunta"); // id guardado en el div (null si es nueva)
+        const textoEs = pregunta.querySelector(".fila-pregunta .texto-es").value.trim(); // texto de la pregunta en español
+        const textoEn = pregunta.querySelector(".fila-pregunta .texto-en").value.trim(); // texto de la pregunta en inglés
+        const respuestas = [...pregunta.querySelectorAll(".respuesta")].map(leerRespuesta); // sus respuestas ya leídas, en orden
+
+        if (!idPregunta) { // pregunta nueva
+            const vacia = textoEs === "" && textoEn === "" && respuestas.every(respuesta => respuesta.texto_es === null && respuesta.texto_en === null); // sin ningún texto en ningún sitio
+            if (vacia) return; // una pregunta nueva totalmente vacía no se guarda ni gasta posición
+            preguntasCrear.push({ idEtapa: Number(idEtapa), posicion, texto_es: textoEs, texto_en: textoEn, respuestas }); // se crea en esta etapa
+        } else { // pregunta que ya existe
+            preguntasEditar.push({ id: Number(idPregunta), idEtapa: Number(idEtapa), posicion, texto_es: textoEs, texto_en: textoEn }); // se edita (con esta etapa, así las del backlog quedan dentro)
+            respuestas.forEach(respuesta => respuestasEditar.push({ idPregunta: Number(idPregunta), ...respuesta })); // cada respuesta lleva el id de su pregunta
+        }
+        posicion++; // la siguiente pregunta tendrá la posición siguiente
+    });
+
+    botonAplicar.disabled = true; // desactiva el botón mientras se guarda para que no se pulse dos veces
+    try {
+        const respuesta = await controlador.aplicarCambiosPreguntas({ // manda las listas; php las aplica en una transacción
+            idEtapa: Number(idEtapa),
+            idsPreguntasBorrar,
+            preguntasEditar,
+            preguntasCrear,
+            respuestasEditar
+        });
+        if (!respuesta.ok) throw new Error(respuesta.mensaje); // si php responde ok: false, lo trata como error
+        window.location.href = "./listado_etapas.html"; // todo bien: vuelve al listado
+    } catch (error) {
+        console.error("No se pudieron aplicar los cambios:", error); // lo muestra en la consola
+        await mostrarAviso("No se pudieron aplicar los cambios", "Ha ocurrido un error al guardar. Inténtalo de nuevo."); // avisa con un diálogo
+        botonAplicar.disabled = false; // vuelve a activar el botón para poder reintentar
+    }
+}
+
+botonAplicar.addEventListener("click", aplicarCambios); // al pulsar "aplicar cambios" se ejecuta todo lo anterior
 
 // DRAG AND DROP (solo entre preguntas)
 

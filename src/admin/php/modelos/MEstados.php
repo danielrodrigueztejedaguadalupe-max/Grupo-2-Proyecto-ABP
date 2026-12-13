@@ -14,11 +14,11 @@
         }
 
         // Usado por el controlador de Preguntas y Respuestas (solo los de las preguntas de una etapa)
-        public function consultarRequerimientosPorEtapa($idEtapa){
+        public function consultarRequerimientosPorEtapa($idEtapa){ // con null devuelve los del backlog
             $sql = "SELECT requerimientos.idPregunta,requerimientos.numRespuesta,requerimientos.idEstado
                     FROM ".PREFIJO."requerimientos AS requerimientos
                     INNER JOIN ".PREFIJO."preguntas AS preguntas ON requerimientos.idPregunta = preguntas.id
-                    WHERE preguntas.idEtapa = ?
+                    WHERE preguntas.idEtapa <=> ?
             ";
             return $this->fetchTodo($sql,[$idEtapa]);
         }
@@ -37,6 +37,13 @@
                     WHERE idPregunta = ? AND numRespuesta = ?
             ";
             return $this->ejecutarCambio($sql,[$idPregunta,$numRespuesta]);
+        }
+
+        public function borrarRequerimientosPregunta($idPregunta){ // borra los estados de todas las respuestas de una pregunta, se usa al eliminarla por completo
+            $sql = "DELETE FROM ".PREFIJO."requerimientos
+                    WHERE idPregunta = ?
+            ";
+            return $this->ejecutarCambio($sql,[$idPregunta]);
         }
 
     }

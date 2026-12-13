@@ -353,12 +353,102 @@ main {
     filter: brightness(1.2);
 }
 
+/* Botón gris del backlog, al lado del "+" */
+#botones-pregunta {
+    display: flex;
+    gap: 12px;
+}
+
+#boton-backlog {
+    flex-shrink: 0;
+    width: 75px;
+    height: 45px;
+    background-color: var(--gris);
+    color: var(--gris-oscuro);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#boton-backlog:hover {
+    filter: brightness(1.1);
+}
+
 footer {
     position: static;
     flex-shrink: 0;
     padding: 15px 40px;
     display: flex;
     justify-content: space-between;
+}
+
+
+/*  Diálogo del backlog  */
+#dialogo-backlog {
+    min-width: 760px;
+}
+
+#lista-backlog {
+    max-height: 45vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    padding-right: 6px;
+}
+
+.pregunta-backlog {
+    display: grid;
+    grid-template-columns: 1fr 50px 50px;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--beige-oscuro);
+    border-radius: 4px;
+    padding: 10px 14px;
+}
+
+#lista-backlog .texto-backlog {
+    margin: 0;
+    color: var(--rojo-oscuro);
+    font-size: 1.2rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.backlog-vacio {
+    color: var(--marron-oscuro);
+    font-size: 1.2rem;
+}
+
+.boton-recuperar, .boton-eliminar-backlog {
+    height: 40px;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boton-recuperar svg, .boton-eliminar-backlog svg {
+    width: 26px;
+    height: 26px;
+}
+
+.boton-recuperar:hover, .boton-eliminar-backlog:hover {
+    filter: brightness(1.2);
+}
+
+/* El diálogo del backlog solo tiene un botón: "Cerrar" */
+#dialogo-backlog .acciones button {
+    background: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+    border: none;
 }
 
 #boton-aplicar-cambios {

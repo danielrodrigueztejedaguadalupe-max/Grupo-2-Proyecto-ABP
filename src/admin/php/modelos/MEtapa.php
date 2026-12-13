@@ -17,6 +17,11 @@
             return $this->ejecutarCambio($sql, [$etapaCrear["posicion"],$etapaCrear["texto_es"],$etapaCrear["texto_en"]]);
         }
 
+        public function liberarPosiciones(){
+            $sql = "UPDATE ".PREFIJO."etapas SET posicion = posicion + 100"; // suma a todas las posiciones para que ninguna choque
+            return $this->ejecutarCambio($sql); // lo ejecuta y devuelve cuántas filas ha tocado
+        }
+
         public function editarEtapa($etapaEditar){
             $sql = "UPDATE ".PREFIJO."etapas SET
                         posicion = ?,texto_es = ?, texto_en = ?

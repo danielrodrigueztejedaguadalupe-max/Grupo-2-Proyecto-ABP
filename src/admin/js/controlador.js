@@ -52,6 +52,14 @@ export class Controlador {
     return this.mPregunta.obtenerPreguntasRespuestas(idEtapa);
   }
 
+  obtenerBacklogPreguntas() {
+    return this.mPregunta.obtenerBacklog();
+  }
+
+  aplicarCambiosPreguntas(datos) {
+    return this.mPregunta.aplicarCambios(datos);
+  }
+
   // ESTADOS
 
   obtenerEstados() {
