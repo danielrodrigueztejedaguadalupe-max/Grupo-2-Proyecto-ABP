@@ -45,7 +45,7 @@
 
         /* Comprobar si el juego está en producción */
         public function comprobarJuego(){
-            if(trim(file_get_contents(ARCHIVO_PRODUCCION)) === '1'){
+            if(is_file(ARCHIVO_PRODUCCION) && trim(file_get_contents(ARCHIVO_PRODUCCION)) === '1'){ // si el archivo no existe cuenta como apagado
                 return [
                     'ok' => true
                 ];

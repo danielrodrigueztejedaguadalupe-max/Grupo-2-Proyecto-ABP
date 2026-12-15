@@ -1,11 +1,14 @@
 // Vista de inicio.html: avisos del contenido (con su detalle) e interruptor "En producción"
 import { Controlador } from "../controlador.js";
-import { mostrarAviso } from "./VComun.js"; // importa el diálogo de aviso (sustituye al alert)
+import { mostrarAviso, pedirConfirmacion } from "./VComun.js"; // importa el diálogo de aviso (sustituye al alert) y el de confirmación
 
 const controlador = new Controlador(); // objeto Controlador, sirve para pedir los avisos y cambiar la producción
 const boton = document.getElementById("boton-poner-produccion"); // botón-interruptor del pie
 const seccionAvisos = document.getElementById("section-advertencias-inicio"); // el <section> donde se pintan los avisos
 const dialogoDetalle = document.getElementById("dialogo-detalle-aviso"); // ventana emergente con lo que causa un aviso
+const dialogoQuitarProduccion = document.getElementById("dialogo-quitar-produccion"); // ventana emergente de "¿quitar de producción?"
+const botonCancelarQuitarProduccion = document.getElementById("boton-cancelar-quitar-produccion"); // botón "Cancelar" de esa ventana
+const botonConfirmarQuitarProduccion = document.getElementById("boton-confirmar-quitar-produccion"); // botón "Quitar" de esa ventana
 const tituloDetalle = document.getElementById("titulo-detalle-aviso"); // el <h2> de esa ventana
 const explicacionDetalle = document.getElementById("explicacion-detalle-aviso"); // el <p> que explica cuándo salta ese aviso
 const listaDetalle = document.getElementById("lista-detalle-aviso"); // el <div> donde se pintan los elementos que causan el aviso
@@ -110,6 +113,13 @@ function pintarAvisos() {
     if (cantidad > 0)
       pintarAviso(aviso.clave, cantidad === 1 ? `Hay 1 ${aviso.singular}` : `Hay ${cantidad} ${aviso.plural}`);
   });
+
+  if (!controlador.hayErrores(avisos)) { // si ninguna lista tiene elementos, no hay nada que corregir
+    const mensaje = document.createElement("p"); // el mensaje de "todo correcto"
+    mensaje.classList.add("mensaje-sin-errores");
+    mensaje.textContent = "No se han encontrado errores";
+    seccionAvisos.append(mensaje);
+  }
 }
 
 // pinta en el diálogo los elementos que causan un aviso y lo abre
@@ -179,6 +189,10 @@ seccionAvisos.addEventListener("click", (evento) => {
 botonCerrarDetalle.addEventListener("click", () => dialogoDetalle.close()); // cierra el diálogo de detalle
 
 boton.addEventListener("click", async () => {
+  if (produccion) { // solo se pide confirmación al quitar de producción; ponerlo en producción no la necesita
+    const confirmado = await pedirConfirmacion(dialogoQuitarProduccion, botonConfirmarQuitarProduccion, botonCancelarQuitarProduccion); // espera (await) a que el usuario responda en el diálogo
+    if (!confirmado) return; // si cancela, no se cambia nada
+  }
   boton.disabled = true; // que no se pulse dos veces
   try {
     produccion = await controlador.cambiarProduccion(!produccion);

@@ -193,3 +193,18 @@ footer {
     color: var(--rosa-claro);
     border: none;
 }
+
+/* Mensaje cuando no hay ningún aviso */
+.mensaje-sin-errores {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--rosa-claro);
+    color: var(--rojo-oscuro);
+    min-height: 100px;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
