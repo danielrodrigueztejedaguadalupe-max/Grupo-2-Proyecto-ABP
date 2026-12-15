@@ -19,17 +19,23 @@ export class Controlador {
     return this.mGestionContenido.obtenerProduccion();
   }
 
-  contarSinTraducir() {
-    return this.mGestionContenido.contarSinTraducir();
+  comprobarAvisos() {
+    return this.mGestionContenido.comprobarAvisos();
   }
 
   cambiarProduccion(produccion) {
     return this.mGestionContenido.cambiarProduccion(produccion);
   }
 
-  // Encendido siempre se puede apagar; apagado solo se enciende si está todo traducido
-  puedeCambiarProduccion(produccion, sinTraducir) {
-    return produccion || sinTraducir === 0;
+  // true si alguno de los avisos tiene al menos un elemento (avisos es el objeto de comprobarAvisos, con una lista por aviso; null = no se ha podido comprobar)
+  hayErrores(avisos) {
+    if (avisos === null) return null; // desconocido
+    return Object.values(avisos).some(lista => lista.length > 0); // lista es cada array de elementos
+  }
+
+  // Encendido siempre se puede apagar; apagado solo se enciende si no hay ningún error (con null, sin comprobar, no se puede)
+  puedeCambiarProduccion(produccion, hayErrores) {
+    return produccion || hayErrores === false;
   }
 
   traducirAlIngles(texto) {

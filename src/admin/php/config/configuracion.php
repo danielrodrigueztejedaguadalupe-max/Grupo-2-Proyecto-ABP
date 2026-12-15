@@ -5,6 +5,8 @@
     // lee comprobarJuego. Tiene que existir siempre.
     define('ARCHIVO_PRODUCCION', __DIR__ . '/produccion.txt');
 
+    /* Datos de conexión a la base de datos */
+
     define('SERVIDOR', 'localhost');
     define('BBDD', 'JuegoDelDado');
     define('USUARIO', 'root');

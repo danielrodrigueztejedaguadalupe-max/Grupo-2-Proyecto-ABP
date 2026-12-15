@@ -13,8 +13,8 @@ main{
     display: flex;
     align-items: center;
     gap: 35px;
-    background-color: var(--rosa-claro);
-    color: var(--rojo-oscuro);
+    background-color: var(--rojo-oscuro);
+    color: var(--rosa-claro);
     padding: 20px;
     min-height: 100px;
     box-sizing: border-box;
@@ -26,11 +26,6 @@ main{
     font-size: 1.4rem;
     font-weight: bold;
     flex: 1;
-}
-
-.advertencia-mensaje:first-child {
-    background-color: var(--rojo-oscuro);
-    color: var(--rosa-claro);
 }
 
 .advertencia-mensaje button {
@@ -111,4 +106,90 @@ footer {
     font-size: 1.4rem;
     font-weight: bold;
     cursor: pointer;
-}
+}
+
+/* Botón de producción */
+
+/* Hay errores y está en OFF: no se puede pulsar */
+#boton-poner-produccion:disabled {
+    cursor: not-allowed;
+}
+
+/* No hay ningún error: el botón se puede pulsar y se pone rojo */
+#boton-poner-produccion.sin-errores {
+    background-color: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+}
+
+#boton-poner-produccion.sin-errores svg{
+    color: var(--rojo-oscuro);
+}
+
+#boton-poner-produccion.sin-errores span.estado{
+    color: var(--rojo-oscuro);
+}
+
+/* El círculo del interruptor mantiene su color aunque el botón sea rojo */
+.interruptor .icono {
+    color: var(--gris-oscuro);
+}
+
+/* En ON el círculo y el texto cambian de lado, como en un interruptor (en OFF: círculo a la izquierda y OFF a la derecha) */
+#boton-poner-produccion.encendido .interruptor {
+    flex-direction: row-reverse;
+}
+
+.advertencia-mensaje:first-child .boton-ver-mas {
+    background-color: var(--rosa-claro);
+    color: var(--rojo-oscuro);
+}
+
+.advertencia-mensaje .boton-ver-mas:hover {
+    filter: brightness(0.9);
+}
+
+/* Diálogo con lo que causa un aviso */
+#dialogo-detalle-aviso {
+    min-width: 760px;
+}
+
+#lista-detalle-aviso {
+    max-height: 45vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    padding-right: 6px;
+}
+
+.elemento-aviso {
+    background-color: var(--beige-oscuro);
+    border-radius: 4px;
+    padding: 10px 14px;
+}
+
+#lista-detalle-aviso .ubicacion-aviso {
+    margin: 0 0 4px 0;
+    color: var(--rojo-oscuro);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#lista-detalle-aviso .linea-aviso {
+    margin: 0;
+    color: var(--marron-oscuro);
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+#lista-detalle-aviso .linea-aviso span {
+    font-weight: bold;
+}
+
+/* El diálogo de detalle solo tiene un botón: "Cerrar" */
+#dialogo-detalle-aviso .acciones button {
+    background: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+    border: none;
+}

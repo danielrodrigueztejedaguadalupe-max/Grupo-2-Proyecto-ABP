@@ -183,7 +183,10 @@ async function traducirCampo(boton) {
     bloque.querySelector(".texto-en").value = await controlador.traducirAlIngles(texto); // espera la traducción y la pone en el input en inglés
   } catch (error) { // si la API falla, avisa al usuario
     console.error("No se pudo traducir:", error);
-    await mostrarAviso("No se pudo traducir", "No se ha podido traducir el texto. Inténtalo más tarde."); // diálogo en lugar de alert
+    if (error.cupoAgotado) // la API se ha quedado sin caracteres: el input en inglés no se toca
+      await mostrarAviso("Límite de traducción alcanzado", "Se ha agotado el límite diario de la API de traducción. Escribe el texto en inglés a mano o inténtalo más tarde."); // diálogo en lugar de alert
+    else
+      await mostrarAviso("No se pudo traducir", "No se ha podido traducir el texto. Inténtalo más tarde."); // diálogo en lugar de alert
   } finally {
     boton.disabled = false; // pase lo que pase, vuelve a activar el botón
   }

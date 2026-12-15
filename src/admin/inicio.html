@@ -29,23 +29,6 @@
         </header>
         <main>  
             <section id="section-advertencias-inicio">
-                <div class="advertencia-mensaje">
-                    <svg class="icono"><use href="./icons/spline.svg#icon-warning"></use></svg>
-                    <p>Queda contenido por traducir</p>
-                    <button>Completar traducción</button>
-                </div>
-                <div class="advertencia-mensaje">
-                    <svg class="icono"><use href="./icons/spline.svg#icon-warning"></use></svg>
-                    <p>Inserción fallida en la tabla ...</p>
-                </div>
-                <div class="advertencia-mensaje">
-                    <svg class="icono"><use href="./icons/spline.svg#icon-warning"></use></svg>
-                    <p>Error crítico: Tabla ... no encontrada</p>
-                </div>
-                <div class="advertencia-mensaje">
-                    <svg class="icono"><use href="./icons/spline.svg#icon-warning"></use></svg>
-                    <p>Hay respuestas a las que les queda contenido por definir</p>
-                </div>
             </section>
         </main>
         <footer>
@@ -57,6 +40,15 @@
                 </span>
             </button>
         </footer>
+        <dialog id="dialogo-detalle-aviso" class="dlg-borrar-etapa">
+            <h2 id="titulo-detalle-aviso"></h2>
+            <p id="explicacion-detalle-aviso"></p>
+            <div id="lista-detalle-aviso">
+            </div>
+            <div class="acciones">
+                <button type="button" id="boton-cerrar-detalle-aviso">Cerrar</button>
+            </div>
+        </dialog>
         <script type="module" src="./js/vistas/VInicio.js"></script>
     </body>
-</html>
+</html>

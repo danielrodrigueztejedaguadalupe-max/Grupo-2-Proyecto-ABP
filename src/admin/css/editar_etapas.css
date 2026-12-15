@@ -72,12 +72,22 @@ main h1 {
     padding: 0 10px 0 0;
 }
 
+/* Campos: etiqueta ES / campo / etiqueta EN / campo (igual que en modificar_etapa) */
 .etapa div{
     flex-shrink: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto 1fr auto 1fr;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
+}
+
+.etapa div span {
+    color: var(--beige-oscuro);
+    font-size: 1.5rem;
+    font-weight: bolder;
+    text-align: center;
+    margin: 0 0 0 10px;
 }
 
 .etapa div input {

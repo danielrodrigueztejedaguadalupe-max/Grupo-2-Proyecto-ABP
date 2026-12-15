@@ -39,12 +39,5 @@
             return $this->ejecutarCambio($sql,[$idPregunta,$numRespuesta]);
         }
 
-        public function borrarRequerimientosPregunta($idPregunta){ // borra los estados de todas las respuestas de una pregunta, se usa al eliminarla por completo
-            $sql = "DELETE FROM ".PREFIJO."requerimientos
-                    WHERE idPregunta = ?
-            ";
-            return $this->ejecutarCambio($sql,[$idPregunta]);
-        }
-
     }
 ?>
