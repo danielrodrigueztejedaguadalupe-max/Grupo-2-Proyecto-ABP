@@ -9,39 +9,71 @@
         <link href="./css/vida_generada.css" rel="stylesheet"/>
     </head>
     <body>
-        <header>
-            <button class="nav-cerrado">
-                <svg class="icono"><use href="../icons/spline.svg#icon-menu"></use></svg>
-            </button>
+        <header class="header-menu">
+            <nav id="nav-principal" class="nav-desplegable" aria-label="Navegación principal">
+                <div class="nav-izquierda">
+                    <button id="btn-cerrar-menu" class="boton-menu" type="button" aria-label="Cerrar navegación">
+                        <svg class="icono"><use href="../icons/spline.svg#icon-menu"></use></svg>
+                    </button>
+                    <button id="btn-info-partida" type="button">Info partida</button>
+                    <button id="btn-terminar-partida" popovertarget="dlg-confirmar-salida" type="button">Terminar partida</button>
+                </div>
+                
+                <div class="nav-derecha">
+                    <button id="idioma-es" type="button"><span id="btnEs">Español</span></button>
+                    <button id="idioma-en" type="button" class="boton-deshabilitado"><span id="btnEn">English</span></button>
+                    <button class="btn-lente" type="button" popovertarget="dlg-lente" aria-label="Elegir modo de color" aria-haspopup="dialog">
+                        <svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg>
+                    </button>
+                </div>
+            </nav>
         </header>
+
         <main>
-            <a href="./index.html">Terminar partida</a>
             <section id="section-titulo">
                 <div id="contenedor-imagen-dado">
                     <img src="../img/dado.png" alt="Foto de dado"/>
                 </div>
-                <h1>El dado ha decidido que...</h1>
+                <div>
+                    <h1>El dado ha decidido que...</h1>
+                </div>
             </section>
+
             <section id="section-vida">
-                <div id="contenedor-texto-vida">
-                    <p id="origen_cultural">Has nacido en un país en desarrollo.</p>
-                    <p id="idioma">Estás aprendiendo el idioma.</p>
-                    <p id="religion">Tu religión es minoritaria.</p>
-                    <p id="etnia">Tienes riesgo de sufrir racismo por tu etnia.</p>
-                    <p id="sexo_genero">No tienes limitación por tu género.</p>
-                    <p id="situacion_administrativa">Tus papeles están en trámite.</p>
+                <div id="contenedor-texto-vida" aria-live="polite">
+                    <p>Has nacido en un país en desarrollo.</p>
+                    <p>Estás aprendiendo el idioma.</p>
+                    <p>Tu religión es minoritaria.</p>
+                    <p>Tienes riesgo de sufrir racismo por tu etnia.</p>
+                    <p>No tienes limitación por tu género.</p>
+                    <p>Tus papeles están en trámite.</p>
                 </div>
                 <div id="contenedor-imagen-camino">
                     <img src="../img/camino.png" alt="Imagen camino"/>
                 </div>
             </section>
+
             <section id="section-descripcion">
-                <h2>"Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema."</h2>
+                <h2>Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema.</h2>
                 <a href="./preguntas.html"><button>COMENZAR</button></a>
             </section>
         </main>
-        <footer>
 
+        <footer>
         </footer>
+
+        <dialog id="dlg-confirmar-salida" class="dlg-lente" aria-labelledby="titulo-salida" popover>
+            <form>
+                <h2 id="titulo-salida">¿Terminar partida?</h2>
+                <p>Perderás el progreso de esta partida.</p>
+                <br/><br/>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-confirmar-salida">Cancelar</button>
+                    <a href="./index.html"><button type="button">Aceptar</button></a>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="dlg-lente" class="dlg-lente" aria-labelledby="titulo-lente" popover><form><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button type="button" popovertarget="dlg-lente">Cancelar</button><button type="button" popovertarget="dlg-lente">Aplicar</button></div></form></dialog>
     </body>
 </html>

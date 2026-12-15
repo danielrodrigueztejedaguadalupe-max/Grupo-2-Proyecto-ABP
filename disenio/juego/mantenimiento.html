@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>EL DADO</title>
+        <link href="./css/index.css" rel="stylesheet"/>
+        <link href="./css/mantenimiento.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li id="idioma-es">
+                        <button id="btnEs">Español</button>
+                    </li>
+                    <li id="idioma-en" class="boton-deshabilitado">
+                        <button id="btnEn">English</button>
+                    </li>
+                    <li>
+                        <button class="btn-lente" type="button" popovertarget="dlg-lente" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <section id="section-mantenimiento">
+                <h1>Juego no disponible</h1>
+                <h2>El juego todavía no está en producción o está en mantenimiento.</h2>
+                <p>Vuelve a intentarlo más tarde.</p>
+            </section>
+
+            <section id="section-dado">
+                <div>
+                    <img src="../img/dado.png" alt="Foto de dado"/>
+                </div>
+            </section>
+        </main>
+        <footer>
+        </footer>
+        <dialog id="dlg-lente" class="dlg-lente" aria-labelledby="titulo-lente" popover>
+            <form>
+                <h2 id="titulo-lente">Elige un modo de color</h2>
+                <label>
+                    <input type="radio" name="lente" value="original"> Original</label>
+                <label>
+                    <input type="radio" name="lente" value="protanopia"> Protanopia
+                </label>
+                <label>
+                    <input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label>
+                <label>
+                    <input type="radio" name="lente" value="tritanopia"> Tritanopia
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-lente">Cancelar</button>
+                    <button type="button" popovertarget="dlg-lente">Aplicar</button>
+                </div>
+            </form>
+        </dialog>
+    </body>
+</html>

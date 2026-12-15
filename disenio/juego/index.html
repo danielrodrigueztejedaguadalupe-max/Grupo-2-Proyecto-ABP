@@ -19,27 +19,29 @@
                         <li>Saber más</li>
                     </a>
                     <li id="idioma-es">
-                        <button>Español</button>
+                        <button id="btnEs">Español</button>
                     </li>
                     <li id="idioma-en" class="boton-deshabilitado">
-                        <button>English</button>
+                        <button id="btnEn">English</button>
                     </li>
                     <li>
-                        <button class="btn-lente"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
+                        <button class="btn-lente" type="button" popovertarget="dlg-lente" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
                     </li>
                 </ul>
             </nav>
         </header>
         <main>
             <section id="section-titulo">
-                <h1>¿Naciste incluido<h1>
+                <h1>¿Naciste incluido</h1>
                 <h2>o el dado decidió por ti?</h2>
             </section>
+
             <section id="section-partida">
                 <p>Nombre de la partida:</p>
-                <input type="text" id="input-nombre-partida" placeholder="Ejemplo: Rubi"/>
-                <a href="./vida_generada.html"><button>LANZAR EL DADO</button></a>
+                <input type="text" id="input-nombre-partida" placeholder="Ejemplo: Rubi" maxlength="30" required/>
+                <a href="./vida_generada.html"><button id="btn-lanzar-dado" type="button">LANZAR EL DADO</button></a>
             </section>
+
             <section id="section-mensaje">
                 <div class="contenedor-mensaje-informativo">
                     <svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg>
@@ -47,6 +49,7 @@
                     <p>Si pulsas el icono de la parte superior derecha podrás configurar los colores de la página según el tipo de daltonismo seleccionado.</p>
                 </div>
             </section>
+
             <section id="section-dado">
                 <div>
                     <img src="../img/dado.png" alt="Foto de dado"/>
@@ -54,7 +57,25 @@
             </section>
         </main>
         <footer>
-
         </footer>
+        <dialog id="dlg-lente" class="dlg-lente" aria-labelledby="titulo-lente" popover>
+            <form>
+                <h2 id="titulo-lente">Elige un modo de color</h2>
+                <label>
+                    <input type="radio" name="lente" value="original"> Original</label>
+                <label>
+                    <input type="radio" name="lente" value="protanopia"> Protanopia
+                </label>
+                <label>
+                    <input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label>
+                <label>
+                    <input type="radio" name="lente" value="tritanopia"> Tritanopia
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-lente">Cancelar</button>
+                    <button type="button" popovertarget="dlg-lente">Aplicar</button>
+                </div>
+            </form>
+        </dialog>
     </body>
 </html>

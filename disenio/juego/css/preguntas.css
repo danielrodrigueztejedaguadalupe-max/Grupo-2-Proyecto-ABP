@@ -1,141 +1,144 @@
 main {
-    width: 90%;
-    margin: 85px auto 40px;
-    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-xl);
+    padding: var(--espacio-l) 0;
 }
 
 #section-progreso {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    row-gap: 22px;
+    gap: var(--espacio-m);
 }
 
-#section-progreso h1 {
-    font-size: 2.5rem;
-}
-
-#section-progreso h2 {
-    font-size: 2.5rem;
+#section-progreso h1, #section-progreso h2 {
+    font-size: var(--titulo-s);
 }
 
 .barra-progreso {
     grid-column: 1 / -1;
-    width: 100%;
-    height: 24px;
+    height: 16px;
+    border-radius: var(--radio-l);
     background-color: var(--beige-claro);
-    border-radius: 20px;
     overflow: hidden;
 }
 
 .barra-progreso div {
     width: 4%;
     height: 100%;
+    border-radius: var(--radio-l);
     background-color: var(--rojo-oscuro);
-    border-radius: 20px;
 }
 
 #volver {
-    grid-column: 1 / -1;
+    justify-self: start;
     color: var(--rojo-oscuro);
-    font-size: 1.4rem;
-    font-weight: bold;
-    width: fit-content;
 }
 
-#section-pregunta {
-    margin: 25px 0 85px;
-    text-align: center;
+#volver:disabled {
+    color: var(--gris);
 }
 
 #section-pregunta h1 {
-    font-size: 2.5rem;
-    font-style: italic;
     color: var(--negro);
+    font-size: var(--titulo-m);
+    font-style: italic;
+    text-align: center;
 }
 
 #section-respuestas {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 50px 35px;
-    width: 95%;
-    margin: 0 auto 60px;
+    gap: var(--espacio-l);
 }
 
 .respuesta {
     position: relative;
-    min-height: 105px;
-    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 15px 35px;
-    box-sizing: border-box;
-}
-
-.respuesta p {
-    font-size: 1.7rem;
+    min-height: 60px;
+    padding: var(--espacio-m) var(--espacio-xxl);
+    border-radius: var(--radio-m);
+    font-size: var(--texto-l);
     font-weight: bold;
-    margin: 0;
+    text-align: center;
 }
 
 .bloqueada {
-    background-color: var(--gris-claro);;
+    background-color: var(--gris-claro);
     color: var(--gris-oscuro);
+    cursor: not-allowed;
 }
 
 .bloqueada svg {
     position: absolute;
-    width: 24px;
-    height: 34px;
-    top: 5px;
-    left: 10px;
-    color: var(--gris);
+    top: var(--espacio-s);
+    left: var(--espacio-s);
 }
 
 .seleccionable {
     background-color: var(--beige-claro);
     color: var(--rojo-oscuro);
+    cursor: pointer;
 }
 
-.seleccionable p {
-    font-size: 1.7rem;
+.seleccionable:hover {
+    background-color: var(--beige-oscuro);
+}
+
+.respuesta.seleccionada {
+    background-color: var(--rojo-oscuro);
+    color: var(--blanco);
 }
 
 #section-informativo-confirmar {
     display: flex;
-    align-items: center;
-    gap: 25px;
-    width: 100%;
-    margin-bottom: 30px;
+    gap: var(--espacio-l);
 }
 
-#section-informativo-confirmar div {
+#caja-bloqueo {
     flex: 1;
-    min-height: 110px;
-    background-color: var(--rojo-oscuro);
-    color: var(--beige-claro);
-    border-radius: 8px;
     display: flex;
     align-items: center;
-    padding: 20px 35px;
-    box-sizing: border-box;
-}
-
-#section-informativo-confirmar p {
-    font-size: 1.7rem;
+    min-height: 48px;
+    padding: var(--espacio-m) var(--espacio-l);
+    border-radius: var(--radio-m);
+    background-color: var(--rojo-oscuro);
+    color: var(--beige-claro);
+    font-size: var(--texto-l);
     font-style: italic;
+    opacity: 0;
+    transition: opacity 0.25s ease;
 }
 
-#section-informativo-confirmar button {
-    min-height: 110px;
-    padding: 15px 25px;
-    border: 8px solid var(--rojo-oscuro);
-    border-radius: 8px;
-    background-color: white;
-    color: var(--rojo-oscuro);
-    font-size: 2rem;
-    font-weight: bold;
-    cursor: pointer;
+#caja-bloqueo.visible {
+    opacity: 1;
+}
+
+#section-informativo-confirmar a {
+    display: grid;
+}
+
+#boton-confirmar {
+    padding: var(--espacio-m) var(--espacio-xl);
+    border-radius: var(--radio-m);
+    background-color: var(--rojo-oscuro);
+    color: var(--beige-claro);
+    font-size: var(--titulo-s);
+    transition: transform 0.3s ease;
+}
+
+#boton-confirmar:disabled {
+    background-color: var(--gris-claro);
+    color: var(--gris-oscuro);
+}
+
+#boton-confirmar:not(:disabled):hover {
+    transform: scale(1.04);
+}
+
+#contenido-info-partida ul {
+    margin: var(--espacio-s) 0 0 var(--espacio-l);
 }
