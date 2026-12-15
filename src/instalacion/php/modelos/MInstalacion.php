@@ -4,20 +4,29 @@
     class MInstalacion extends MConexion {
 
         public $error = '';
+        private $tablas = ['partidas', 'requerimientos', 'respuestas', 'estados', 'preguntas', 'barreras', 'categorias', 'etapas', 'usuarios_admin']; // en este orden se pueden borrar: primero las que dependen de otras
 
         public function existenTablas(){
-            $sql = "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME LIKE ?";
+            $sql = "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?";
 
-            return $this->existe($sql, [BBDD, PREFIJO.'%']);
+            // se mira tabla por tabla porque sin prefijo no hay otra forma de saber cuáles son del juego
+            foreach($this->tablas as $tabla){
+                if($this->existe($sql, [BBDD, PREFIJO.$tabla])) return true;
+            }
+
+            return false;
         }
 
+        // crea todas las tablas; si una falla, borra las que se hayan creado
         public function crearTablas(){
             $this->borrarTablas();
 
             $p = PREFIJO;
 
+            // las tablas con clave foránea van después de la tabla a la que apuntan
+            // las foráneas llevan el prefijo porque su nombre no se puede repetir en la misma base de datos
             $tablas = [
-                "CREATE TABLE {$p}usuario_admin(
+                "CREATE TABLE {$p}usuarios_admin(
                     id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
                     usuario VARCHAR(40) NOT NULL,
                     password VARCHAR(255) NOT NULL,
@@ -119,9 +128,7 @@
         public function borrarTablas(){
             $p = PREFIJO;
 
-            $tablas = ['partida', 'requerimientos', 'respuestas', 'estados', 'preguntas', 'barreras', 'categorias', 'etapas', 'usuario_admin'];
-
-            foreach($tablas as $tabla){
+            foreach($this->tablas as $tabla){
                 $this->ejecutar("DROP TABLE IF EXISTS {$p}{$tabla}");
             }
         }
@@ -129,56 +136,19 @@
         public function existeAdmin($admin){
             $p = PREFIJO;
 
-            $sql = "SELECT id FROM {$p}usuario_admin WHERE usuario = ?";
+            $sql = "SELECT id FROM {$p}usuarios_admin WHERE usuario = ?";
 
             return $this->existe($sql, [$admin]);
         }
 
-        private function insertarFilas($sql, $filas){
-            foreach($filas as $fila){
-                $res = $this->ejecutar($sql, $fila);
-
-                if(!$res['ok']){
-                    $this->error = $res['error'];
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-        public function instalarDatos($admin, $password, $tipo){
-            require __DIR__ . '/datosIniciales.php';
-
+        public function insertarAdmin($admin, $password){
             $p = PREFIJO;
 
-            $usuarios = [
-                [$admin, password_hash($password, PASSWORD_DEFAULT), $tipo]
-            ];
+            $sql = "INSERT INTO {$p}usuarios_admin (usuario, password, tipo) VALUES (?, ?, ?)";
+            $res = $this->ejecutar($sql, [$admin, password_hash($password, PASSWORD_BCRYPT), 's']); // siempre superadmin: es el único que puede crear más usuarios
 
-            $tablas = [
-                ["INSERT INTO {$p}usuario_admin (usuario, password, tipo) VALUES (?, ?, ?)", $usuarios],
-                ["INSERT INTO {$p}etapas (id, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?)", $etapas],
-                ["INSERT INTO {$p}categorias (id, codigo) VALUES (?, ?)", $categorias],
-                ["INSERT INTO {$p}estados (id, codigo, idCategoria) VALUES (?, ?, ?)", $estados],
-                ["INSERT INTO {$p}barreras (id, codigo) VALUES (?, ?)", $barreras],
-                ["INSERT INTO {$p}preguntas (id, idEtapa, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?, ?)", $preguntas],
-                ["INSERT INTO {$p}respuestas (idPregunta, numRespuesta, texto_es, texto_en, idBarrera) VALUES (?, ?, ?, ?, ?)", $respuestas],
-                ["INSERT INTO {$p}requerimientos (idPregunta, numRespuesta, idEstado) VALUES (?, ?, ?)", $requerimientos]
-            ];
-
-            $this->empezarTransaccion();
-
-            foreach($tablas as $tabla){
-                if(!$this->insertarFilas($tabla[0], $tabla[1])){
-                    $this->deshacerTransaccion();
-                    return false;
-                }
-            }
-
-            $this->confirmarTransaccion();
-
-            return true;
+            $this->error = $res['error'];
+            return $res['ok'];
         }
     }
 ?>

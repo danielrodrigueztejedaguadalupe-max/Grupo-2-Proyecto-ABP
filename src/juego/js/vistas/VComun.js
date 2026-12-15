@@ -2,8 +2,9 @@ import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador();
 
-/* Aplicar idioma a todo el documento */
-function aplicarIdioma(idioma) {
+// cambia todos los textos que tienen data-es y data-en
+// idioma ("es" o "en")
+export function aplicarIdioma(idioma) {
   document.querySelectorAll("[data-es][data-en]").forEach((elemento) => {
     elemento.textContent = elemento.dataset[idioma];
   });
@@ -13,22 +14,21 @@ function aplicarIdioma(idioma) {
   document.documentElement.lang = idioma;
   document.getElementById("idioma-es")?.classList.toggle("boton-deshabilitado", idioma !== "es");
   document.getElementById("idioma-en")?.classList.toggle("boton-deshabilitado", idioma !== "en");
-  document.dispatchEvent(new CustomEvent("idioma-cambiado", { detail: { idioma } }));
+  document.dispatchEvent(new CustomEvent("idioma-cambiado", { detail: { idioma } })); // avisa a las vistas que pintan textos por su cuenta para que los vuelvan a pintar
 }
 
-/* Aplicar modo de lente al documento */
+// el CSS cambia los colores según data-lente; el original no lleva atributo
 function aplicarModoLente(modo) {
   if (modo === "original") document.documentElement.removeAttribute("data-lente");
   else document.documentElement.dataset.lente = modo;
 }
 
-/* Cambiar idioma y guardarlo */
 function cambiarIdioma(idioma) {
   controlador.guardarIdioma(idioma);
   aplicarIdioma(idioma);
 }
 
-/* Menú desplegable y diálogo de salida */
+// menú desplegable y diálogo de salida (solo existen en las páginas de la partida)
 function enlazarMenu() {
   const nav = document.getElementById("nav-principal");
   const btnAbrir = document.getElementById("btn-abrir-menu");
@@ -48,7 +48,7 @@ function enlazarMenu() {
 
   if (dialogoSalida) {
     document.getElementById("btn-terminar-partida")?.addEventListener("click", () => {
-      dialogoSalida.returnValue = "";
+      dialogoSalida.returnValue = ""; // borra la respuesta anterior, porque con Escape se quedaría guardada
       dialogoSalida.showModal();
     });
 
@@ -61,6 +61,7 @@ function enlazarMenu() {
   }
 }
 
+// si el juego no está en producción, cambia toda la página por un aviso
 async function comprobarJuego() {
   const juego = await controlador.comprobarJuego();
   if (juego.ok) return;
@@ -80,9 +81,8 @@ async function comprobarJuego() {
   aplicarIdioma(controlador.obtenerIdioma());
 }
 
-/* Inicializar todo lo común */
 export function iniciarComun() {
-  comprobarJuego();
+  comprobarJuego(); // no se espera la respuesta, la página se sigue cargando
   const dialogo = document.querySelector('dialog[aria-labelledby="titulo-lente"]');
 
   document.getElementById("btnEs")?.addEventListener("click", () => cambiarIdioma("es"));
@@ -93,7 +93,7 @@ export function iniciarComun() {
       if (!dialogo) return;
       const modo = controlador.obtenerModoLente();
       const opcion = dialogo.querySelector(`input[name="lente"][value="${modo}"]`);
-      if (opcion) opcion.checked = true;
+      if (opcion) opcion.checked = true; // marca el modo que ya está puesto
       dialogo.returnValue = "";
       dialogo.showModal();
     });
@@ -110,7 +110,7 @@ export function iniciarComun() {
   enlazarMenu();
 }
 
-/* Textos de los estados de la vida */
+// texto de cada estado de la vida; la clave es el codigo de la tabla estados
 export const TEXTOS_ESTADOS = {
   desarrollado: { es: "Has nacido en un país desarrollado.", en: "You were born in a developed country." },
   en_desarrollo: { es: "Has nacido en un país en desarrollo.", en: "You were born in a developing country." },
@@ -127,4 +127,24 @@ export const TEXTOS_ESTADOS = {
   regularizada: { es: "Tus papeles están en regla.", en: "Your documents are in order." },
   en_tramite: { es: "Tus papeles están en trámite.", en: "Your documents are being processed." },
   irregular: { es: "Estás en situación irregular.", en: "Your immigration status is irregular." },
+};
+
+// textos de la vida que se guardan en la tabla partidas, en el mismo orden que esta lista
+// formato "Categoría: estado"; VRegistroPartidas.js los separa por ": "
+export const TEXTOS_VIDA = {
+  desarrollado: { es: "Origen cultural: Desarrollado", en: "Cultural background: Developed" },
+  en_desarrollo: { es: "Origen cultural: En desarrollo", en: "Cultural background: In development" },
+  tercer_mundo: { es: "Origen cultural: Tercer mundo", en: "Cultural background: Third world" },
+  lo_domina: { es: "Idioma: Lo domina", en: "Language: Fluent" },
+  lo_esta_aprendiendo: { es: "Idioma: Lo está aprendiendo", en: "Language: Currently being learned" },
+  no_lo_domina: { es: "Idioma: No lo domina", en: "Language: Not fluent" },
+  regularizada: { es: "Situación administrativa: Regularizada", en: "Administrative status: Regularized" },
+  en_tramite: { es: "Situación administrativa: En trámite", en: "Administrative status: In process" },
+  irregular: { es: "Situación administrativa: Irregular", en: "Administrative status: Irregular" },
+  sin_riesgo: { es: "Etnia: Sin riesgo", en: "Ethnicity: Not at risk" },
+  con_riesgo: { es: "Etnia: Con riesgo", en: "Ethnicity: At risk" },
+  sin_limitacion: { es: "Sexo: Sin limitación", en: "Gender: No restrictions" },
+  con_limitacion: { es: "Sexo: Con limitación", en: "Gender: With restrictions" },
+  mayoritaria: { es: "Religión: Mayoritaria", en: "Religion: Majority group" },
+  minoritaria: { es: "Religión: Minoritaria", en: "Religion: Minority group" },
 };

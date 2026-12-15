@@ -3,7 +3,7 @@
 
     class CPartida {
 
-        /* Obtener categorías con sus estados */
+        // devuelve las categorías, cada una con sus estados dentro
         public function obtenerEstados(){
             $modelo = new MPartida();
             $categorias = $modelo->obtenerCategorias();
@@ -25,7 +25,6 @@
             ];
         }
 
-        /* Contar contenido sin traducir */
         public function contarSinTraducir(){
             $modelo = new MPartida();
             $sinTraducir = $modelo->contarSinTraducir();
@@ -43,7 +42,6 @@
             ];
         }
 
-        /* Comprobar si el juego está en producción */
         public function comprobarJuego(){
             if(is_file(ARCHIVO_PRODUCCION) && trim(file_get_contents(ARCHIVO_PRODUCCION)) === '1'){ // si el archivo no existe cuenta como apagado
                 return [
@@ -57,7 +55,7 @@
             ];
         }
 
-        /* Cambiar estado de producción (solo POST) */
+        // pone o quita el juego de producción; produccion llega por POST en JSON (true o false)
         public function cambiarProduccion(){
             if($_SERVER['REQUEST_METHOD'] !== 'POST'){
                 return [
@@ -66,7 +64,7 @@
                 ];
             }
 
-            $datos = json_decode(file_get_contents('php://input'), true);
+            $datos = json_decode(file_get_contents('php://input'), true); // php://input es el cuerpo de la petición; el JSON no llega en $_POST
             $produccion = $datos['produccion'] ?? null;
 
             if(!is_bool($produccion)){
@@ -89,7 +87,8 @@
             ];
         }
 
-        /* Obtener preguntas según los estados de la vida */
+        // devuelve todas las preguntas con sus respuestas, marcando las bloqueadas para esta vida
+        // estados llega por GET con los ids de la vida separados por comas ("2,5,8...")
         public function obtenerPreguntas(){
             if(empty($_GET['estados'])){
                 return ['ok' => false, 'mensaje' => 'Primero hay que lanzar el dado'];
@@ -97,7 +96,7 @@
 
             $modelo = new MPartida();
 
-            /* Reconstruir la vida a partir de los IDs de estado */
+            // busca cada estado en la BD para saber también su categoría
             $vida = [];
             $idsVida = [];
             foreach(explode(',', $_GET['estados']) as $id){
@@ -110,10 +109,10 @@
 
             $etapas = $modelo->obtenerTodasLasPreguntas();
 
-            /* Recorrer etapas/preguntas/respuestas y bloquear según requerimientos */
+            // las preguntas salen en una sola lista, cada una con los datos de su etapa dentro
             $preguntasPlanas = [];
-            $cRespBloq = 0;
-            $cPregInclusionTotal = 0;
+            $cRespBloq = 0; // contador de respuestas bloqueadas
+            $cPregInclusionTotal = 0; // contador de preguntas sin ninguna respuesta bloqueada
             $cRespuestas = 0; // Técnicamente podemos hacer un preguntas x 4 pero si ese 4 cambia, ya no es escalable
 
             foreach($etapas as $etapa){
@@ -126,6 +125,7 @@
                         $requerimientos = $modelo->obtenerRequerimientos($pregunta['id'], $respuesta['numRespuesta']);
                         $bloqueada = false;
 
+                        // sin requerimientos la respuesta es para todos; si los tiene, basta con que la vida tenga uno de ellos
                         if(!empty($requerimientos)){
                             $bloqueada = true;
                             foreach($requerimientos as $requerimiento){
@@ -140,7 +140,7 @@
                         $pregunta['respuestas'][$j]['categoriaBloqueo'] = null;
                         $pregunta['respuestas'][$j]['valorBloqueo'] = null;
 
-                        if($bloqueada){
+                        if($bloqueada){ // guarda qué estado de la vida ha causado el bloqueo
                             $bloqueadasPregunta++;
                             foreach($vida as $estado){
                                 if($estado['idCategoria'] == $requerimientos[0]['idCategoria']){
@@ -178,6 +178,48 @@
                 'cPregInclusionTotal' => $cPregInclusionTotal,
                 'totalRespuestas' => $cRespuestas,
                 'cRespBloq' => $cRespBloq
+            ];
+        }
+
+        public function obtenerPartidas(){
+            $modelo = new MPartida();
+
+            return [
+                'ok' => true,
+                'partidas' => $modelo->obtenerPartidas()
+            ];
+        }
+
+        // guarda una partida terminada; los datos llegan por POST en JSON
+        public function guardarPartida(){
+            if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+                return [
+                    'ok' => false,
+                    'mensaje' => 'Hay que enviar los datos por POST'
+                ];
+            }
+
+            $partida = json_decode(file_get_contents('php://input'), true);
+
+            if(empty($partida['nombre']) || !isset($partida['preguntasB'], $partida['respuestasB']) || empty($partida['vida_es']) || empty($partida['camino_es'])){
+                return [
+                    'ok' => false,
+                    'mensaje' => 'Faltan datos de la partida'
+                ];
+            }
+
+            $modelo = new MPartida();
+            $res = $modelo->insertarPartida($partida);
+
+            if(!$res['ok']){
+                return [
+                    'ok' => false,
+                    'mensaje' => 'No se ha podido guardar la partida'
+                ];
+            }
+
+            return [
+                'ok' => true
             ];
         }
     }

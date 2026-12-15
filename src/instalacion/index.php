@@ -1,7 +1,7 @@
 <?php
     session_start();
 
-    if(isset($_GET['reiniciar'])){
+    if(isset($_GET['reiniciar'])){ // enlace "Volver al paso 1" del segundo formulario
         unset($_SESSION['paso']);
         header('Location: index.php');
         exit;
@@ -11,6 +11,7 @@
 
     $controlador = new CInstalacion();
 
+    // enviar1 y enviar2 son los botones de cada formulario, así se sabe cuál se ha enviado
     if(isset($_POST['enviar1'])){
         $controlador->configurar();
     } elseif(isset($_POST['enviar2'])){
@@ -19,9 +20,9 @@
         $controlador->inicio();
     }
 
-    require_once __DIR__ .'/php/config/configuracion.php';
+    require_once __DIR__ .'/php/config/configuracion.php'; // los datos que se muestran en los formularios; si el controlador ya lo ha cargado no se repite
 
     $error = $controlador->mensaje;
 
-    require_once __DIR__ . '/php/vistas/'.$controlador->vista.'.php';
+    require_once __DIR__ . '/php/vistas/'.$controlador->vista.'.php'; // el controlador decide qué vista se muestra
 ?>

@@ -24,6 +24,8 @@
             return $this->fetchTodo($sql, [$idEtapa]);
         }
 
+        // GROUP_CONCAT junta los requisitos de una respuesta en un solo texto separado por comas ("lo_domina,regularizada")
+        // LEFT JOIN para que salgan también las respuestas sin barrera o sin requisitos
         public function obtenerRespuestas($idPregunta){
             $sql = "SELECT respuestas.numRespuesta, respuestas.texto_es, respuestas.texto_en,
                            barreras.codigo AS barrera,
@@ -37,7 +39,7 @@
                     GROUP BY respuestas.numRespuesta, respuestas.texto_es, respuestas.texto_en, barreras.codigo
                     ORDER BY respuestas.numRespuesta";
 
-            return $this->fetchTodo($sql, [$idPregunta]); // requisitos de cada respuesta juntos en una sola columna
+            return $this->fetchTodo($sql, [$idPregunta]);
         }
     }
 ?>

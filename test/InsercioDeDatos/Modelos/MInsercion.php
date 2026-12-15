@@ -4,14 +4,17 @@
     class MInsercion extends Conexion {
 
         public $error = '';
-        public $total = 0;
+        public $total = 0; // filas insertadas, se muestra en el mensaje final
 
+        // con mirar una sola etapa basta, porque los datos se insertan todos a la vez
         public function hayDatos(){
             $sql = "SELECT id FROM etapas LIMIT 1";
 
             return $this->existe($sql);
         }
 
+        // ejecuta el mismo INSERT con cada fila y para en la primera que falle
+        // $sql (el INSERT con los ?), $filas (una lista por fila, con los valores en el orden de los ?)
         private function insertarFilas($sql, $filas){
             foreach($filas as $fila){
                 $res = $this->ejecutar($sql, $fila);
@@ -27,9 +30,11 @@
             return true;
         }
 
+        // inserta todos los datos de datosIniciales.php; si una fila falla no se guarda ninguna
         public function insertarDatos(){
             require 'Datos/datosIniciales.php';
 
+            // cada elemento es el INSERT de una tabla y sus filas; las tablas con clave foránea van después de la que apuntan
             $tablas = [
                 ["INSERT INTO etapas (id, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?)", $etapas],
                 ["INSERT INTO categorias (id, codigo) VALUES (?, ?)", $categorias],
@@ -55,8 +60,9 @@
             return true;
         }
 
+        // borra las filas de todas las tablas, también las partidas y los administradores
         public function vaciarDatos(){
-            $borrar = [
+            $borrar = [ // al revés que al insertar: primero las que dependen de otras
                 "DELETE FROM requerimientos",
                 "DELETE FROM respuestas",
                 "DELETE FROM partidas",
@@ -82,6 +88,7 @@
 
             $this->confirmarTransaccion();
 
+            // los ids vuelven a empezar en 1; va fuera de la transacción porque ALTER TABLE no se puede deshacer
             $reiniciar = [
                 "ALTER TABLE etapas AUTO_INCREMENT = 1",
                 "ALTER TABLE categorias AUTO_INCREMENT = 1",

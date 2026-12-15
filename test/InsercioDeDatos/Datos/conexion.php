@@ -21,6 +21,8 @@
             return $this->conexion->rollBack(); 
         }
 
+        // ejecuta cualquier consulta y devuelve si ha ido bien (ok), el error y el resultado
+        // $params (los valores de los ? de la consulta, en orden)
         protected function ejecutar($sql, $params = []){
             try{
 
@@ -48,6 +50,7 @@
             }
         }
 
+        // SELECT: devuelve todas las filas (una lista vacía si no hay o si falla la consulta)
         protected function fetchTodo($sql, $params = []){
 
             $res = $this->ejecutar($sql, $params);
@@ -65,6 +68,7 @@
             return $lista;
         }
 
+        // SELECT: devuelve una sola fila (null si no hay o si falla la consulta)
         protected function fetchUno($sql, $params = []){
 
             $res = $this->ejecutar($sql, $params);
@@ -81,6 +85,7 @@
             return $fila;
         }
 
+        // true si la consulta devuelve alguna fila
         protected function existe($sql, $params = []){
 
             $res = $this->ejecutar($sql, $params);

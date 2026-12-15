@@ -1,5 +1,5 @@
 <?php
-    $etapas = [
+    $etapas = [ // id, posicion, texto_es, texto_en
         [1, 1, 'Infancia / Educación', 'Childhood / Education'],
         [2, 2, 'Juventud / Trámites', 'Youth / Administrative Procedures'],
         [3, 3, 'Empleo', 'Employment'],
@@ -9,7 +9,7 @@
         [7, 7, 'Participación social', 'Social Participation']
     ];
 
-    $categorias = [
+    $categorias = [ // id, codigo
         [1, 'origen_cultural'],
         [2, 'idioma'],
         [3, 'religion'],
@@ -18,7 +18,7 @@
         [6, 'situacion_administrativa']
     ];
 
-    $estados = [
+    $estados = [ // id, codigo, idCategoria
         [1, 'desarrollado', 1],
         [2, 'en_desarrollo', 1],
         [3, 'tercer_mundo', 1],
@@ -36,7 +36,7 @@
         [15, 'irregular', 6]
     ];
 
-    $barreras = [
+    $barreras = [ // id, codigo
         [1, 'administrativas'],
         [2, 'etnocentrismo'],
         [3, 'estereotipos'],
@@ -49,7 +49,7 @@
         [10, 'exclusion_educativa_laboral']
     ];
 
-    $preguntas = [
+    $preguntas = [ // id, idEtapa, posicion, texto_es, texto_en
         [1, 1, 1, 'Quiero matricularme en el colegio', 'I want to enrol in school'],
         [2, 1, 2, 'Quiero conocer a mis compañeros de clase', 'I want to get to know my classmates'],
         [3, 1, 3, 'Quiero comer en el comedor del colegio', 'I want to eat in the school cafeteria'],
@@ -67,7 +67,7 @@
         [15, 7, 2, 'Quiero hacer voluntariado', 'I want to do volunteer work']
     ];
 
-    $respuestas = [
+    $respuestas = [ // idPregunta, numRespuesta, texto_es, texto_en, idBarrera (null si no tiene)
         [1, 1, 'Presentar la documentación completa en secretaría', 'Submit all the required documents to the school office', 1],
         [1, 2, 'Hablar directamente con la dirección del centro', 'Speak directly with the school management', 4],
         [1, 3, 'Presentar los estudios previos de mi país para que los reconozcan', 'Submit my previous educational qualifications from my country for recognition', 1],
@@ -130,7 +130,7 @@
         [15, 4, 'Participar en una jornada abierta de limpieza del parque', 'Take part in an open community park clean-up day', null]
     ];
 
-    $requerimientos = [
+    $requerimientos = [ // idPregunta, numRespuesta, idEstado
         [1, 1, 13],
         [1, 2, 4],
         [1, 2, 5],

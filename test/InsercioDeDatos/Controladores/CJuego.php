@@ -5,14 +5,15 @@
 
     class CJuego {
 
-        public $vista;
-        public $mensaje;
+        public $vista; // nombre del archivo de la vista que carga index.php
+        public $mensaje; // aviso que se muestra en la vista, vacío si no hay ninguno
 
         public function __construct(){
             $this->vista = 'VInicio';
             $this->mensaje = '';
         }
 
+        // las etapas rellenan el select de la página de inicio
         public function inicio(){
             $this->vista = 'VInicio';
 
@@ -34,6 +35,8 @@
             return $estados;
         }
 
+        // devuelve la etapa elegida y sus preguntas, cada una con sus respuestas dentro
+        // idEtapa llega por GET desde el formulario de inicio
         public function preguntasRespuestas(){
             $this->vista = 'VPreguntas';
 
@@ -68,6 +71,7 @@
             ];
         }
 
+        // devuelve true o false, y con eso la vista pinta el mensaje de correcto o de error
         public function insertarDatos(){
             $this->vista = 'VInsercion';
 

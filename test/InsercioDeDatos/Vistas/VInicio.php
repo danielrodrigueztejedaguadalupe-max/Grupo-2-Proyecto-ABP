@@ -18,12 +18,12 @@
         </section>
 
         <section class="tarjeta">
-            <h2>F1.1 Traer estados</h2>
+            <h2>Traer estados</h2>
             <a class="boton" href="index.php?accion=traerEstados">Ver estados</a>
         </section>
 
         <section class="tarjeta">
-            <h2>F1.2 Preguntas y respuestas</h2>
+            <h2>Preguntas y respuestas</h2>
             <?php if(empty($datos)){ ?>
                 <p class="mensaje">No hay datos en la base de datos. Pulsa en "Insertar datos iniciales".</p>
             <?php } else { ?>

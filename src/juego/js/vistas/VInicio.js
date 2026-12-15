@@ -7,12 +7,11 @@ const input = document.getElementById("input-nombre-partida");
 const boton = document.getElementById("btn-lanzar-dado");
 const dialogoAviso = document.getElementById("dlg-aviso");
 const textoAviso = document.getElementById("texto-aviso");
-let nombreCensurado = false;
+let nombreCensurado = false; // true si se ha tapado alguna palabra; no deja jugar hasta que se borra el nombre
 
-/* Inicializar lo común (idioma, lente, menú) */
+// idioma, modo de color y menú, igual en todas las páginas
 iniciarComun();
 
-/* Mostrar aviso en el diálogo */
 function mostrarAviso(mensajeEs, mensajeEn) {
   textoAviso.dataset.es = mensajeEs;
   textoAviso.dataset.en = mensajeEn;
@@ -23,10 +22,10 @@ function mostrarAviso(mensajeEs, mensajeEn) {
   dialogoAviso.showModal();
 }
 
-/* Censurar mientras se escribe */
+// revisa el nombre cada vez que se escribe una letra
 input.addEventListener("input", () => {
   const limpio = controlador.censurarNombre(input.value);
-  if (limpio !== input.value) {
+  if (limpio !== input.value) { // si el texto cambia es que había una palabra censurada
     nombreCensurado = true;
     input.value = limpio;
   } else if (!input.value.trim()) {
@@ -34,7 +33,6 @@ input.addEventListener("input", () => {
   }
 });
 
-/* Lanzar el dado */
 boton.addEventListener("click", () => {
   const nombre = input.value.trim();
 
@@ -56,5 +54,5 @@ boton.addEventListener("click", () => {
     return;
   }
 
-  window.location.href = "./vida_generada.html?nombre=" + encodeURIComponent(nombre);
+  window.location.href = "./vida_generada.html?nombre=" + encodeURIComponent(nombre); // encodeURIComponent permite espacios y tildes en la URL
 });

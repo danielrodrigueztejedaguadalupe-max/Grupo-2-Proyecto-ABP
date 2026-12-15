@@ -1,32 +1,23 @@
 main {
-    padding: 50px;
+    flex: 1;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 50px;
-    height: 90vh;
+    gap: var(--espacio-xxl);
 }
 
 #section-mantenimiento {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-}
-
-#section-mantenimiento h1 {
-    font-size: 6rem;
+    gap: var(--espacio-l);
 }
 
 #section-mantenimiento p {
     color: var(--gris-oscuro);
-    font-size: 1.5em;
-}
-
-#section-dado div {
-    width: 300px;
+    font-size: var(--texto-l);
 }
 
 #section-dado img {
-    width: 100%;
-    height: auto;
+    display: block;
+    width: 280px;
 }
