@@ -77,12 +77,18 @@ export class MPartida {
     return partida;
   }
 
-  // si se pasan datos la petición es POST con JSON; si no, es un GET
-  async pedirAPhp(accion, datos) {
-    const opciones = datos
-      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) }
-      : {};
-    const respuesta = await fetch(`./php/index.php?accion=${accion}`, opciones);
+  /* Petición Php, tanto para mandar como para recibir */
+  async pedirAPhp(accion, datos = null) {
+    const opciones = {};
+
+    // Si le pasas datos, configura la petición como POST en formato JSON
+    if (datos !== null) {
+      opciones.method = "POST",
+      opciones.headers = {"Content-Type": "application/json"},
+      opciones.body = JSON.stringify(datos)
+    }
+
+    const respuesta = await fetch(`./php/index.php?controlador=CPartida&accion=${accion}`, opciones);
     if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
     return respuesta.json();
   }
@@ -99,7 +105,15 @@ export class MPartida {
     return this.pedirAPhp("obtenerPartidas");
   }
 
-  registrarPartida(datos) {
-    return this.pedirAPhp("guardarPartida", datos);
+  /* Guardar partida en BBDD */
+  insertarPartida(datosPartida) {
+    //console.log(datosPartida);
+    return this.pedirAPhp("guardarPartida", datosPartida);
+  }
+  /* Marcar como guardado para evitar que se inserte varias veces al refrescar */
+  marcarPartidaGuardada() {
+    const partida = this.obtenerPartida();
+    partida.guardado = true;
+    this.guardarPartida(partida); // este guardarPartida es el de sessionStorage
   }
 }

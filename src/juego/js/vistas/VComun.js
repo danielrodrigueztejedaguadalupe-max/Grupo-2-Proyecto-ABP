@@ -129,22 +129,30 @@ export const TEXTOS_ESTADOS = {
   irregular: { es: "Estás en situación irregular.", en: "Your immigration status is irregular." },
 };
 
-// textos de la vida que se guardan en la tabla partidas, en el mismo orden que esta lista
-// formato "Categoría: estado"; VRegistroPartidas.js los separa por ": "
-export const TEXTOS_VIDA = {
-  desarrollado: { es: "Origen cultural: Desarrollado", en: "Cultural background: Developed" },
-  en_desarrollo: { es: "Origen cultural: En desarrollo", en: "Cultural background: In development" },
-  tercer_mundo: { es: "Origen cultural: Tercer mundo", en: "Cultural background: Third world" },
-  lo_domina: { es: "Idioma: Lo domina", en: "Language: Fluent" },
-  lo_esta_aprendiendo: { es: "Idioma: Lo está aprendiendo", en: "Language: Currently being learned" },
-  no_lo_domina: { es: "Idioma: No lo domina", en: "Language: Not fluent" },
-  regularizada: { es: "Situación administrativa: Regularizada", en: "Administrative status: Regularized" },
-  en_tramite: { es: "Situación administrativa: En trámite", en: "Administrative status: In process" },
-  irregular: { es: "Situación administrativa: Irregular", en: "Administrative status: Irregular" },
-  sin_riesgo: { es: "Etnia: Sin riesgo", en: "Ethnicity: Not at risk" },
-  con_riesgo: { es: "Etnia: Con riesgo", en: "Ethnicity: At risk" },
-  sin_limitacion: { es: "Sexo: Sin limitación", en: "Gender: No restrictions" },
-  con_limitacion: { es: "Sexo: Con limitación", en: "Gender: With restrictions" },
-  mayoritaria: { es: "Religión: Mayoritaria", en: "Religion: Majority group" },
-  minoritaria: { es: "Religión: Minoritaria", en: "Religion: Minority group" },
+/* Su función principal es para ser insertados en la base de datos, pero también pueden usarse para el registro */
+export const CODIGO_CATEGORIAS_EXTENDIDO = {
+  origen_cultural: { es: "Origen cultural: ", en: "Cultural origin: " },
+  idioma: { es: "Idioma: ", en: "Language: " },
+  religion: { es: "Religión: ", en: "Religion: " },
+  etnia: { es: "Etnia: ", en: "Ethnicity: " },
+  sexo_genero: { es: "Sexo: ", en: "Sex: " },
+  situacion_administrativa: { es: "Situación administrativa: ", en: "Administrative status: " },
+};
+
+export const CODIGO_ESTADOS_EXTENDIDO = {
+  desarrollado: { es: "Desarrollado", en: "Developed" },
+  en_desarrollo: { es: "En desarrollo", en: "Developing" },
+  tercer_mundo: { es: "Tercer mundo", en: "Third world" },
+  lo_domina: { es: "Domina", en: "Fluent" },
+  lo_esta_aprendiendo: { es: "Aprendiendo", en: "Learning" },
+  no_lo_domina: { es: "No domina", en: "Does not speak" },
+  mayoritaria: { es: "Mayoritaria", en: "Majority" },
+  minoritaria: { es: "Minoría", en: "Minority" },
+  sin_riesgo: { es: "Sin riesgo", en: "No risk" },
+  con_riesgo: { es: "Arriesgado", en: "Risky" },
+  sin_limitacion: { es: "Sin límites", en: "Limitless" },
+  con_limitacion: { es: "Limitad@", en: "Limited" },
+  regularizada: { es: "Regularizada", en: "All in order" },
+  en_tramite: { es: "En trámite", en: "Documents being processed" },
+  irregular: { es: "Irregular", en: "Irregular" },
 };

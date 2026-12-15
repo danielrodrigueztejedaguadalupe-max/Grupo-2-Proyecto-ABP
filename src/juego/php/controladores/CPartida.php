@@ -191,6 +191,7 @@
         }
 
         // guarda una partida terminada; los datos llegan por POST en JSON
+        // estadisticas es [preguntas, respuestas] bloqueadas; vida y camino son [español, inglés]
         public function guardarPartida(){
             if($_SERVER['REQUEST_METHOD'] !== 'POST'){
                 return [
@@ -201,7 +202,7 @@
 
             $partida = json_decode(file_get_contents('php://input'), true);
 
-            if(empty($partida['nombre']) || !isset($partida['preguntasB'], $partida['respuestasB']) || empty($partida['vida_es']) || empty($partida['camino_es'])){
+            if(empty($partida['nombre']) || !isset($partida['estadisticas'][0], $partida['estadisticas'][1]) || empty($partida['vida'][0]) || empty($partida['camino'][0])){
                 return [
                     'ok' => false,
                     'mensaje' => 'Faltan datos de la partida'
@@ -209,7 +210,15 @@
             }
 
             $modelo = new MPartida();
-            $res = $modelo->insertarPartida($partida);
+            $res = $modelo->insertarPartida([
+                'nombre' => $partida['nombre'],
+                'preguntasB' => $partida['estadisticas'][0],
+                'respuestasB' => $partida['estadisticas'][1],
+                'vida_es' => rtrim($partida['vida'][0], ';'), // los textos llegan con un ";" al final que sobra
+                'vida_en' => rtrim($partida['vida'][1], ';'),
+                'camino_es' => rtrim($partida['camino'][0], ';'),
+                'camino_en' => rtrim($partida['camino'][1], ';')
+            ]);
 
             if(!$res['ok']){
                 return [

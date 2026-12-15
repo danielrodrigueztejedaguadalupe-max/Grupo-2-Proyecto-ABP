@@ -40,6 +40,12 @@ export class Controlador {
     return this.modelo.generarVidaAleatoria(datos.categorias);
   }
 
+  async obtenerCategorias(){
+    const datos = await this.modelo.obtenerEstados();
+    if (!datos.ok) throw new Error(datos.mensaje);
+    return datos.categorias;
+  }
+
   // la partida se guarda en el navegador: indice es la pregunta por la que va y camino las respuestas elegidas
   crearPartida(nombre, vida) {
     this.modelo.guardarPartida({ nombre, vida, indice: 0, camino: [] });
@@ -56,6 +62,15 @@ export class Controlador {
   obtenerEstadisticas() {
     return this.modelo.obtenerEstadisticasPartida();
   }
+
+  /* Guardar partida en sí, e impedir que se vuelva a guardar si se refresca la página */
+  guardarPartida(datosPartida){
+    return this.modelo.insertarPartida(datosPartida);
+  }
+
+  marcarPartidaGuardada() {
+  this.modelo.marcarPartidaGuardada();
+}
 
   // pide las preguntas con sus respuestas ya bloqueadas o no según la vida de la partida actual
   async obtenerProgreso() {
@@ -85,17 +100,6 @@ export class Controlador {
     const datos = await this.modelo.obtenerPartidas();
     if (!datos.ok) throw new Error(datos.mensaje);
     return datos.partidas;
-  }
-
-  // guarda la partida terminada en la BD
-  // datos (nombre, preguntasB, respuestasB y los textos de vida y camino)
-  async registrarPartida(datos) {
-    const respuesta = await this.modelo.registrarPartida(datos);
-    if (!respuesta.ok) throw new Error(respuesta.mensaje);
-
-    const partida = this.modelo.obtenerPartida();
-    partida.guardada = true; // evita guardarla otra vez si se recarga resultados.html
-    this.modelo.guardarPartida(partida);
   }
 
   limpiarInfoPartidaYEstadistica(){

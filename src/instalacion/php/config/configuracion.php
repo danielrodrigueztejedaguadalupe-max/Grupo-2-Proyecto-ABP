@@ -1,6 +1,6 @@
 <?php
     define('SERVIDOR', 'localhost');
-    define('BBDD', 'prueba');
+    define('BBDD', 'JuegoDelDado');
     define('USUARIO', 'root');
     define('PASSWORD', '');
     define('PREFIJO', '');
