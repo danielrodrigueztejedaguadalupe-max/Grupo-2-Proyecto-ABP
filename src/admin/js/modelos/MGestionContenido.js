@@ -38,10 +38,10 @@ export class MGestionContenido {
 
     if (new TextEncoder().encode(texto).length > 500) throw new Error("El texto supera los 500 bytes que admite la API"); // una tilde ocupa 2 bytes, por eso se cuentan bytes y no letras
 
-    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto)}&langpair=${idiomaOrigen}|${idiomaDestino}&mt=1&onlyprivate=1`;
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto)}&langpair=${idiomaOrigen}|${idiomaDestino}&mt=1&onlyprivate=1&de=eljuegodeldado@gmail.com`;
     const respuesta = await fetch(url);
     if (respuesta.status === 429) throw crearErrorCupoAgotado(); // error HTTP de demasiadas peticiones; se mira antes de leer el JSON porque ese error puede venir sin JSON
-
+    
     const datos = await respuesta.json();
     const traduccion = datos.responseData?.translatedText ?? ""; // ?. evita el error si responseData no viene
 
