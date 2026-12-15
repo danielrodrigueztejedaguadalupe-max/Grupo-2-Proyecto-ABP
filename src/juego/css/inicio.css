@@ -16,11 +16,11 @@ main {
 }
 
 #section-titulo h1 {
-    font-size: var(--titulo-xl);
+    font-size: var(--titulo-xxl);
 }
 
 #section-titulo h2 {
-    font-size: var(--titulo-l);
+    font-size: var(--titulo-xl);
 }
 
 #section-partida {

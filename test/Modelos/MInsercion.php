@@ -1,5 +1,6 @@
 <?php
     require_once 'Datos/conexion.php';
+    
 
     class MInsercion extends Conexion {
 
@@ -34,6 +35,10 @@
         public function insertarDatos(){
             require 'Datos/datosIniciales.php';
 
+            $usuarios = [ // usuario, password, tipo ('s' es superadmin)
+                [ADMIN_TEST, password_hash(PASSWORD_ADMIN_TEST, PASSWORD_BCRYPT), 's']
+            ];
+
             // cada elemento es el INSERT de una tabla y sus filas; las tablas con clave foránea van después de la que apuntan
             $tablas = [
                 ["INSERT INTO etapas (id, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?)", $etapas],
@@ -42,7 +47,8 @@
                 ["INSERT INTO barreras (id, codigo) VALUES (?, ?)", $barreras],
                 ["INSERT INTO preguntas (id, idEtapa, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?, ?)", $preguntas],
                 ["INSERT INTO respuestas (idPregunta, numRespuesta, texto_es, texto_en, idBarrera) VALUES (?, ?, ?, ?, ?)", $respuestas],
-                ["INSERT INTO requerimientos (idPregunta, numRespuesta, idEstado) VALUES (?, ?, ?)", $requerimientos]
+                ["INSERT INTO requerimientos (idPregunta, numRespuesta, idEstado) VALUES (?, ?, ?)", $requerimientos],
+                ["INSERT INTO usuarios_admin (usuario, password, tipo) VALUES (?, ?, ?)", $usuarios]
             ];
 
             $this->empezarTransaccion();
