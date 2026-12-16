@@ -4,7 +4,7 @@ body {
 
 main {
     flex: 1;
-    min-height: 0;
+    min-height: 0; /* permite que se haga más pequeño que su contenido, sin esto la lista no tendría scroll */
     display: flex;
     flex-direction: column;
     gap: var(--espacio-l);
@@ -24,7 +24,7 @@ main {
 }
 
 #fila-anadir-administrador {
-    width: 932px;
+    width: 932px; /* los 900px de la fila + 16px de padding a cada lado */
     margin: 0 auto;
 }
 

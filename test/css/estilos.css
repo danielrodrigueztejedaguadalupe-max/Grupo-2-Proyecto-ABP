@@ -34,7 +34,7 @@ a, a:visited {
 }
 
 button, select {
-    font-size: inherit;
+    font-size: inherit; /* los botones e inputs no cogen la letra de la página solos, con inherit sí */
     line-height: inherit;
     color: inherit;
 }
@@ -186,7 +186,7 @@ td {
     background-color: var(--beige-claro);
 }
 
-tr:nth-child(even) td {
+tr:nth-child(even) td { /* las filas pares de la tabla */
     background-color: var(--rosa-claro);
 }
 

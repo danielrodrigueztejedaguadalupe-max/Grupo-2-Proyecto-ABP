@@ -133,14 +133,11 @@ const ZONA_SCROLL = 80; // píxeles desde el borde donde empieza a hacer scroll 
 const VELOCIDAD_SCROLL = 6; // píxeles que se mueve la lista en cada fotograma
 
 // permite reordenar con el ratón los elementos de un contenedor (arrastrar y soltar), con scroll automático en los bordes
-// contenedor (la lista con scroll), selector (los elementos que se arrastran, ej ".etapa"), alTerminar (función que se ejecuta al soltar, recibe el elemento arrastrado)
-export function activarArrastre(contenedor, selector, alTerminar) {
+// contenedor (la lista con scroll), selector (los elementos que se arrastran, ej ".etapa"), alTerminar (función que se ejecuta al soltar, recibe el elemento arrastrado), agarre (la parte por la que se coge; si no se pasa, vale todo el elemento)
+export function activarArrastre(contenedor, selector, alTerminar, agarre = selector) {
   let arrastrado = null; // elemento que se está arrastrando ahora (null = ninguno)
   let velocidadScroll = 0; // velocidad actual: negativa sube, positiva baja, 0 parado
   let scrollActivo = false; // indica si el bucle de scroll ya está funcionando (evita lanzarlo dos veces)
-
-  const imagenVacia = document.createElement("img"); // imagen que sustituye al "fantasma" del navegador al arrastrar
-  imagenVacia.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"; // GIF transparente de 1x1 píxel, escrito directamente como texto
 
   // hace scroll continuo mientras velocidadScroll no sea 0
   function bucleScroll() {
@@ -169,25 +166,25 @@ export function activarArrastre(contenedor, selector, alTerminar) {
     }
   }
 
-  // dragstart: se dispara una vez, al empezar a arrastrar
-  contenedor.addEventListener("dragstart", (evento) => {
-    arrastrado = evento.target.closest?.(selector); // busca el elemento que contiene lo arrastrado (?. evita error si no existe closest)
-    if (!arrastrado) return; // si no es uno de los elementos, no hace nada
+  // mousedown: al pulsar el ratón se coge el elemento
+  contenedor.addEventListener("mousedown", (evento) => {
+    if (evento.button !== 0 || evento.target.closest("input, button, select, label")) return; // solo con el botón izquierdo, y sin molestar a los campos y botones
+    const parte = evento.target.closest(agarre);
+    if (!parte) return; // si no se ha pulsado en la parte que se agarra, no hace nada
 
-    evento.dataTransfer.setDragImage(imagenVacia, 0, 0); // sustituye el "fantasma" del navegador por la imagen transparente
-    evento.dataTransfer.setData("text/plain", ""); // mete un dato vacío porque Firefox lo exige para dejar arrastrar
-    evento.dataTransfer.effectAllowed = "move"; // indica que arrastrar es "mover" (cambia el icono del cursor)
+    evento.preventDefault(); // evita que se seleccione el texto al mover el ratón
+    arrastrado = parte.closest(selector);
     arrastrado.classList.add("arrastrando"); // añade la clase CSS que cambia el color del elemento
+    document.body.classList.add("agarrando"); // pone la mano cerrada en toda la página
   });
 
-  // dragover: se dispara muchas veces mientras arrastras por encima de la lista
-  contenedor.addEventListener("dragover", (evento) => {
-    evento.preventDefault(); // cancela el comportamiento por defecto; sin esto el navegador no permite soltar
+  // mousemove: va en document para seguir el ratón aunque se salga de la lista
+  document.addEventListener("mousemove", (evento) => {
     if (!arrastrado) return; // si no hay nada arrastrándose, sale
 
     actualizarScroll(evento.clientY); // comprueba si hay que hacer scroll según la altura del cursor
 
-    const destino = evento.target.closest(selector); // elemento sobre el que está el cursor ahora mismo (también si está sobre algo de su interior)
+    const destino = evento.target.closest?.(selector); // elemento sobre el que está el cursor (?. evita error si el ratón se sale de la ventana)
     if (!destino || destino === arrastrado) return; // si no hay elemento debajo o es el mismo que arrastro, sale
 
     const mitad = destino.getBoundingClientRect().top + destino.offsetHeight / 2; // calcula la altura del punto medio del elemento destino
@@ -198,17 +195,13 @@ export function activarArrastre(contenedor, selector, alTerminar) {
     }
   });
 
-  // dragleave: se dispara cuando el cursor sale de un elemento
-  contenedor.addEventListener("dragleave", (evento) => {
-    if (!contenedor.contains(evento.relatedTarget)) velocidadScroll = 0; // relatedTarget = lo que hay ahora bajo el cursor; si ya no es la lista, para el scroll
-  });
-
-  // dragend: se dispara al soltar (o cancelar) el arrastre
-  contenedor.addEventListener("dragend", () => {
+  // mouseup: al soltar el ratón termina el arrastre
+  document.addEventListener("mouseup", () => {
     velocidadScroll = 0; // para el scroll automático
     if (!arrastrado) return; // si no había elemento arrastrado, sale
 
     arrastrado.classList.remove("arrastrando"); // quita la clase del color de arrastre
+    document.body.classList.remove("agarrando");
     const elemento = arrastrado; // guarda el elemento antes de borrar la referencia
     arrastrado = null; // vuelve a "nada arrastrándose"
     alTerminar(elemento); // avisa a la vista de que ha terminado (renumerar, etc.)

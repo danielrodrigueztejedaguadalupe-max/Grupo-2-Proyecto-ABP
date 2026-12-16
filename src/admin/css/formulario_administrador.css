@@ -7,7 +7,7 @@ main h1 {
 }
 
 .requisitos-password {
-    width: 932px;
+    width: 932px; /* los 900px de la fila + 16px de padding a cada lado */
     margin: var(--espacio-m) auto 0;
     color: var(--gris-oscuro);
     font-size: var(--texto-s);

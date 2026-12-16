@@ -1,6 +1,6 @@
 // Vista de index.html
 import { Controlador } from "../controlador.js";
-import { iniciarComun, comprobarJuego } from "./VComun.js";
+import { iniciarComun, comprobarJuego, mostrarPagina } from "./VComun.js";
 
 const controlador = new Controlador();
 const input = document.getElementById("input-nombre-partida");
@@ -11,7 +11,6 @@ let nombreCensurado = false; // true si se ha tapado alguna palabra; no deja jug
 
 // idioma, modo de color y menú, igual en todas las páginas
 iniciarComun();
-comprobarJuego();
 
 function mostrarAviso(mensajeEs, mensajeEn) {
   textoAviso.dataset.es = mensajeEs;
@@ -57,3 +56,6 @@ boton.addEventListener("click", () => {
 
   window.location.href = "./vida_generada.html?nombre=" + encodeURIComponent(nombre); // encodeURIComponent permite espacios y tildes en la URL
 });
+
+await comprobarJuego(); // va al final para que el resto del código no tenga que esperar
+mostrarPagina();

@@ -1,5 +1,5 @@
 import { Controlador } from "../controlador.js";
-import { iniciarComun, comprobarJuego, TEXTOS_ESTADOS } from "./VComun.js";
+import { iniciarComun, comprobarJuego, mostrarPagina, TEXTOS_ESTADOS } from "./VComun.js";
 
 // motivo que se muestra al pasar por una respuesta bloqueada; la clave es el codigo de la tabla barreras
 const TEXTOS_BARRERAS = {
@@ -304,6 +304,7 @@ document.addEventListener("idioma-cambiado", () => {
 });
 
 iniciarComun();
-comprobarJuego();
 ocultarMensaje();
-cargarPreguntas();
+await comprobarJuego();
+await cargarPreguntas();
+mostrarPagina();

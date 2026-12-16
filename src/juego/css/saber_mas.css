@@ -7,7 +7,7 @@
 }
 
 header {
-    position: sticky;
+    position: sticky; /* se queda fijo al bajar por la página */
     top: 0;
     z-index: 10;
     width: 100%;
@@ -61,7 +61,7 @@ section p, section ul, section ol {
 
 .ol-chulo {
     list-style: none;
-    counter-reset: item;
+    counter-reset: item; /* crea un contador para poner los números de la lista en círculos */
 }
 
 .ol-chulo li {
@@ -73,7 +73,7 @@ section p, section ul, section ol {
 }
 
 .ol-chulo li::before {
-    content: counter(item);
+    content: counter(item); /* escribe el número del contador */
     width: 32px;
     height: 32px;
     border-radius: 50%;

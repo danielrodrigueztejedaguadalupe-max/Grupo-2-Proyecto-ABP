@@ -23,7 +23,7 @@ function crearEtapaHTML(etapa, posEtapa, vieneDeBD) {
     const item = document.createElement("div");
     item.classList.add("etapa");
     if (vieneDeBD) item.setAttribute("data-id-etapa", etapa.id); // si ya existe en la BD, guarda su id en el div para localizarla luego
-    item.setAttribute("draggable", "true"); // permite arrastrar este div con el ratón
+
     item.innerHTML = `
         <p class="nombre-etapa">Etapa ${posEtapa}</p>
         <div class="campo-traducible">

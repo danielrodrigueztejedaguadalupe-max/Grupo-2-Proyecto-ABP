@@ -403,22 +403,8 @@ function renumerarPreguntas() {
     renumerar(contenedor, ".pregunta", ".nombre-pregunta", "Pregunta"); // usa la función común de VComun.js
 }
 
-// una pregunta solo se puede arrastrar si se agarra por su nombre ("Pregunta 1"); así los inputs siguen permitiendo seleccionar texto
-contenedor.addEventListener("mousedown", (evento) => {
-    const nombre = evento.target.closest(".nombre-pregunta");
-    if (nombre) nombre.closest(".pregunta").setAttribute("draggable", "true");
-});
-
-// si se suelta el ratón sin haber arrastrado, la pregunta deja de ser arrastrable
-contenedor.addEventListener("mouseup", () => {
-    contenedor.querySelectorAll(".pregunta[draggable]").forEach(pregunta => pregunta.removeAttribute("draggable"));
-});
-
-// al soltar una pregunta deja de ser arrastrable (hasta que se agarre otra vez por el nombre) y se renumeran
-activarArrastre(contenedor, ".pregunta", (pregunta) => {
-    pregunta.removeAttribute("draggable");
-    renumerarPreguntas();
-});
+// una pregunta solo se puede arrastrar si se agarra por su nombre ("Pregunta 1"); al soltarla se renumeran
+activarArrastre(contenedor, ".pregunta", renumerarPreguntas, ".nombre-pregunta");
 
 iniciarComun(); // prepara el menú
 iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo

@@ -64,8 +64,13 @@ function enlazarMenu() {
 // si el juego no está en producción, esconde el contenido y muestra el cuadro de mantenimiento; el menú se queda
 // solo la llaman las páginas de la partida: registro y saber más se pueden ver siempre
 export async function comprobarJuego() {
-  const juego = await controlador.comprobarJuego();
-  if (juego.ok) return;
+  try {
+    const juego = await controlador.comprobarJuego();
+    if (juego.ok) return;
+  } catch (error) { // si PHP falla se sigue, porque cada vista ya muestra su propio error
+    console.error("No se pudo comprobar el juego:", error);
+    return;
+  }
 
   const contenido = document.querySelector("main");
   const pie = document.querySelector("footer");
@@ -86,6 +91,12 @@ export async function comprobarJuego() {
   contenido.after(main);
 
   aplicarIdioma(controlador.obtenerIdioma());
+}
+
+// el main empieza con la clase "cargando" (invisible) para no enseñar el HTML a medias
+// cada vista llama a esta función cuando ya tiene puesto lo que toca mostrar
+export function mostrarPagina() {
+  document.querySelector("main").classList.remove("cargando");
 }
 
 export function iniciarComun() {
