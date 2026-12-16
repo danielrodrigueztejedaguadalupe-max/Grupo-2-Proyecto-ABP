@@ -17,6 +17,21 @@
             return $tipo === 'a' || $tipo === 's';
         }
 
+        // comprueba lo mismo que validarPassword de VComun.js; devuelve el mensaje del error o '' si es válida
+        private function validarPassword($password){
+            if(strlen($password) < 8)
+                return 'La contraseña debe tener al menos 8 caracteres.';
+            if(!preg_match('/[a-z]/', $password))
+                return 'La contraseña debe tener al menos una letra minúscula.';
+            if(!preg_match('/[A-Z]/', $password))
+                return 'La contraseña debe tener al menos una letra mayúscula.';
+            if(!preg_match('/[0-9]/', $password))
+                return 'La contraseña debe tener al menos un número.';
+            if(!preg_match('/^[a-zA-Z0-9.,_!@#$%&*?-]+$/', $password))
+                return 'La contraseña solo puede tener letras sin tilde ni ñ, números y estos símbolos: . , _ - ! @ # $ % & * ?';
+            return '';
+        }
+
         // true si el id es el del usuario que ha entrado: nadie se puede borrar ni cambiar su propio tipo
         private function esUsuarioDeLaSesion($id){
             return isset($_SESSION['idUsuario']) && (int)$_SESSION['idUsuario'] === (int)$id;
@@ -38,6 +53,9 @@
 
             if($usuario === '' || $password === '')
                 return ['ok' => false, 'mensaje' => 'Rellena el usuario y la contraseña'];
+            $errorPassword = $this->validarPassword($password);
+            if($errorPassword !== '')
+                return ['ok' => false, 'mensaje' => $errorPassword];
             if(strlen($usuario) > 40)
                 return ['ok' => false, 'mensaje' => 'El usuario no puede tener más de 40 caracteres'];
             if(!$this->esTipoValido($tipo))
@@ -76,6 +94,10 @@
                 return ['ok' => false, 'mensaje' => 'Rellena el usuario'];
             if(strlen($usuario) > 40)
                 return ['ok' => false, 'mensaje' => 'El usuario no puede tener más de 40 caracteres'];
+
+            $errorPassword = $password !== '' ? $this->validarPassword($password) : ''; // solo se valida si llega una nueva
+            if($errorPassword !== '')
+                return ['ok' => false, 'mensaje' => $errorPassword];
 
             $repetido = $this->modelo->consultarPorNombre($usuario);
             if($repetido && $repetido[0]['id'] != $id)

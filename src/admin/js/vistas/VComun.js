@@ -46,6 +46,17 @@ export async function cargarAdministradorDeLaURL(titulo) {
   };
 }
 
+// comprueba la contraseña de un administrador; devuelve el mensaje del error o "" si es válida
+// PHP vuelve a comprobar lo mismo en CUsuario, si se cambia algo aquí hay que cambiarlo también allí
+export function validarPassword(password) {
+  if (password.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
+  if (!/[a-z]/.test(password)) return "La contraseña debe tener al menos una letra minúscula.";
+  if (!/[A-Z]/.test(password)) return "La contraseña debe tener al menos una letra mayúscula.";
+  if (!/[0-9]/.test(password)) return "La contraseña debe tener al menos un número.";
+  if (!/^[a-zA-Z0-9.,_!@#$%&*?-]+$/.test(password)) return "La contraseña solo puede tener letras sin tilde ni ñ, números y estos símbolos: . , _ - ! @ # $ % & * ?"; // ^ y $ obligan a que todos los caracteres sean de la lista
+  return "";
+}
+
 // muestra un aviso con un diálogo (en lugar de alert) y espera a que el usuario pulse "Aceptar"
 // titulo (el encabezado del diálogo), mensaje (el texto que se muestra)
 export function mostrarAviso(titulo, mensaje) {

@@ -5,3 +5,10 @@ main h1 {
 .administrador {
     grid-template-columns: 48px 1fr 1fr 160px auto auto;
 }
+
+.requisitos-password {
+    width: 932px;
+    margin: var(--espacio-m) auto 0;
+    color: var(--gris-oscuro);
+    font-size: var(--texto-s);
+}

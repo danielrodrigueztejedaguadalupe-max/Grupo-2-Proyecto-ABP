@@ -1,5 +1,5 @@
 import { Controlador } from "../controlador.js";
-import { iniciarComun, TEXTOS_ESTADOS } from "./VComun.js";
+import { iniciarComun, comprobarJuego, TEXTOS_ESTADOS } from "./VComun.js";
 
 const controlador = new Controlador();
 const contenedorVida = document.getElementById("contenedor-texto-vida");
@@ -64,4 +64,5 @@ document.addEventListener("idioma-cambiado", () => {
 });
 
 iniciarComun();
+comprobarJuego();
 cargarVida();

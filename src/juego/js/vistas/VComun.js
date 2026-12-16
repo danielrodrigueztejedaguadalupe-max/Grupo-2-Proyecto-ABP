@@ -61,28 +61,34 @@ function enlazarMenu() {
   }
 }
 
-// si el juego no está en producción, cambia toda la página por un aviso
-async function comprobarJuego() {
+// si el juego no está en producción, esconde el contenido y muestra el cuadro de mantenimiento; el menú se queda
+// solo la llaman las páginas de la partida: registro y saber más se pueden ver siempre
+export async function comprobarJuego() {
   const juego = await controlador.comprobarJuego();
   if (juego.ok) return;
 
-  const titulo = document.createElement("h1");
-  titulo.dataset.es = "El juego no está disponible";
-  titulo.dataset.en = "The game is not available";
-
-  const parrafo = document.createElement("p");
-  parrafo.dataset.es = "El juego todavía no está en producción o está en mantenimiento. Vuelve a intentarlo más tarde.";
-  parrafo.dataset.en = "The game is not in production yet or is under maintenance. Please try again later.";
+  const contenido = document.querySelector("main");
+  const pie = document.querySelector("footer");
+  contenido.hidden = true; // se esconde y no se borra, porque la vista sigue usando sus elementos
+  if (pie) pie.hidden = true;
 
   const main = document.createElement("main");
-  main.append(titulo, parrafo);
-  document.body.replaceChildren(main);
+  main.classList.add("main-mantenimiento");
+  main.innerHTML = `
+    <section class="cuadro-mantenimiento">
+      <div>
+        <h1 data-es="Juego en mantenimiento" data-en="Game under maintenance"></h1>
+        <p data-es="Por favor, vuelve más tarde..." data-en="Please come back later..."></p>
+      </div>
+      <svg class="icono"><use href="./icons/spline.svg#icon-wrench"></use></svg>
+    </section>
+  `;
+  contenido.after(main);
 
   aplicarIdioma(controlador.obtenerIdioma());
 }
 
 export function iniciarComun() {
-  comprobarJuego(); // no se espera la respuesta, la página se sigue cargando
   const dialogo = document.querySelector('dialog[aria-labelledby="titulo-lente"]');
 
   document.getElementById("btnEs")?.addEventListener("click", () => cambiarIdioma("es"));

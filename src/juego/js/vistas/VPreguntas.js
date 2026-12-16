@@ -1,5 +1,5 @@
 import { Controlador } from "../controlador.js";
-import { iniciarComun, TEXTOS_ESTADOS } from "./VComun.js";
+import { iniciarComun, comprobarJuego, TEXTOS_ESTADOS } from "./VComun.js";
 
 // motivo que se muestra al pasar por una respuesta bloqueada; la clave es el codigo de la tabla barreras
 const TEXTOS_BARRERAS = {
@@ -118,6 +118,17 @@ function actualizarTituloEtapa(etapa) {
   );
 }
 
+// hace que un elemento aparezca subiendo un poco; animate() se repite cada vez que se llama, aunque el elemento sea el mismo
+function animarSubida(elemento) {
+  elemento.animate(
+    [
+      { opacity: 0, transform: "translateY(30px)" }, // empieza invisible y 30px más abajo
+      { opacity: 1, transform: "translateY(0)" },
+    ],
+    { duration: 400, easing: "ease-out" } // milisegundos
+  );
+}
+
 // pinta la pregunta actual con sus respuestas
 // conservarSeleccion (true al cambiar de idioma, para no perder la respuesta marcada)
 function mostrarPregunta(conservarSeleccion = false) {
@@ -134,6 +145,12 @@ function mostrarPregunta(conservarSeleccion = false) {
   );
 
   contenedorRespuestas.replaceChildren(...pregunta.respuestas.map(crearRespuesta));
+
+  if (!conservarSeleccion) { // al cambiar de idioma la pregunta es la misma, no se anima
+    animarSubida(document.getElementById("texto-pregunta"));
+    animarSubida(contenedorRespuestas);
+  }
+
   ocultarMensaje();
 
   botonConfirmar.disabled = true;
@@ -287,5 +304,6 @@ document.addEventListener("idioma-cambiado", () => {
 });
 
 iniciarComun();
+comprobarJuego();
 ocultarMensaje();
 cargarPreguntas();

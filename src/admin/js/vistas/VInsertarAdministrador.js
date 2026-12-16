@@ -1,6 +1,6 @@
 // Vista de insertar_administrador.html
 import { Controlador } from "../controlador.js";
-import { iniciarComun, mostrarAviso, volverAlListado } from "./VComun.js";
+import { iniciarComun, mostrarAviso, volverAlListado, validarPassword } from "./VComun.js";
 
 const controlador = new Controlador();
 const formulario = document.getElementById("form-insertar-administrador");
@@ -27,6 +27,12 @@ formulario.addEventListener("submit", async (evento) => {
   const password = inputPassword.value;
   if (!usuario || !password) {
     await mostrarAviso("Faltan datos", "Escribe el usuario y la contraseña.");
+    return;
+  }
+
+  const errorPassword = validarPassword(password);
+  if (errorPassword) {
+    await mostrarAviso("Contraseña no válida", errorPassword);
     return;
   }
 

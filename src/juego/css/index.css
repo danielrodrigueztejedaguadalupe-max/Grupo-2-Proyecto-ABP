@@ -99,11 +99,38 @@ main {
     padding: var(--espacio-xxl) 0;
 }
 
-body > main:only-child {
+.main-mantenimiento {
     display: block;
     flex: none;
-    margin: auto;
-    text-align: center;
+    padding: var(--espacio-xxl) 0;
+}
+
+.cuadro-mantenimiento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-xxl);
+    padding: var(--espacio-xxl);
+    border-radius: var(--radio-l);
+    background-color: var(--rojo-oscuro);
+    color: var(--beige-oscuro);
+}
+
+.cuadro-mantenimiento h1 {
+    color: inherit;
+    font-size: var(--titulo-xl);
+    text-transform: uppercase;
+}
+
+.cuadro-mantenimiento p {
+    margin-top: var(--espacio-s);
+    font-size: var(--titulo-s);
+    font-style: italic;
+}
+
+.cuadro-mantenimiento .icono {
+    width: 220px;
+    height: 220px;
 }
 
 nav {

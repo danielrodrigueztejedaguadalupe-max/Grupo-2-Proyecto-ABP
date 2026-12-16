@@ -1,5 +1,5 @@
 import { Controlador } from "../controlador.js";
-import { iniciarComun, CODIGO_CATEGORIAS_EXTENDIDO, CODIGO_ESTADOS_EXTENDIDO } from "./VComun.js";
+import { iniciarComun, comprobarJuego, CODIGO_CATEGORIAS_EXTENDIDO, CODIGO_ESTADOS_EXTENDIDO } from "./VComun.js";
 const controlador = new Controlador();
 const contenedorCamino = document.getElementById("your-way");
 const tituloCamino = contenedorCamino.querySelector("h1");
@@ -130,6 +130,7 @@ async function guardarPartida(){
 
 /////////////////////////////// FLUJO DE RESULTADOS \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 iniciarComun();
+comprobarJuego();
 mostrarEstadisticas();
 await mostrarCamino();
 try{

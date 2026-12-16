@@ -1,6 +1,6 @@
 // Vista de modificar_administrador.html; el id del administrador llega en la URL
 import { Controlador } from "../controlador.js";
-import { iniciarComun, mostrarAviso, volverAlListado, cargarAdministradorDeLaURL } from "./VComun.js";
+import { iniciarComun, mostrarAviso, volverAlListado, cargarAdministradorDeLaURL, validarPassword } from "./VComun.js";
 
 const controlador = new Controlador();
 const formulario = document.getElementById("form-modificar-administrador");
@@ -41,6 +41,12 @@ formulario.addEventListener("submit", async (evento) => {
   const password = inputPassword.value; // si está vacía se queda la que tenía
   if (!usuario) {
     await mostrarAviso("Faltan datos", "Escribe el usuario.");
+    return;
+  }
+
+  const errorPassword = password ? validarPassword(password) : ""; // solo se valida si ha escrito una nueva
+  if (errorPassword) {
+    await mostrarAviso("Contraseña no válida", errorPassword);
     return;
   }
 
