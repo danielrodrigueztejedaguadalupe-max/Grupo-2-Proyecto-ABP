@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>ADMINISTRACIÓN EL DADO</title>
+        <link href="./css/index.css" rel="stylesheet"/>
+        <link href="./css/administradores.css" rel="stylesheet"/>
+        <link href="./css/formulario_administrador.css" rel="stylesheet"/> <!-- la misma fila que insertar -->
+    </head>
+    <body data-solo-superadmin> <!-- VNav.js manda a inicio.html a quien no sea superadministrador -->
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
+                    </li>
+                    <li>
+                        <a href="./listado_etapas.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
+                    </li>
+                    <li>
+                        <a href="./info.html"><button id="boton-info">Info</button></a>
+                    </li>
+                    <!-- solo para superadministradores (tipo 's'): empieza oculta (hidden) y VNav.js la enseña si el usuario es 's' o la quita si es 'a' -->
+                    <li id="pestana-administradores" class="activo" hidden>
+                        <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
+                    </li>
+                    <li>
+                        <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1>Modificar Administrador</h1>
+            <section class="lista-administradores">
+                <!-- copia del diseño de insertar_administrador.html, con los datos del administrador ya puestos -->
+                <!-- form: así también se guarda pulsando Enter. VModificarAdministrador.js cancela el envío normal y lo manda a PHP con fetch -->
+                <form class="administrador" id="form-modificar-administrador">
+                    <p class="numero-administrador"></p> <!-- VModificarAdministrador.js pone el número que tiene en el listado -->
+                    <input type="text" id="usuario-modificar" placeholder="Usuario" aria-label="Usuario" maxlength="40" autocomplete="off"/>
+                    <!-- contraseña nueva: si se deja vacía, CUsuario editarUsuario deja la que tenía -->
+                    <input type="password" id="password-modificar" placeholder="Contraseña nueva" aria-label="Contraseña nueva (vacía para no cambiarla)" autocomplete="new-password"/>
+                    <!-- tipo: a = administrador normal, s = superadministrador. Se puede cambiar el de los demás, no el propio
+                         (VModificarAdministrador.js lo desactiva en tu propia fila y CUsuario editarUsuario tampoco lo deja) -->
+                    <select id="tipo-modificar" aria-label="Tipo de administrador">
+                        <option value="a">Admin</option>
+                        <option value="s">Superadmin</option>
+                    </select>
+                    <!-- ✓ no va dentro de un enlace (como en el mockup): primero tiene que guardar y luego volver al listado -->
+                    <button class="boton-confirmar" type="submit" aria-label="Guardar cambios"><svg class="icono"><use href="./icons/spline.svg#icon-check"></use></svg></button>
+                    <a href="./listar_administradores.html"><button class="boton-cancelar" type="button" aria-label="Cancelar"><svg class="icono"><use href="./icons/spline.svg#icon-right-arrow"></use></svg></button></a>
+                </form>
+            </section>
+        </main>
+        <script type="module" src="./js/vistas/VModificarAdministrador.js"></script>
+        <script type="module" src="./js/vistas/VNav.js"></script> <!-- pestaña Administradores según el tipo de usuario -->
+    </body>
+</html>

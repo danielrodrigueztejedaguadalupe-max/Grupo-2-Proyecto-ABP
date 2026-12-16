@@ -1,0 +1,13 @@
+/* Páginas insertar_administrador.html y modificar_administrador.html: las dos tienen la misma fila
+   (antes eran dos archivos iguales). Lo común a todas las páginas de administradores está en administradores.css */
+
+/* número | usuario | contraseña | tipo (admin/superadmin) | confirmar | cancelar */
+.administrador {
+    max-width: 1000px;
+    grid-template-columns: 70px 1fr 1fr 160px 60px 60px;
+}
+
+/* campos vacíos: texto de ejemplo en gris */
+.administrador input::placeholder {
+    color: var(--gris);
+}

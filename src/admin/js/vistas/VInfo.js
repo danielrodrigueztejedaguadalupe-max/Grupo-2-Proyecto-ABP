@@ -1,1 +1,0 @@
-// Vista de info.html. De momento no necesita JavaScript

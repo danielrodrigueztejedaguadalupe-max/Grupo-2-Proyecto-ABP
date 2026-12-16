@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>ADMINISTRACIÓN EL DADO</title>
+        <link href="./css/index.css" rel="stylesheet"/>
+        <link href="./css/administradores.css" rel="stylesheet"/>
+        <link href="./css/listar_administradores.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
+                    </li>
+                    <li>
+                        <a href="./listado_etapas.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
+                    </li>
+                    <li>
+                        <a href="./info.html"><button id="boton-info">Info</button></a>
+                    </li>
+                    <!-- en esta carpeta (admin, sin inicio de sesión) la ve todo el mundo; en adminConInicio solo los superadministradores -->
+                    <li id="pestana-administradores" class="activo">
+                        <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
+                    </li>
+                    <li>
+                        <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1>Gestión Administradores</h1>
+            <!-- VListadoAdministradores.js mete aquí una fila .administrador por cada usuario de la tabla usuario_admin,
+                 siempre antes del botón + -->
+            <section id="lista-administradores" class="lista-administradores">
+                <div id="fila-anadir-administrador" class="fila-anadir-administrador">
+                    <a href="./insertar_administrador.html"><button class="boton-anadir-administrador" type="button" aria-label="Insertar administrador"><svg class="icono"><use href="./icons/spline.svg#icon-plus"></use></svg></button></a>
+                </div>
+            </section>
+        </main>
+        <script type="module" src="./js/vistas/VListadoAdministradores.js"></script>
+    </body>
+</html>
