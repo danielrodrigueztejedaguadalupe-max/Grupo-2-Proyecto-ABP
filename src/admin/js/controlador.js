@@ -3,6 +3,8 @@ import { MEtapa } from "./modelos/MEtapa.js";
 import { MPregunta } from "./modelos/MPregunta.js";
 import { MEstados } from "./modelos/MEstados.js";
 import { MBarrera } from "./modelos/MBarrera.js";
+import { MSesion } from "./modelos/MSesion.js";
+import { MAdministrador } from "./modelos/MAdministrador.js";
 
 export class Controlador {
 
@@ -12,6 +14,30 @@ export class Controlador {
   mPregunta = new MPregunta();
   mEstados = new MEstados();
   mBarrera = new MBarrera();
+  mSesion = new MSesion();
+  mAdministrador = new MAdministrador();
+
+  // SESIÓN
+
+  iniciarSesion(usuario, password) {
+    return this.mSesion.iniciarSesion(usuario, password);
+  }
+
+  cerrarSesion() {
+    return this.mSesion.cerrarSesion();
+  }
+
+  // true si quien ha entrado es superadministrador (tipo "s")
+  async esSuperadministrador() {
+    const sesion = await this.mSesion.obtenerSesion();
+    return sesion.ok === true && sesion.tipo === "s";
+  }
+
+  // id del administrador que ha entrado (null si no hay sesión)
+  async idUsuarioSesion() {
+    const sesion = await this.mSesion.obtenerSesion();
+    return sesion.ok === true ? sesion.id : null;
+  }
 
   // GESTION CONTENIDO
 
@@ -76,6 +102,24 @@ export class Controlador {
 
   obtenerBarreras() {
     return this.mBarrera.obtenerBarreras();
+  }
+
+  // ADMINISTRADORES
+
+  obtenerAdministradores() {
+    return this.mAdministrador.obtenerAdministradores();
+  }
+
+  insertarAdministrador(usuario, password, tipo) {
+    return this.mAdministrador.insertarAdministrador({ usuario, password, tipo });
+  }
+
+  modificarAdministrador(id, usuario, password, tipo) {
+    return this.mAdministrador.modificarAdministrador({ id, usuario, password, tipo });
+  }
+
+  borrarAdministrador(id) {
+    return this.mAdministrador.borrarAdministrador({ id });
   }
 
 }

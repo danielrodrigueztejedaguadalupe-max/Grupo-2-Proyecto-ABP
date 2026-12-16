@@ -1,5 +1,5 @@
 // Vista de modificar_etapa.html
-import { iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
+import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador(); // objeto Controlador, sirve para pedir las etapas, preguntas y respuestas a la BD
@@ -420,6 +420,7 @@ activarArrastre(contenedor, ".pregunta", (pregunta) => {
     renumerarPreguntas();
 });
 
+iniciarComun(); // prepara el menú
 iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo
 iniciarTraduccion(contenedor); // activa los botones de traducir dentro del contenedor
 mostrarTituloEtapa(); // al cargar la página, pinta el título de la etapa

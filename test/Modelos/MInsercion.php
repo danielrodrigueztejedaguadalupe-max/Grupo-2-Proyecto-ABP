@@ -35,10 +35,6 @@
         public function insertarDatos(){
             require 'Datos/datosIniciales.php';
 
-            $usuarios = [ // usuario, password, tipo ('s' es superadmin)
-                [ADMIN_TEST, password_hash(PASSWORD_ADMIN_TEST, PASSWORD_BCRYPT), 's']
-            ];
-
             // cada elemento es el INSERT de una tabla y sus filas; las tablas con clave foránea van después de la que apuntan
             $tablas = [
                 ["INSERT INTO etapas (id, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?)", $etapas],
@@ -47,8 +43,7 @@
                 ["INSERT INTO barreras (id, codigo) VALUES (?, ?)", $barreras],
                 ["INSERT INTO preguntas (id, idEtapa, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?, ?)", $preguntas],
                 ["INSERT INTO respuestas (idPregunta, numRespuesta, texto_es, texto_en, idBarrera) VALUES (?, ?, ?, ?, ?)", $respuestas],
-                ["INSERT INTO requerimientos (idPregunta, numRespuesta, idEstado) VALUES (?, ?, ?)", $requerimientos],
-                ["INSERT INTO usuarios_admin (usuario, password, tipo) VALUES (?, ?, ?)", $usuarios]
+                ["INSERT INTO requerimientos (idPregunta, numRespuesta, idEstado) VALUES (?, ?, ?)", $requerimientos]
             ];
 
             $this->empezarTransaccion();
@@ -64,6 +59,21 @@
             $this->confirmarTransaccion();
 
             return true;
+        }
+
+        public function haySuperAdmin(){
+            $sql = "SELECT id FROM usuarios_admin WHERE usuario = ?";
+
+            return $this->existe($sql, [ADMIN_TEST]);
+        }
+
+        // tipo 's' es superadmin; la contraseña se guarda con hash porque el login de admin la comprueba con password_verify
+        public function insertarSuperAdmin(){
+            $sql = "INSERT INTO usuarios_admin (usuario, password, tipo) VALUES (?, ?, ?)";
+            $res = $this->ejecutar($sql, [ADMIN_TEST, password_hash(PASSWORD_ADMIN_TEST, PASSWORD_BCRYPT), 's']);
+
+            $this->error = $res['error'];
+            return $res['ok'];
         }
 
         // borra las filas de todas las tablas, también las partidas y los administradores

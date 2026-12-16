@@ -1,4 +1,4 @@
-import { iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
+import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controladorEtapas = new Controlador();
@@ -155,6 +155,7 @@ async function aplicarCambios() {
 botonAplicar.addEventListener("click", aplicarCambios); // al pulsar "aplicar cambios" se ejecuta todo lo anterior
 
 activarArrastre(seccion, ".etapa", renumerarEtapas); // activa arrastrar etapas; al soltar se renumeran
+iniciarComun(); // prepara el menú
 iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo
 iniciarTraduccion(seccion); // activa los botones de traducir dentro de la sección
 listarEtapas();

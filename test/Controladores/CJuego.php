@@ -91,6 +91,26 @@
             return false;
         }
 
+        // va aparte de insertarDatos para poder crearlo aunque los datos ya estén insertados
+        public function insertarSuperAdmin(){
+            $this->vista = 'VInsercion';
+
+            $modelo = new MInsercion();
+
+            if($modelo->haySuperAdmin()){
+                $this->mensaje = 'El superadmin '.ADMIN_TEST.' ya está insertado';
+                return false;
+            }
+
+            if($modelo->insertarSuperAdmin()){
+                $this->mensaje = 'Superadmin '.ADMIN_TEST.' insertado correctamente';
+                return true;
+            }
+
+            $this->mensaje = 'Error al insertar el superadmin: '.$modelo->error;
+            return false;
+        }
+
         public function vaciarDatos(){
             $this->vista = 'VInsercion';
 

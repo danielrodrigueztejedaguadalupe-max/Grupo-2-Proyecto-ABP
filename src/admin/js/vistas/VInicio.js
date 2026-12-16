@@ -1,6 +1,6 @@
 // Vista de inicio.html: avisos del contenido (con su detalle) e interruptor "En producción"
 import { Controlador } from "../controlador.js";
-import { mostrarAviso, pedirConfirmacion } from "./VComun.js"; // importa el diálogo de aviso (sustituye al alert) y el de confirmación
+import { iniciarComun, mostrarAviso, pedirConfirmacion } from "./VComun.js"; // importa el diálogo de aviso (sustituye al alert) y el de confirmación
 
 const controlador = new Controlador(); // objeto Controlador, sirve para pedir los avisos y cambiar la producción
 const boton = document.getElementById("boton-poner-produccion"); // botón-interruptor del pie
@@ -204,4 +204,5 @@ boton.addEventListener("click", async () => {
   actualizarBloqueo();
 });
 
+iniciarComun(); // prepara el menú
 cargarProduccion();

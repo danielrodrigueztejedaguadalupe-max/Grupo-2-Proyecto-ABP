@@ -4,7 +4,7 @@
 
     $controlador = new CJuego();
 
-    $acciones = ['inicio', 'traerEstados', 'preguntasRespuestas', 'insertarDatos', 'vaciarDatos']; // solo se ejecutan acciones de esta lista
+    $acciones = ['inicio', 'traerEstados', 'preguntasRespuestas', 'insertarDatos', 'insertarSuperAdmin', 'vaciarDatos']; // solo se ejecutan acciones de esta lista
 
     $accion = $_GET['accion'] ?? 'inicio'; // método de CJuego que se ejecuta (index.php?accion=traerEstados)
 

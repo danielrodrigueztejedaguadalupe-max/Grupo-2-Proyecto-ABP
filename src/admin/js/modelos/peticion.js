@@ -6,6 +6,10 @@ export async function pedirAPhp(controlador, accion, datos, parametros = {}) {
         : {}; // sin opciones fetch hace un GET
     const consulta = new URLSearchParams({ accion, controlador, ...parametros }); // monta "accion=..&controlador=..&idEtapa=.." escapando los valores
     const respuesta = await fetch(`./php/index.php?${consulta}`, opciones); // lanza la petición y espera la respuesta
+    if (respuesta.status === 401) { // 401 = no hay sesión iniciada, lleva al inicio de sesión
+        window.location.href = "./index.html";
+        throw new Error("Sesión no iniciada"); // corta la función para que la vista no siga sin datos
+    }
     if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`); // si el servidor responde con error, lo lanza
     return respuesta.json(); // convierte el texto JSON de la respuesta en un objeto
 }

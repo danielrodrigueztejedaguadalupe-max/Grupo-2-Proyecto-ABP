@@ -1,4 +1,5 @@
 import { Controlador } from "../controlador.js";
+import { iniciarComun } from "./VComun.js";
 
 const controladorEtapas = new Controlador(); // objeto Controlador, sirve para pedir las etapas a la BD
 const seccion = document.getElementById("section-listar-etapas"); // el <section> donde se pintan todas las etapas
@@ -27,5 +28,6 @@ async function listarEtapas() {
     });
 }
 
+iniciarComun(); // prepara el menú
 listarEtapas();
 

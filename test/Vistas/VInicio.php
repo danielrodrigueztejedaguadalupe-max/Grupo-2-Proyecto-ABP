@@ -18,6 +18,11 @@
         </section>
 
         <section class="tarjeta">
+            <h2>Insertar superadmin</h2>
+            <a class="boton" href="index.php?accion=insertarSuperAdmin">Insertar superadmin</a>
+        </section>
+
+        <section class="tarjeta">
             <h2>Traer estados</h2>
             <a class="boton" href="index.php?accion=traerEstados">Ver estados</a>
         </section>

@@ -151,7 +151,7 @@ nav ul li:not(.activo):hover {
     border-radius: var(--radio-s);
 }
 
-.boton-editar, .boton-traducir, .boton-eliminar, .boton-limpiar, .boton-desplegar, .boton-recuperar, .boton-eliminar-backlog {
+.boton-editar, .boton-traducir, .boton-eliminar, .boton-limpiar, .boton-desplegar, .boton-recuperar, .boton-eliminar-backlog, .boton-confirmar, .boton-cancelar {
     padding: var(--espacio-s);
     border-radius: var(--radio-s);
 }
@@ -184,7 +184,7 @@ main button:hover, footer button:hover {
     font-weight: normal;
 }
 
-#section-listar-etapas, #contenedor-preguntas {
+#section-listar-etapas, #contenedor-preguntas, #lista-administradores {
     flex: 1;
     min-height: 0;
     display: flex;
@@ -194,16 +194,16 @@ main button:hover, footer button:hover {
     overflow-y: auto;
 }
 
-#section-listar-etapas::-webkit-scrollbar, #contenedor-preguntas::-webkit-scrollbar {
+#section-listar-etapas::-webkit-scrollbar, #contenedor-preguntas::-webkit-scrollbar, #lista-administradores::-webkit-scrollbar {
     width: 12px;
 }
 
-#section-listar-etapas::-webkit-scrollbar-track, #contenedor-preguntas::-webkit-scrollbar-track {
+#section-listar-etapas::-webkit-scrollbar-track, #contenedor-preguntas::-webkit-scrollbar-track, #lista-administradores::-webkit-scrollbar-track {
     border-radius: var(--radio-l);
     background-color: var(--beige-oscuro);
 }
 
-#section-listar-etapas::-webkit-scrollbar-thumb, #contenedor-preguntas::-webkit-scrollbar-thumb {
+#section-listar-etapas::-webkit-scrollbar-thumb, #contenedor-preguntas::-webkit-scrollbar-thumb, #lista-administradores::-webkit-scrollbar-thumb {
     border-radius: var(--radio-l);
     background-color: var(--rojo-oscuro);
 }
@@ -223,6 +223,53 @@ main button:hover, footer button:hover {
     color: var(--rosa-claro);
     font-size: var(--texto-l);
     font-weight: bold;
+}
+
+.administrador {
+    flex-shrink: 0;
+    display: grid;
+    align-items: center;
+    gap: var(--espacio-s);
+    width: 900px;
+    margin: 0 auto;
+    padding: var(--espacio-s) var(--espacio-m);
+    border-radius: var(--radio-s);
+    background-color: var(--rojo-oscuro);
+    color: var(--beige-oscuro);
+    font-weight: bold;
+}
+
+.administrador input, .administrador select {
+    min-width: 0;
+    height: var(--alto-control);
+    padding: var(--espacio-s) var(--espacio-m);
+    border: none;
+    border-radius: var(--radio-s);
+    background-color: var(--beige-claro);
+    color: var(--rojo-oscuro);
+    font-weight: normal;
+}
+
+.administrador button:disabled, .administrador select:disabled {
+    opacity: 0.6;
+}
+
+.numero-administrador {
+    color: var(--rosa-claro);
+    font-size: var(--texto-l);
+}
+
+.boton-confirmar, .boton-cancelar {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.boton-cancelar {
+    color: var(--rojo-claro);
+}
+
+.boton-cancelar .icono {
+    transform: scaleX(-1);
 }
 
 .dlg-lente, .dlg-borrar-etapa {

@@ -1,7 +1,50 @@
-// funciones que comparten las vistas: avisos, confirmaciones, traducción, botón volver, arrastrar y renumerar
-import { Controlador } from "../controlador.js"; // importa la clase Controlador para poder pedir la traducción
+// funciones que comparten las vistas: avisos, confirmaciones, traducción, botón volver, arrastrar, renumerar, menú y administradores
+import { Controlador } from "../controlador.js"; // importa la clase Controlador para poder pedir la traducción, la sesión y los administradores
 
-const controlador = new Controlador(); // objeto Controlador, sirve para llamar a la API de traducción
+const controlador = new Controlador(); // objeto Controlador, sirve para llamar a la API de traducción y pedir la sesión y los administradores
+
+// prepara el menú, igual en todas las páginas: la pestaña "Administradores" está oculta en el HTML y solo se enseña al superadministrador
+export async function iniciarComun() {
+  let superadmin = false;
+  try {
+    superadmin = await controlador.esSuperadministrador();
+  } catch (error) { // si falla se trata como administrador normal
+    console.error("No se pudo comprobar el tipo de usuario:", error);
+  }
+
+  // las páginas de administradores llevan data-solo-superadmin en el body; quien no lo sea vuelve a inicio
+  if (!superadmin && "soloSuperadmin" in document.body.dataset) {
+    window.location.replace("./inicio.html"); // con replace el botón "atrás" no vuelve a esta página
+    return;
+  }
+
+  const pestana = document.getElementById("pestana-administradores");
+  if (superadmin) pestana.hidden = false;
+  else pestana.remove();
+}
+
+// vuelve al listado de administradores
+export function volverAlListado() {
+  window.location.href = "./listar_administradores.html";
+}
+
+// carga el administrador cuyo id llega en la URL (?idAdministrador=3), para modificarlo o borrarlo
+// titulo (título del aviso si no existe); devuelve { administrador, numero, esUnoMismo } o null si no existe
+export async function cargarAdministradorDeLaURL(titulo) {
+  const id = Number(new URLSearchParams(window.location.search).get("idAdministrador"));
+  const administradores = await controlador.obtenerAdministradores();
+  const posicion = administradores.findIndex((administrador) => administrador.id === id);
+  if (posicion === -1) { // no hay ninguno con ese id
+    await mostrarAviso(titulo, "Ese administrador no existe.");
+    volverAlListado();
+    return null;
+  }
+  return {
+    administrador: administradores[posicion],
+    numero: posicion + 1, // el mismo número que tiene en el listado
+    esUnoMismo: id === await controlador.idUsuarioSesion(), // true si es el usuario que ha entrado
+  };
+}
 
 // muestra un aviso con un diálogo (en lugar de alert) y espera a que el usuario pulse "Aceptar"
 // titulo (el encabezado del diálogo), mensaje (el texto que se muestra)

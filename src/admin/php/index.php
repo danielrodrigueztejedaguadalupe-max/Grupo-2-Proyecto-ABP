@@ -12,6 +12,13 @@
         $datosPost = json_decode(file_get_contents('php://input'), true);
     }
 
+    // sin sesión iniciada solo se puede usar CSesion; peticion.js, al recibir el 401, lleva al inicio de sesión
+    if ($controlador !== 'CSesion' && !isset($_SESSION['idUsuario'])) {
+        http_response_code(401);
+        echo json_encode(['ok' => false, 'mensaje' => 'Sesión no iniciada']);
+        exit;
+    }
+
     $archivo = __DIR__ . '/controladores/' . $controlador . '.php';
     if (preg_match('/^C[A-Za-z]+$/', $controlador) && file_exists($archivo)) { // solo letras y empezando por C, así no se puede cargar otro archivo con "../"
         require_once $archivo;
