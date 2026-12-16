@@ -9,6 +9,10 @@
     font-family: var(--fuente);
 }
 
+html{
+    font-size: 12px; /* 1rem vale 12px, cambiando esto cambia el tamaño de toda la letra */
+}
+
 body {
     min-height: 100vh;
     display: flex;
@@ -41,7 +45,7 @@ a, a:visited {
 }
 
 button, input, select {
-    font-size: inherit;
+    font-size: inherit; /* los botones e inputs no cogen la letra de la página solos, con inherit sí */
     font-weight: inherit;
     line-height: inherit;
     color: inherit;

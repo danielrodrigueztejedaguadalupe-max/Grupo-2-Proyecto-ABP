@@ -4,7 +4,7 @@ body {
 
 main {
     flex: 1;
-    min-height: 0;
+    min-height: 0; /* permite que se haga más pequeño que su contenido, sin esto la lista no tendría scroll */
     display: flex;
     flex-direction: column;
     gap: var(--espacio-l);
@@ -21,7 +21,7 @@ main {
     overflow-y: auto;
 }
 
-#section-listar-partidas::-webkit-scrollbar {
+#section-listar-partidas::-webkit-scrollbar { /* estas tres reglas son la barra de scroll: ancho, fondo y la parte que se mueve */
     width: 12px;
 }
 
@@ -104,7 +104,7 @@ main {
 }
 
 .cajita-camino {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1; /* ocupa todas las columnas, de la primera a la última */
 }
 
 .desplegable-camino button {

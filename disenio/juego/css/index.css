@@ -11,7 +11,7 @@
 
 
 html{
-    font-size: 12px;
+        font-size: 12px; /* 1rem vale 12px, cambiando esto cambia el tamaño de toda la letra */
 }
 
 body {
@@ -46,7 +46,7 @@ a, a:visited {
 }
 
 button, input, select {
-    font-size: inherit;
+    font-size: inherit; /* los botones e inputs no cogen la letra de la página solos, con inherit sí */
     font-weight: inherit;
     line-height: inherit;
     color: inherit;
@@ -89,8 +89,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     color: var(--gris-oscuro);
 }
 
+.cargando {
+    visibility: hidden; /* no se ve pero guarda su sitio, así el pie no da un salto al aparecer */
+}
+
 [hidden] {
-    display: none !important;
+    display: none !important; /* lo que tenga hidden se esconde siempre, aunque su clase ponga display: flex */
 }
 
 main {
@@ -99,11 +103,38 @@ main {
     padding: var(--espacio-xxl) 0;
 }
 
-body > main:only-child {
+.main-mantenimiento {
     display: block;
     flex: none;
-    margin: auto;
-    text-align: center;
+    padding: var(--espacio-xxl) 0;
+}
+
+.cuadro-mantenimiento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-xxl);
+    padding: var(--espacio-xxl);
+    border-radius: var(--radio-l);
+    background-color: var(--rojo-oscuro);
+    color: var(--beige-oscuro);
+}
+
+.cuadro-mantenimiento h1 {
+    color: inherit;
+    font-size: var(--titulo-xl);
+    text-transform: uppercase;
+}
+
+.cuadro-mantenimiento p {
+    margin-top: var(--espacio-s);
+    font-size: var(--titulo-s);
+    font-style: italic;
+}
+
+.cuadro-mantenimiento .icono {
+    width: 220px;
+    height: 220px;
 }
 
 nav {
@@ -133,13 +164,20 @@ nav ul li:hover, #nav-principal button:hover {
     filter: brightness(0.95);
 }
 
-nav ul li:nth-last-child(3) {
+nav ul li:nth-last-child(3) { /* el tercero empezando por el final (Español), con su margin empuja los tres últimos a la derecha */
     margin-left: auto;
 }
 
 nav ul li.boton-deshabilitado {
     background-color: var(--gris-claro);
     color: var(--gris-oscuro);
+}
+
+nav ul li button, #nav-principal button span {
+    display: block;
+    margin: calc(var(--espacio-s) * -1) calc(var(--espacio-m) * -1); /* calc pone la variable en negativo: agranda la zona del clic sin que crezca el botón */
+    padding: var(--espacio-s) var(--espacio-m);
+    line-height: var(--alto-control);
 }
 
 .header-menu {
@@ -191,7 +229,7 @@ nav ul li.boton-deshabilitado {
     color: var(--azul-oscuro);
 }
 
-.dlg-lente::backdrop {
+.dlg-lente::backdrop { /* el fondo oscuro que sale detrás del diálogo */
     background-color: rgba(0, 0, 0, 0.5);
 }
 
@@ -208,7 +246,7 @@ nav ul li.boton-deshabilitado {
 }
 
 .dlg-lente input[type="radio"] {
-    appearance: none;
+    appearance: none; /* quita el dibujo del navegador para poder hacer el nuestro */
     width: 14px;
     height: 14px;
     border: 2px solid var(--rojo-oscuro);
@@ -219,7 +257,7 @@ nav ul li.boton-deshabilitado {
 
 .dlg-lente input[type="radio"]:checked {
     background-color: var(--rojo-oscuro);
-    box-shadow: inset 0 0 0 2px var(--blanco);
+        box-shadow: inset 0 0 0 2px var(--blanco); /* borde blanco por dentro, para que se vea relleno solo el centro */
 }
 
 .acciones {
@@ -236,7 +274,7 @@ nav ul li.boton-deshabilitado {
     color: var(--blanco);
 }
 
-.acciones button:first-child:not(:last-child) {
+.acciones button:first-child:not(:last-child) { /* el primer botón, solo si hay más de uno (es el de cancelar) */
     background-color: var(--azul-oscuro);
 }
 

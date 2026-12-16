@@ -70,7 +70,7 @@ main {
 }
 
 #boton-poner-produccion.encendido .interruptor {
-    flex-direction: row-reverse;
+    flex-direction: row-reverse; /* al encender, el círculo y el texto se cambian de lado */
 }
 
 .estado {
@@ -90,7 +90,7 @@ main {
 }
 
 .linea-aviso {
-    overflow-wrap: anywhere;
+    overflow-wrap: anywhere; /* parte las palabras muy largas para que no se salgan */
 }
 
 .linea-aviso span {

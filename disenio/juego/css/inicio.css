@@ -3,7 +3,7 @@ main {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr auto;
-    grid-template-areas:
+    grid-template-areas: /* dibujo de la página: cada sección se coloca con su nombre en grid-area */
         "titulo titulo titulo"
         "partida mensaje dado";
     gap: var(--espacio-xxl);

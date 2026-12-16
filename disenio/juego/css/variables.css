@@ -43,7 +43,7 @@
     --ancho-dialogo: 650px;
 }
 
-:root[data-lente="protanopia"] {
+:root[data-lente="protanopia"] { /* colores para daltonismo, el JS pone data-lente en el html al elegir uno */
     --rojo-oscuro: #9E2A00;
     --rojo-claro: #FF5500;
     --beige-oscuro: #FFE0A3;

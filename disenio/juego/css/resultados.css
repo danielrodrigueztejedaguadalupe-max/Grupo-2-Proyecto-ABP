@@ -4,7 +4,7 @@ body {
 
 main {
     flex: 1;
-    min-height: 0;
+    min-height: 0; /* permite que se haga más pequeño que su contenido, sin esto la lista no tendría scroll */
     display: grid;
     grid-template-columns: 1fr 400px;
     grid-template-rows: 100%;
@@ -37,7 +37,7 @@ main {
     color: var(--rojo-oscuro);
 }
 
-#your-way::-webkit-scrollbar {
+#your-way::-webkit-scrollbar { /* estas tres reglas son la barra de scroll: ancho, fondo y la parte que se mueve */
     width: 12px;
 }
 

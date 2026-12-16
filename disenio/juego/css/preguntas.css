@@ -17,7 +17,7 @@ main {
 }
 
 .barra-progreso {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1; /* ocupa todas las columnas, de la primera a la última */
     height: 16px;
     border-radius: var(--radio-l);
     background-color: var(--beige-claro);

@@ -6,12 +6,18 @@
         <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
         <title>EL DADO</title>
         <link href="./css/index.css" rel="stylesheet"/>
-        <link href="./css/mantenimiento.css" rel="stylesheet"/>
+        <link href="./css/inicio.css" rel="stylesheet"/>
     </head>
     <body>
         <header>
             <nav>
                 <ul>
+                    <a href="./registro_partidas.html">
+                        <li><svg class="icono"><use href="../icons/spline.svg#icon-stats"></use></svg></li>
+                    </a>
+                    <a href="./saber_mas.html">
+                        <li>Saber más</li>
+                    </a>
                     <li id="idioma-es">
                         <button id="btnEs">Español</button>
                     </li>
@@ -24,17 +30,13 @@
                 </ul>
             </nav>
         </header>
-        <main>
-            <section id="section-mantenimiento">
-                <h1>Juego no disponible</h1>
-                <h2>El juego todavía no está en producción o está en mantenimiento.</h2>
-                <p>Vuelve a intentarlo más tarde.</p>
-            </section>
-
-            <section id="section-dado">
+        <main class="main-mantenimiento">
+            <section class="cuadro-mantenimiento">
                 <div>
-                    <img src="../img/dado.png" alt="Foto de dado"/>
+                    <h1>Juego en mantenimiento</h1>
+                    <p>Por favor, vuelve más tarde...</p>
                 </div>
+                <svg class="icono"><use href="../icons/spline.svg#icon-wrench"></use></svg>
             </section>
         </main>
         <footer>
