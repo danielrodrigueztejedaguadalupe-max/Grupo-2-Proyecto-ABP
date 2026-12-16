@@ -63,21 +63,9 @@ function enlazarMenu() {
 
 async function comprobarJuego() {
   const juego = await controlador.comprobarJuego();
-  if (juego.ok) return;
+  if (juego.ok || document.getElementById("section-mantenimiento")) return;
 
-  const titulo = document.createElement("h1");
-  titulo.dataset.es = "El juego no está disponible";
-  titulo.dataset.en = "The game is not available";
-
-  const parrafo = document.createElement("p");
-  parrafo.dataset.es = "El juego todavía no está en producción o está en mantenimiento. Vuelve a intentarlo más tarde.";
-  parrafo.dataset.en = "The game is not in production yet or is under maintenance. Please try again later.";
-
-  const main = document.createElement("main");
-  main.append(titulo, parrafo);
-  document.body.replaceChildren(main);
-
-  aplicarIdioma(controlador.obtenerIdioma());
+  window.location.href = "./mantenimiento.html";
 }
 
 /* Inicializar todo lo común */

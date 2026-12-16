@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>ADMINISTRACIÓN EL DADO</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet"/>
+        <link href="../css/base.css" rel="stylesheet"/>
+        <link href="./css/index.css" rel="stylesheet"/>
+        <link href="./css/borrar_administrador.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
+                    </li>
+                    <li>
+                        <a href="./listado_etapas.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
+                    </li>
+                    <li>
+                        <a href="./info.html"><button id="boton-info">Info</button></a>
+                    </li>
+                    <li class="activo">
+                        <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
+                    </li>
+                    <li>
+                        <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1>Borrar Administrador</h1>
+            <section class="lista-administradores">
+                <div class="administrador">
+                    <p class="numero-administrador">1</p>
+                    <input type="text" value="Admin 1" aria-label="Usuario" readonly/>
+                    <a href="./listar_administradores.html"><button class="boton-confirmar" type="button" aria-label="Confirmar borrado"><svg class="icono"><use href="../icons/spline.svg#icon-check-simple"></use></svg></button></a>
+                    <a href="./listar_administradores.html"><button class="boton-borrar-administrador" type="button" aria-label="Borrar Admin 1"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button></a>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

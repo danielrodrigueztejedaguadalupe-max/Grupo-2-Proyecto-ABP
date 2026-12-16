@@ -1,10 +1,12 @@
 <?php
     require_once __DIR__ . '/MConexion.php';
-    require_once __DIR__ . '/../config/configuracion.php';
+
     class MEtapa extends MConexion {
 
         public function consultarEtapas(){
-            $sql = "SELECT * FROM ".PREFIJO."etapas";
+            $sql = "SELECT * FROM ".PREFIJO."etapas
+                    ORDER BY posicion
+            ";
             return $this->fetchTodo($sql);
         }
 
@@ -12,7 +14,12 @@
             $sql = "INSERT INTO ".PREFIJO."etapas(posicion,texto_es,texto_en) VALUES(
                         ?,?,?
                     )";
-            return $this->fetchTodo($sql, [$etapaCrear["posicion"],$etapaCrear["texto_es"],$etapaCrear["texto_en"]]);
+            return $this->ejecutarCambio($sql, [$etapaCrear["posicion"],$etapaCrear["texto_es"],$etapaCrear["texto_en"]]);
+        }
+
+        public function liberarPosiciones(){
+            $sql = "UPDATE ".PREFIJO."etapas SET posicion = posicion + 100"; // suma a todas las posiciones para que ninguna choque
+            return $this->ejecutarCambio($sql); // lo ejecuta y devuelve cuántas filas ha tocado
         }
 
         public function editarEtapa($etapaEditar){
@@ -20,35 +27,15 @@
                         posicion = ?,texto_es = ?, texto_en = ?
                         WHERE id = ? 
                     ";
-            return $this->fetchTodo($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["idEtapa"]]);
+            return $this->ejecutarCambio($sql, [$etapaEditar["posicion"],$etapaEditar["texto_es"],$etapaEditar["texto_en"],$etapaEditar["id"]]);
         }
 
-        public function borrarEtapas($idsEtapas){
+        public function borrarEtapa($idEtapa){
             $sql = "DELETE FROM ".PREFIJO."etapas
                         WHERE id = ? 
                     ";
-            $borrados = [];
-            foreach($idsEtapas as $idEtapa){
-                $borrados[] = $this->fetchUno($sql, $idEtapa);
-            }
-            return $borrados;
+            return $this->ejecutarCambio($sql, [$idEtapa]);
         }
 
-
-        public function aplicarCambios($idsEtapasBorrar = [],$etapasEditar = [],$etapasCrear = []){
-            $operaciones = [];
-            if(!empty($idsEtapasBorrar))
-                foreach($idsEtapasBorrar as $idEtapaBorrar)
-                    $operaciones[] = $this->borrarEtapas($idEtapaBorrar);
-        
-            if(!empty($etapasEditar))
-                foreach($etapasEditar as $etapaEditar)
-                    $operaciones[] = $this->editarEtapas($etapaEditar);
-            
-            if(!empty($etapasCrear))
-                foreach($etapasCrear as $etapaCrear)
-                    $operaciones[] = $this->crearEtapas($etapaCrear);
-            return $operaciones;
-        }
     }
 ?>

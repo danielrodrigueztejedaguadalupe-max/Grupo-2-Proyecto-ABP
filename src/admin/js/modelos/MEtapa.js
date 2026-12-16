@@ -1,29 +1,14 @@
 // MODELO (administración): datos. No toca el HTML.
+import { pedirAPhp } from "./peticion.js"; // importa la función común que habla con index.php
+
 export class MEtapa {
-    // Si se pasan datos, los envía por POST en formato JSON
-    // (accion es el metodo)
-    async pedirAPhp(controlador,accion,datos) {
-        const opciones = datos
-            ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) }
-            : {};
-        const respuesta = await fetch(`./php/index.php?accion=${accion}&controlador=${controlador}`, opciones);
-        if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
-        return respuesta.json();
-    }
-
-    //Igualar al modo de tratar la peticio a index de juego
-    /*async mandarAPhp(accion,datos){
-        const opciones = datos
-            ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) }
-            : {};
-        const respuesta = await fetch(`./php/index.php?accion=${accion}`, opciones);
-        if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
-        return respuesta.json();
-    }*/
-
+    // devuelve todas las etapas
     async obtenerEtapas() {
-        const datos = await this.pedirAPhp("CEtapa","datosEtapas");
-        return datos;
+        return pedirAPhp("CEtapa", "datosEtapas"); // pide las etapas a CEtapa datosEtapas
     }
-    //Mas cositas en otro momento...
+    
+    // manda a php las tres listas (borrar, editar, crear) para que las aplique en una transacción
+    async aplicarCambios(datos) {
+        return pedirAPhp("CEtapa", "aplicarCambios", datos); // pide a CEtapa aplicarCambios con los datos por POST
+    }
 }

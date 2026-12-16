@@ -7,15 +7,15 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <header>
-        <h1>Estados</h1>
-    </header>
+    <?php require 'Vistas/VNav.php'; ?>
 
-    <div class="contenedor">
-        <div class="tarjeta">
-            <?php if($controlador->mensaje != ''){ ?>
-                <p class="mensaje"><?php echo $controlador->mensaje; ?></p>
-            <?php } else { ?>
+    <main>
+        <h1>Estados</h1>
+
+        <?php if($controlador->mensaje != ''){ ?>
+            <p class="mensaje"><?php echo htmlspecialchars($controlador->mensaje); ?></p>
+        <?php } else { ?>
+            <div class="tabla">
                 <table>
                     <tr>
                         <th>Id</th>
@@ -25,15 +25,13 @@
                     <?php foreach($datos as $estado){ ?>
                         <tr>
                             <td><?php echo $estado['id']; ?></td>
-                            <td><?php echo $estado['codigo']; ?></td>
-                            <td><?php echo $estado['categoria']; ?></td>
+                            <td><?php echo htmlspecialchars($estado['codigo']); ?></td>
+                            <td><?php echo htmlspecialchars($estado['categoria']); ?></td>
                         </tr>
                     <?php } ?>
                 </table>
-            <?php } ?>
-        </div>
-
-        <a class="boton volver" href="index.php">Volver</a>
-    </div>
+            </div>
+        <?php } ?>
+    </main>
 </body>
 </html>

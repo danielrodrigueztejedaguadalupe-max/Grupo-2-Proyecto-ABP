@@ -31,11 +31,11 @@
             require 'Datos/datosIniciales.php';
 
             $tablas = [
-                ["INSERT INTO etapas (texto_es, texto_en) VALUES (?, ?)", $etapas],
-                ["INSERT INTO categorias (codigo) VALUES (?)", $categorias],
-                ["INSERT INTO estados (codigo, idCategoria) VALUES (?, ?)", $estados],
-                ["INSERT INTO barreras (codigo) VALUES (?)", $barreras],
-                ["INSERT INTO preguntas (idEtapa, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?)", $preguntas],
+                ["INSERT INTO etapas (id, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?)", $etapas],
+                ["INSERT INTO categorias (id, codigo) VALUES (?, ?)", $categorias],
+                ["INSERT INTO estados (id, codigo, idCategoria) VALUES (?, ?, ?)", $estados],
+                ["INSERT INTO barreras (id, codigo) VALUES (?, ?)", $barreras],
+                ["INSERT INTO preguntas (id, idEtapa, posicion, texto_es, texto_en) VALUES (?, ?, ?, ?, ?)", $preguntas],
                 ["INSERT INTO respuestas (idPregunta, numRespuesta, texto_es, texto_en, idBarrera) VALUES (?, ?, ?, ?, ?)", $respuestas],
                 ["INSERT INTO requerimientos (idPregunta, numRespuesta, idEstado) VALUES (?, ?, ?)", $requerimientos]
             ];
@@ -59,11 +59,13 @@
             $borrar = [
                 "DELETE FROM requerimientos",
                 "DELETE FROM respuestas",
+                "DELETE FROM partidas",
                 "DELETE FROM preguntas",
-                "DELETE FROM barreras",
                 "DELETE FROM estados",
+                "DELETE FROM barreras",
+                "DELETE FROM etapas",
                 "DELETE FROM categorias",
-                "DELETE FROM etapas"
+                "DELETE FROM usuarios_admin"
             ];
 
             $this->empezarTransaccion();
@@ -85,7 +87,9 @@
                 "ALTER TABLE categorias AUTO_INCREMENT = 1",
                 "ALTER TABLE estados AUTO_INCREMENT = 1",
                 "ALTER TABLE barreras AUTO_INCREMENT = 1",
-                "ALTER TABLE preguntas AUTO_INCREMENT = 1"
+                "ALTER TABLE preguntas AUTO_INCREMENT = 1",
+                "ALTER TABLE partidas AUTO_INCREMENT = 1",
+                "ALTER TABLE usuarios_admin AUTO_INCREMENT = 1"
             ];
 
             foreach($reiniciar as $sql){
