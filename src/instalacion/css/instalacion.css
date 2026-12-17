@@ -1,3 +1,8 @@
+body {
+    min-height: auto;
+    padding-bottom: var(--espacio-xl);
+}
+
 #imagen-dado img {
     display: block;
     width: 80px;
@@ -15,6 +20,7 @@ h3 {
 }
 
 form, .caja-error {
+    width: var(--ancho-pagina);
     margin: 0 auto;
     padding: var(--espacio-xl);
     border-radius: var(--radio-m);
@@ -40,7 +46,7 @@ form {
 
 .campo {
     display: grid;
-    grid-template-columns: 240px 280px 1fr;
+    grid-template-columns: 20% 20% 1fr; /* ancho: 280px caja padre: 1400px = 20 */
     align-items: center;
     gap: var(--espacio-l);
     margin-top: var(--espacio-m);
@@ -52,6 +58,7 @@ form {
 }
 
 .campo input {
+    min-width: 0;
     height: var(--alto-control);
     padding: var(--espacio-s) var(--espacio-m);
     border: 1px solid var(--marron-claro);
@@ -87,4 +94,38 @@ input[type="submit"], .boton-volver {
 
 input[type="submit"]:hover, .boton-volver:hover {
     filter: brightness(1.2);
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .campo {
+        grid-template-columns: 31.25% 1fr; /* ancho: 270px caja padre: 864px = 31.25 */
+        gap: var(--espacio-xs) var(--espacio-l);
+        margin-top: var(--espacio-l);
+    }
+
+    .campo .ayuda {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    form, .caja-error {
+        padding: var(--espacio-l) var(--espacio-m);
+    }
+
+    .campo {
+        grid-template-columns: 1fr;
+    }
+
+    .campo .ayuda {
+        grid-column: 1;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    #imagen-dado img {
+        margin: var(--espacio-m) auto;
+    }
 }
