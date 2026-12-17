@@ -35,13 +35,5 @@
             return $this->ejecutarCambio($sql, [$this->textoONull($respuestaEditar["texto_es"]),$this->textoONull($respuestaEditar["texto_en"]),$respuestaEditar["idBarrera"] ?: null,
                                         $respuestaEditar["idPregunta"],$respuestaEditar["numRespuesta"]]);
         }
-
-        public function borrarRespuestasPregunta($idPregunta){ // borra todas las respuestas de una pregunta, se usa al eliminarla por completo
-            $sql = "DELETE FROM ".PREFIJO."respuestas
-                        WHERE idPregunta = ?
-                    ";
-            return $this->ejecutarCambio($sql, [$idPregunta]);
-        }
-
     }
 ?>

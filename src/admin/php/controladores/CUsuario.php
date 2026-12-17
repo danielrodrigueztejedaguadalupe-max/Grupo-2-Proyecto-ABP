@@ -8,8 +8,33 @@
             $this->modelo = new MUsuario();
         }
 
+        // solo el superadministrador ('s') puede usar este controlador
         private function esSuperAdmin(){
             return isset($_SESSION['tipo']) && $_SESSION['tipo'] === 's';
+        }
+
+        private function esTipoValido($tipo){
+            return $tipo === 'a' || $tipo === 's';
+        }
+
+        // comprueba lo mismo que validarPassword de VComun.js; devuelve el mensaje del error o '' si es válida
+        private function validarPassword($password){
+            if(strlen($password) < 8)
+                return 'La contraseña debe tener al menos 8 caracteres.';
+            if(!preg_match('/[a-z]/', $password))
+                return 'La contraseña debe tener al menos una letra minúscula.';
+            if(!preg_match('/[A-Z]/', $password))
+                return 'La contraseña debe tener al menos una letra mayúscula.';
+            if(!preg_match('/[0-9]/', $password))
+                return 'La contraseña debe tener al menos un número.';
+            if(!preg_match('/^[a-zA-Z0-9.,_!@#$%&*?-]+$/', $password))
+                return 'La contraseña solo puede tener letras sin tilde ni ñ, números y estos símbolos: . , _ - ! @ # $ % & * ?';
+            return '';
+        }
+
+        // true si el id es el del usuario que ha entrado: nadie se puede borrar ni cambiar su propio tipo
+        private function esUsuarioDeLaSesion($id){
+            return isset($_SESSION['idUsuario']) && (int)$_SESSION['idUsuario'] === (int)$id;
         }
 
         public function datosUsuarios(){
@@ -28,15 +53,18 @@
 
             if($usuario === '' || $password === '')
                 return ['ok' => false, 'mensaje' => 'Rellena el usuario y la contraseña'];
+            $errorPassword = $this->validarPassword($password);
+            if($errorPassword !== '')
+                return ['ok' => false, 'mensaje' => $errorPassword];
             if(strlen($usuario) > 40)
                 return ['ok' => false, 'mensaje' => 'El usuario no puede tener más de 40 caracteres'];
-            if($tipo !== 'a')
-                return ['ok' => false, 'mensaje' => 'Solo se pueden crear administradores con menos permisos'];
+            if(!$this->esTipoValido($tipo))
+                return ['ok' => false, 'mensaje' => 'El tipo tiene que ser Admin o Superadmin'];
             if($this->modelo->consultarPorNombre($usuario))
                 return ['ok' => false, 'mensaje' => 'Ese usuario ya existe'];
 
             try{
-                $this->modelo->crearUsuario($usuario, password_hash($password, PASSWORD_DEFAULT), $tipo);
+                $this->modelo->crearUsuario($usuario, password_hash($password, PASSWORD_BCRYPT), $tipo);
                 return ['ok' => true];
             }
             catch(PDOException $e){
@@ -53,12 +81,23 @@
             $usuario = trim($datos['usuario'] ?? '');
             $password = $datos['password'] ?? '';
 
-            if(!$this->modelo->consultarUsuarioPorId($id))
+            $filas = $this->modelo->consultarUsuarioPorId($id);
+            if(!$filas)
                 return ['ok' => false, 'mensaje' => 'El usuario no existe'];
+            $tipoActual = $filas[0]['tipo'];
+            $tipo = $datos['tipo'] ?? $tipoActual;
+            if(!$this->esTipoValido($tipo))
+                return ['ok' => false, 'mensaje' => 'El tipo tiene que ser Admin o Superadmin'];
+            if($tipo !== $tipoActual && $this->esUsuarioDeLaSesion($id))
+                return ['ok' => false, 'mensaje' => 'No puedes cambiar tu propio tipo'];
             if($usuario === '')
                 return ['ok' => false, 'mensaje' => 'Rellena el usuario'];
             if(strlen($usuario) > 40)
                 return ['ok' => false, 'mensaje' => 'El usuario no puede tener más de 40 caracteres'];
+
+            $errorPassword = $password !== '' ? $this->validarPassword($password) : ''; // solo se valida si llega una nueva
+            if($errorPassword !== '')
+                return ['ok' => false, 'mensaje' => $errorPassword];
 
             $repetido = $this->modelo->consultarPorNombre($usuario);
             if($repetido && $repetido[0]['id'] != $id)
@@ -67,8 +106,10 @@
             try{
                 $this->modelo->empezarTransaccion();
                     $this->modelo->editarUsuario($id, $usuario);
-                    if($password !== '')
-                        $this->modelo->editarPassword($id, password_hash($password, PASSWORD_DEFAULT));
+                    if($password !== '') // si llega vacía se queda la que tenía
+                        $this->modelo->editarPassword($id, password_hash($password, PASSWORD_BCRYPT));
+                    if($tipo !== $tipoActual)
+                        $this->modelo->editarTipo($id, $tipo);
                 $this->modelo->confirmarTransaccion();
                 return ['ok' => true];
             }
@@ -83,9 +124,13 @@
             if(!$this->esSuperAdmin())
                 return ['ok' => false, 'mensaje' => 'Solo el super admin puede borrar usuarios'];
 
+            $id = (int)($datos['id'] ?? 0);
+            if($this->esUsuarioDeLaSesion($id))
+                return ['ok' => false, 'mensaje' => 'No te puedes borrar a ti mismo'];
+
             try{
-                if($this->modelo->borrarUsuario($datos['id'] ?? 0) === 0)
-                    return ['ok' => false, 'mensaje' => 'El usuario no existe o es super admin'];
+                if($this->modelo->borrarUsuario($id) === 0)
+                    return ['ok' => false, 'mensaje' => 'El usuario no existe'];
                 return ['ok' => true];
             }
             catch(PDOException $e){

@@ -1,0 +1,23 @@
+# variables de entorno (se mantiene la plantilla .env.example)
+.env
+.env.*
+!.env.example
+
+# datos de conexión a la base de datos: cada uno tiene los suyos (la plantilla es configdb.example.php)
+configdb.php
+
+# estado de producción: lo cambia el interruptor del admin, no debe viajar con el código
+produccion.txt
+
+# registros de errores de PHP
+error_log
+*.log
+
+# archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# archivos del editor
+.vscode/
+.idea/

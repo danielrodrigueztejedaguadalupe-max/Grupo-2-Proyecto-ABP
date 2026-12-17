@@ -1,4 +1,5 @@
 import { Controlador } from "../controlador.js";
+import { iniciarComun } from "./VComun.js";
 
 const controladorEtapas = new Controlador(); // objeto Controlador, sirve para pedir las etapas a la BD
 const seccion = document.getElementById("section-listar-etapas"); // el <section> donde se pintan todas las etapas
@@ -14,8 +15,12 @@ async function listarEtapas() {
         item.setAttribute("data-id-etapa", etapa.id); // guarda el id de la etapa en el div para localizarla luego
         item.innerHTML = `
             <p class="nombre-etapa">Etapa ${posEtapa}</p>
-            <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="${etapa.texto_es}" disabled/>
-            <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="${etapa.texto_en}" disabled/>
+            <div class="campo-traducible">
+                <span>ES</span>
+                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="${etapa.texto_es ?? ""}" disabled/>
+                <span>EN</span>
+                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="${etapa.texto_en ?? ""}" disabled/>
+            </div>
             <a href="./modificar_etapa.html?idEtapa=${etapa.id}"><button class="boton-editar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-pencil-line"></use></svg></button></a>
         `;
         seccion.append(item);
@@ -23,5 +28,6 @@ async function listarEtapas() {
     });
 }
 
+iniciarComun(); // prepara el menú
 listarEtapas();
 

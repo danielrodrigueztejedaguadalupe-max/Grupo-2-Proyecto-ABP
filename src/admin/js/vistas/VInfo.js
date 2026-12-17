@@ -1,1 +1,4 @@
-// Vista de info.html. De momento no necesita JavaScript
+// Vista de info.html
+import { iniciarComun } from "./VComun.js";
+
+iniciarComun();

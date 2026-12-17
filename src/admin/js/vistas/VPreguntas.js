@@ -1,5 +1,5 @@
 // Vista de modificar_etapa.html
-import { iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
+import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador(); // objeto Controlador, sirve para pedir las etapas, preguntas y respuestas a la BD
@@ -403,23 +403,10 @@ function renumerarPreguntas() {
     renumerar(contenedor, ".pregunta", ".nombre-pregunta", "Pregunta"); // usa la función común de VComun.js
 }
 
-// una pregunta solo se puede arrastrar si se agarra por su nombre ("Pregunta 1"); así los inputs siguen permitiendo seleccionar texto
-contenedor.addEventListener("mousedown", (evento) => {
-    const nombre = evento.target.closest(".nombre-pregunta");
-    if (nombre) nombre.closest(".pregunta").setAttribute("draggable", "true");
-});
+// una pregunta solo se puede arrastrar si se agarra por su nombre ("Pregunta 1"); al soltarla se renumeran
+activarArrastre(contenedor, ".pregunta", renumerarPreguntas, ".nombre-pregunta");
 
-// si se suelta el ratón sin haber arrastrado, la pregunta deja de ser arrastrable
-contenedor.addEventListener("mouseup", () => {
-    contenedor.querySelectorAll(".pregunta[draggable]").forEach(pregunta => pregunta.removeAttribute("draggable"));
-});
-
-// al soltar una pregunta deja de ser arrastrable (hasta que se agarre otra vez por el nombre) y se renumeran
-activarArrastre(contenedor, ".pregunta", (pregunta) => {
-    pregunta.removeAttribute("draggable");
-    renumerarPreguntas();
-});
-
+iniciarComun(); // prepara el menú
 iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo
 iniciarTraduccion(contenedor); // activa los botones de traducir dentro del contenedor
 mostrarTituloEtapa(); // al cargar la página, pinta el título de la etapa

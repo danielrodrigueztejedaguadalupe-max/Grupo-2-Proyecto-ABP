@@ -1,36 +1,52 @@
+// Vista de borrar_administradores.html; el id del administrador llega en la URL
 import { Controlador } from "../controlador.js";
-import { mostrarAviso } from "./VComun.js";
+import { iniciarComun, mostrarAviso, volverAlListado, cargarAdministradorDeLaURL } from "./VComun.js";
 
 const controlador = new Controlador();
-const id = new URLSearchParams(window.location.search).get("id");
 const numero = document.querySelector(".numero-administrador");
-const usuario = document.getElementById("usuario");
+const inputUsuario = document.getElementById("usuario");
+const botonConfirmar = document.getElementById("boton-confirmar");
+
+let idAdministrador = null;
 
 async function cargarAdministrador() {
-    try {
-        const usuarios = await controlador.obtenerUsuarios();
-        const posicion = usuarios.findIndex(administrador => administrador.id == id);
-        if (posicion === -1) throw new Error("El usuario no existe");
-        numero.textContent = posicion + 1;
-        usuario.value = usuarios[posicion].usuario;
-    } catch (error) {
-        console.error("No se pudo cargar el administrador:", error);
-        await mostrarAviso("No se pudo cargar el administrador", error.message);
+  botonConfirmar.disabled = true; // hasta saber a quién se borra no se puede pulsar
+  try {
+    const cargado = await cargarAdministradorDeLaURL("No se puede borrar");
+    if (!cargado) return;
+
+    idAdministrador = cargado.administrador.id;
+    numero.textContent = cargado.numero;
+    inputUsuario.value = cargado.administrador.usuario;
+    if (cargado.esUnoMismo) {
+      await mostrarAviso("No se puede borrar", "No te puedes borrar a ti mismo.");
+      volverAlListado();
+      return;
     }
+    botonConfirmar.disabled = false;
+  } catch (error) {
+    console.error("No se pudo cargar el administrador:", error);
+  }
 }
 
-async function borrarAdministrador() {
-    try {
-        const respuesta = await controlador.borrarUsuario(id);
-        if (!respuesta.ok) throw new Error(respuesta.mensaje);
-        window.location.href = "./listar_administradores.html";
-    } catch (error) {
-        console.error("No se pudo borrar el administrador:", error);
-        await mostrarAviso("No se pudo borrar el administrador", error.message);
+async function borrar() {
+  botonConfirmar.disabled = true; // que no se pulse dos veces
+  try {
+    const respuesta = await controlador.borrarAdministrador(idAdministrador);
+    if (respuesta.ok) {
+      volverAlListado();
+      return;
     }
+    await mostrarAviso("No se ha podido borrar", respuesta.mensaje);
+  } catch (error) {
+    console.error("No se pudo borrar el administrador:", error);
+    await mostrarAviso("No se ha podido borrar", "Inténtalo más tarde.");
+  } finally {
+    botonConfirmar.disabled = false;
+  }
 }
 
-document.getElementById("boton-confirmar").addEventListener("click", borrarAdministrador);
-document.getElementById("boton-borrar").addEventListener("click", borrarAdministrador);
+botonConfirmar.addEventListener("click", borrar);
 
+iniciarComun();
 cargarAdministrador();

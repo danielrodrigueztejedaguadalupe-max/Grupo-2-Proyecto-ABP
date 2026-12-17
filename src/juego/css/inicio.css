@@ -1,115 +1,172 @@
-/* Layout principal en rejilla */
 main {
-    padding: 50px;
+    flex: 1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: 
-     "section-titulo section-titulo section-titulo"
-     "section-partida section-mensaje section-dado";
-    height: 90vh;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas: /* dibujo de la página: cada sección se coloca con su nombre en grid-area */
+        "titulo titulo titulo"
+        "partida mensaje dado";
+    gap: var(--espacio-xxl);
+    align-items: end;
 }
 
-/* Sección del título */
 #section-titulo {
-    grid-area: section-titulo;
-    justify-self: start;
+    grid-area: titulo;
     align-self: start;
 }
 
 #section-titulo h1 {
-    font-size: 9rem;
+    font-size: var(--titulo-xxl);
 }
 
 #section-titulo h2 {
-    font-size: 5rem;
+    font-size: var(--titulo-xl);
 }
 
-/* Sección del nombre de partida y botón */
 #section-partida {
-    grid-area: section-partida;
-    justify-self: start;
-    align-self: end;
+    grid-area: partida;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--espacio-m);
 }
 
 #section-partida p {
     color: var(--rojo-oscuro);
+    font-size: var(--texto-l);
     font-weight: bold;
-    font-size: 2em;
 }
 
-#section-partida input[type="text"] {
+#section-partida input {
+    height: var(--alto-control);
+    padding: var(--espacio-s) var(--espacio-m);
+    border: var(--borde) solid var(--rojo-oscuro);
+    border-radius: var(--radio-s);
+    background-color: var(--beige-claro);
     color: var(--rojo-oscuro);
     font-weight: bold;
-    font-size: 1em;
-    background-color: var(--beige-claro);
-    border: 3px solid var(--rojo-oscuro);
-    border-radius: 4px;
-    width: 300px;
-    padding: 10px;
 }
 
 #section-partida button {
-    color: var(--beige-claro);
-    font-weight: bold;
-    font-size: 3em;
+    padding: var(--espacio-m) var(--espacio-l);
+    border-radius: var(--radio-s);
     background-color: var(--rojo-oscuro);
-    border: none;
-    border-radius: 4px;
-    padding: 10px 30px;
+    color: var(--beige-claro);
+    font-size: var(--titulo-s);
     animation: latido 4.2s ease-in-out infinite;
 }
 
-/* Sección del mensaje informativo (daltonismo) */
 #section-mensaje {
-    grid-area: section-mensaje;
-    justify-self: center;
-    align-self: end;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    grid-area: mensaje;
 }
 
 .contenedor-mensaje-informativo {
-    color: var(--azul-oscuro);
-    background-color: var(--azul-claro);
-    border-radius: 4px;
-    padding: 20px;
     position: relative;
-}
-
-.contenedor-mensaje-informativo * {
-    display: inline-block;
+    padding: var(--espacio-m);
+    border-radius: var(--radio-s);
+    background-color: var(--azul-claro);
+    color: var(--azul-oscuro);
 }
 
 .contenedor-mensaje-informativo h2 {
-    font-size: 20px;
-    color: var(--azul-oscuro)
+    margin: 0 var(--espacio-xl) var(--espacio-s) 0;
+    color: var(--azul-oscuro);
+    font-size: var(--texto-m);
 }
 
 .contenedor-mensaje-informativo svg {
-    transform: scale(1.2);
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: var(--espacio-m);
+    right: var(--espacio-m);
     color: var(--blanco);
 }
 
-/* Sección de la imagen del dado */
 #section-dado {
-    grid-area: section-dado;
+    grid-area: dado;
     justify-self: end;
-    align-self: end;
-}
-
-#section-dado div {
-    width: 300px;
 }
 
 #section-dado img {
-    width: 100%;
-    height: auto;
+    display: block;
+    width: 280px;
+}
+
+/* responsive tablet: dos columnas y el mensaje debajo */
+@media (max-width: 1100px) {
+    main {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:"titulo titulo""partida dado""mensaje mensaje";
+    }
+
+    #section-titulo h1 {
+        font-size: var(--titulo-xl);
+    }
+
+    #section-titulo h2 {
+        font-size: var(--titulo-l);
+    }
+}
+
+/* responsive teléfono: todo en una columna y el dado más pequeño */
+@media (max-width: 600px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas:"titulo""partida""mensaje""dado";
+        gap: var(--espacio-xl);
+    }
+
+    #section-dado {
+        justify-self: center;
+    }
+
+    #section-dado img {
+        width: 180px;
+    }
+}
+
+/* responsive solo tablet: todo junto y más grande, para que en vertical no queden huecos */
+@media (min-width: 601px) and (max-width: 1100px) {
+    main {
+        align-content: start; /* junta las filas arriba, sin esto se estiran hasta llenar la pantalla */
+        align-items: center;
+    }
+
+    #section-partida p {
+        font-size: var(--titulo-s);
+    }
+
+    #section-partida input, .contenedor-mensaje-informativo {
+        font-size: var(--texto-l);
+    }
+
+    .contenedor-mensaje-informativo {
+        padding: var(--espacio-l);
+    }
+
+    .contenedor-mensaje-informativo h2 {
+        font-size: var(--titulo-s);
+    }
+
+    #section-dado {
+        justify-self: center;
+    }
+
+    #section-dado img {
+        width: 240px;
+    }
+}
+
+/* responsive iPad en vertical: la letra y el dado crecen para llenar el ancho de la pantalla */
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
+    html {
+        font-size: 1.9vw; /* vw es el ancho de la pantalla: cuanto más ancha, más grande la letra */
+    }
+
+    nav {
+        font-size: 12px; /* el menú se queda como en las demás páginas */
+    }
+
+    #section-dado img {
+        width: 38vw;
+    }
 }

@@ -14,22 +14,19 @@
         </header>
         <main>
             <section id="section-inicio-sesion">
-                <div id="formulario-inicio-sesion"> <!-- Después puede que pase a ser form incluso-->
-                    <label for="usuario" >Usuario:</label>
-                    <input type="text" id="usuario"/>
-                    <label for="password" >Contraseña:</label>
-                    <input type="password" id="password"/>
-                    <a href="./inicio.html"><button id="boton-inicio-sesion">Iniciar sesión</button></a>
-                </div>
+                <form id="formulario-inicio-sesion" action="./inicio.html">
+                    <label for="usuario">Usuario:</label>
+                    <input type="text" id="usuario" maxlength="40" autocomplete="username"/>
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" autocomplete="current-password"/>
+                    <button type="submit" id="boton-inicio-sesion">Iniciar sesión</button>
+                </form>
                 <div id="contenedor-imagen-dado">
                     <img src="../img/dado.png" alt="Foto de dado"/>
                 </div>
             </section>
         </main>
         <footer>
-            <div id="contenedor-mensaje-inicio-sesion">
-                <p>Mensaje error durante inicio de sesion</p>
-            </div>
         </footer>
     </body>
 </html>

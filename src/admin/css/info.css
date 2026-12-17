@@ -1,8 +1,5 @@
-main{
-    padding: 50px;
+main h2 {
+    margin-bottom: var(--espacio-l);
+    font-size: var(--texto-l);
+    overflow-wrap: anywhere;
 }
-
-h2{
-    color:var(--rojo-oscuro);
-    margin: 20px 0;
-}

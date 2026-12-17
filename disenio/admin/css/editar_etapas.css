@@ -1,95 +1,37 @@
 body {
     height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
 }
 
 main {
+    position: relative;
     flex: 1;
-    min-height: 0;
+    min-height: 0; /* permite que se haga más pequeño que su contenido, sin esto la lista no tendría scroll */
     display: flex;
     flex-direction: column;
-    padding: 1.84% 5%;
-    margin: 0 1.05%;
-    box-sizing: border-box;
+    gap: var(--espacio-l);
 }
 
-main h1 {
-    flex-shrink: 0;
-    text-align: center;
-    color: var(--rojo-oscuro);
-    font-size: 2.5rem;
-    margin: 0 0 2.4%;
+#boton-volver {
+    position: absolute;
+    top: var(--espacio-xl);
+    left: 0;
 }
 
 .etapa {
-    flex-shrink: 0;
-    display: grid;
-    grid-template-columns: 8.86% 1fr 1fr 3.79% 3.79%;
-    align-items: center;
-    gap: 0.62rem;
-    background-color: var(--rojo-oscuro);
-    padding: 0.56% 0.62% 0.56% 1.55%;
-    border-radius: 4px;
-    min-height: 4.38rem;
-    box-sizing: border-box;
+    grid-template-columns: 96px 1fr auto auto;
+    cursor: grab;
 }
 
-.nombre-etapa {
-    color: var(--rosa-claro);
-    font-size: 2rem;
-    font-weight: bold;
-    margin: 0;
-    white-space: nowrap;
-    padding: 0 7.14% 0 0;
+.etapa.arrastrando {
+    background-color: var(--beige-oscuro);
 }
 
-.boton-eliminar {
-    background-color: white;
-    color: var(--marron-oscuro);
+.etapa.arrastrando p, .etapa.arrastrando span {
+    color: var(--rojo-oscuro);
 }
 
-.boton-traducir {
-    background-color: white;
-    color: var(--marron-oscuro);
-}
-
-footer {
-    flex-shrink: 0;
-    padding: 0.79% 2.11%;
-    display: flex;
-    justify-content: flex-end;
-}
-
-#boton-aplicar-cambios {
-    background-color: var(--rojo-oscuro);
-    color: var(--rosa-claro);
-    border: none;
-    border-radius: 4px;
-    padding: 0.75rem 1.125rem;
-    font-size: 1.4rem;
-    font-weight: bold;
-    cursor: pointer;
-}
-/* ---------- Responsive ---------- */
-@media (max-width: 1200px) {
-    .etapa {
-        grid-template-columns: auto 1fr 1fr 3.79% 3.79%;
-    }
-}
-
-@media (max-width: 700px) {
-    .etapa {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .etapa > p,
-    .etapa > input {
-        grid-column: 1 / -1;
-    }
-
-    .etapa button {
-        width: 100%;
-    }
+#boton-anadir-etapa {
+    align-self: flex-start;
+    background-color: var(--beige-oscuro);
+    color: var(--rojo-oscuro);
 }

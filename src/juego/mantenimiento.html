@@ -9,16 +9,9 @@
         <link href="./css/mantenimiento.css" rel="stylesheet"/>
     </head>
     <body>
-
         <header>
             <nav>
                 <ul>
-                    <a href="./registro_partidas.html">
-                        <li><svg class="icono"><use href="./icons/spline.svg#icon-stats"></use></svg></li>
-                    </a>
-                    <a href="./saber_mas.html">
-                        <li data-es="Saber más" data-en="Learn more">Saber más</li>
-                    </a>
                     <li id="idioma-es">
                         <button id="btnEs">Español</button>
                     </li>
@@ -31,20 +24,21 @@
                 </ul>
             </nav>
         </header>
-
         <main>
             <section id="section-mantenimiento">
+                <h1 data-es="Juego no disponible" data-en="Game not available">Juego no disponible</h1>
+                <h2 data-es="El juego todavía no está en producción o está en mantenimiento." data-en="The game is not in production yet or is under maintenance.">El juego todavía no está en producción o está en mantenimiento.</h2>
+                <p data-es="Vuelve a intentarlo más tarde." data-en="Please try again later.">Vuelve a intentarlo más tarde.</p>
+            </section>
+
+            <section id="section-dado">
                 <div>
-                    <h1 data-es="Juego en mantenimiento" data-en="Game under maintenance">Juego en mantenimiento</h1>
-                    <p data-es="Por favor, vuelva más tarde ..." data-en="Please, come back later ...">Por favor, vuelva más tarde ...</p>
+                    <img src="./img/dado.png" alt="Foto de dado"/>
                 </div>
-                <svg><use href="./icons/spline.svg#icon-tools"></use></svg>
             </section>
         </main>
-
         <footer>
         </footer>
-
         <dialog class="dlg-lente" aria-labelledby="titulo-lente">
             <form method="dialog">
                 <h2 id="titulo-lente">Elige un modo de color</h2>
@@ -64,7 +58,6 @@
                 </div>
             </form>
         </dialog>
-
         <script type="module" src="./js/vistas/VMantenimiento.js"></script>
     </body>
 </html>

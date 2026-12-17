@@ -2,8 +2,9 @@ import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador();
 
-/* Aplicar idioma a todo el documento */
-function aplicarIdioma(idioma) {
+// cambia todos los textos que tienen data-es y data-en
+// idioma ("es" o "en")
+export function aplicarIdioma(idioma) {
   document.querySelectorAll("[data-es][data-en]").forEach((elemento) => {
     elemento.textContent = elemento.dataset[idioma];
   });
@@ -13,22 +14,21 @@ function aplicarIdioma(idioma) {
   document.documentElement.lang = idioma;
   document.getElementById("idioma-es")?.classList.toggle("boton-deshabilitado", idioma !== "es");
   document.getElementById("idioma-en")?.classList.toggle("boton-deshabilitado", idioma !== "en");
-  document.dispatchEvent(new CustomEvent("idioma-cambiado", { detail: { idioma } }));
+  document.dispatchEvent(new CustomEvent("idioma-cambiado", { detail: { idioma } })); // avisa a las vistas que pintan textos por su cuenta para que los vuelvan a pintar
 }
 
-/* Aplicar modo de lente al documento */
+// el CSS cambia los colores según data-lente; el original no lleva atributo
 function aplicarModoLente(modo) {
   if (modo === "original") document.documentElement.removeAttribute("data-lente");
   else document.documentElement.dataset.lente = modo;
 }
 
-/* Cambiar idioma y guardarlo */
 function cambiarIdioma(idioma) {
   controlador.guardarIdioma(idioma);
   aplicarIdioma(idioma);
 }
 
-/* Menú desplegable y diálogo de salida */
+// menú desplegable y diálogo de salida (solo existen en las páginas de la partida)
 function enlazarMenu() {
   const nav = document.getElementById("nav-principal");
   const btnAbrir = document.getElementById("btn-abrir-menu");
@@ -48,7 +48,7 @@ function enlazarMenu() {
 
   if (dialogoSalida) {
     document.getElementById("btn-terminar-partida")?.addEventListener("click", () => {
-      dialogoSalida.returnValue = "";
+      dialogoSalida.returnValue = ""; // borra la respuesta anterior, porque con Escape se quedaría guardada
       dialogoSalida.showModal();
     });
 
@@ -61,16 +61,45 @@ function enlazarMenu() {
   }
 }
 
-async function comprobarJuego() {
-  const juego = await controlador.comprobarJuego();
-  if (juego.ok || document.getElementById("section-mantenimiento")) return;
+// si el juego no está en producción, esconde el contenido y muestra el cuadro de mantenimiento; el menú se queda
+// solo la llaman las páginas de la partida: registro y saber más se pueden ver siempre
+export async function comprobarJuego() {
+  try {
+    const juego = await controlador.comprobarJuego();
+    if (juego.ok) return;
+  } catch (error) { // si PHP falla se sigue, porque cada vista ya muestra su propio error
+    console.error("No se pudo comprobar el juego:", error);
+    return;
+  }
 
-  window.location.href = "./mantenimiento.html";
+  const contenido = document.querySelector("main");
+  const pie = document.querySelector("footer");
+  contenido.hidden = true; // se esconde y no se borra, porque la vista sigue usando sus elementos
+  if (pie) pie.hidden = true;
+
+  const main = document.createElement("main");
+  main.classList.add("main-mantenimiento");
+  main.innerHTML = `
+    <section class="cuadro-mantenimiento">
+      <div>
+        <h1 data-es="Juego en mantenimiento" data-en="Game under maintenance"></h1>
+        <p data-es="Por favor, vuelve más tarde..." data-en="Please come back later..."></p>
+      </div>
+      <svg class="icono"><use href="./icons/spline.svg#icon-wrench"></use></svg>
+    </section>
+  `;
+  contenido.after(main);
+
+  aplicarIdioma(controlador.obtenerIdioma());
 }
 
-/* Inicializar todo lo común */
+// el main empieza con la clase "cargando" (invisible) para no enseñar el HTML a medias
+// cada vista llama a esta función cuando ya tiene puesto lo que toca mostrar
+export function mostrarPagina() {
+  document.querySelector("main").classList.remove("cargando");
+}
+
 export function iniciarComun() {
-  comprobarJuego();
   const dialogo = document.querySelector('dialog[aria-labelledby="titulo-lente"]');
 
   document.getElementById("btnEs")?.addEventListener("click", () => cambiarIdioma("es"));
@@ -81,7 +110,7 @@ export function iniciarComun() {
       if (!dialogo) return;
       const modo = controlador.obtenerModoLente();
       const opcion = dialogo.querySelector(`input[name="lente"][value="${modo}"]`);
-      if (opcion) opcion.checked = true;
+      if (opcion) opcion.checked = true; // marca el modo que ya está puesto
       dialogo.returnValue = "";
       dialogo.showModal();
     });
@@ -98,7 +127,7 @@ export function iniciarComun() {
   enlazarMenu();
 }
 
-/* Textos de los estados de la vida */
+// texto de cada estado de la vida; la clave es el codigo de la tabla estados
 export const TEXTOS_ESTADOS = {
   desarrollado: { es: "Has nacido en un país desarrollado.", en: "You were born in a developed country." },
   en_desarrollo: { es: "Has nacido en un país en desarrollo.", en: "You were born in a developing country." },
@@ -115,4 +144,32 @@ export const TEXTOS_ESTADOS = {
   regularizada: { es: "Tus papeles están en regla.", en: "Your documents are in order." },
   en_tramite: { es: "Tus papeles están en trámite.", en: "Your documents are being processed." },
   irregular: { es: "Estás en situación irregular.", en: "Your immigration status is irregular." },
+};
+
+/* Su función principal es para ser insertados en la base de datos, pero también pueden usarse para el registro */
+export const CODIGO_CATEGORIAS_EXTENDIDO = {
+  origen_cultural: { es: "Origen cultural: ", en: "Cultural origin: " },
+  idioma: { es: "Idioma: ", en: "Language: " },
+  religion: { es: "Religión: ", en: "Religion: " },
+  etnia: { es: "Etnia: ", en: "Ethnicity: " },
+  sexo_genero: { es: "Sexo: ", en: "Sex: " },
+  situacion_administrativa: { es: "Situación administrativa: ", en: "Administrative status: " },
+};
+
+export const CODIGO_ESTADOS_EXTENDIDO = {
+  desarrollado: { es: "Desarrollado", en: "Developed" },
+  en_desarrollo: { es: "En desarrollo", en: "Developing" },
+  tercer_mundo: { es: "Tercer mundo", en: "Third world" },
+  lo_domina: { es: "Domina", en: "Fluent" },
+  lo_esta_aprendiendo: { es: "Aprendiendo", en: "Learning" },
+  no_lo_domina: { es: "No domina", en: "Does not speak" },
+  mayoritaria: { es: "Mayoritaria", en: "Majority" },
+  minoritaria: { es: "Minoría", en: "Minority" },
+  sin_riesgo: { es: "Sin riesgo", en: "No risk" },
+  con_riesgo: { es: "Arriesgado", en: "Risky" },
+  sin_limitacion: { es: "Sin límites", en: "Limitless" },
+  con_limitacion: { es: "Limitad@", en: "Limited" },
+  regularizada: { es: "Regularizada", en: "All in order" },
+  en_tramite: { es: "En trámite", en: "Documents being processed" },
+  irregular: { es: "Irregular", en: "Irregular" },
 };

@@ -3,13 +3,11 @@
 
     class MPartida extends MConexion {
 
-        /* Obtener todas las categorías */
         public function obtenerCategorias(){
             $sql = "SELECT id, codigo FROM ".PREFIJO."categorias ORDER BY id";
             return $this->fetchTodo($sql);
         }
 
-        /* Obtener estados de una categoría */
         public function obtenerEstadosCategoria($idCategoria){
             $sql = "SELECT id, codigo
                     FROM ".PREFIJO."estados
@@ -17,7 +15,7 @@
             return $this->fetchTodo($sql, [$idCategoria]);
         }
 
-        /* Obtener un estado concreto (con su categoría) */
+        // devuelve un estado con el codigo de su categoría
         public function obtenerEstado($idEstado){
             $sql = "SELECT estados.id AS idEstado, estados.idCategoria,
                            categorias.codigo AS categoria, estados.codigo
@@ -27,7 +25,7 @@
             return $this->fetchUno($sql, [$idEstado]);
         }
 
-        /* Contar textos sin traducir */
+        // cuenta las etapas, preguntas y respuestas que no tienen texto en inglés
         public function contarSinTraducir(){
             $sql = "SELECT
                         (SELECT COUNT(*) FROM ".PREFIJO."etapas WHERE texto_en IS NULL)
@@ -36,10 +34,9 @@
                          WHERE texto_es IS NOT NULL AND texto_en IS NULL)
                     AS total";
             $fila = $this->fetchUno($sql);
-            return $fila['total'] ?? null;
+            return $fila['total'] ?? null; // null si ha fallado la consulta
         }
 
-        /* Obtener todas las etapas ordenadas */
         public function obtenerEtapas(){
             $sql = "SELECT id, posicion, texto_es, texto_en
                     FROM ".PREFIJO."etapas
@@ -47,7 +44,6 @@
             return $this->fetchTodo($sql);
         }
 
-        /* Obtener preguntas de una etapa */
         public function obtenerPreguntas($idEtapa){
             $sql = "SELECT id, posicion, texto_es, texto_en
                     FROM ".PREFIJO."preguntas
@@ -56,7 +52,7 @@
             return $this->fetchTodo($sql, [$idEtapa]);
         }
 
-        /* Obtener respuestas de una pregunta */
+        // las respuestas sin texto no salen; con LEFT JOIN salen también las que no tienen barrera
         public function obtenerRespuestas($idPregunta){
             $sql = "SELECT respuestas.numRespuesta, respuestas.texto_es, respuestas.texto_en, barreras.codigo AS barrera
                     FROM ".PREFIJO."respuestas AS respuestas
@@ -66,7 +62,6 @@
             return $this->fetchTodo($sql, [$idPregunta]);
         }
 
-        /* Obtener requerimientos de una respuesta */
         public function obtenerRequerimientos($idPregunta, $numRespuesta){
             $sql = "SELECT requerimientos.idEstado, estados.idCategoria
                     FROM ".PREFIJO."requerimientos AS requerimientos
@@ -75,7 +70,7 @@
             return $this->fetchTodo($sql, [$idPregunta, $numRespuesta]);
         }
 
-        /* Obtener todas las preguntas agrupadas por etapa */
+        // devuelve las etapas, cada una con sus preguntas y cada pregunta con sus respuestas
         public function obtenerTodasLasPreguntas(){
             $etapas = $this->obtenerEtapas();
             $resultado = [];
@@ -92,6 +87,28 @@
             }
 
             return $resultado;
+        }
+
+        public function obtenerPartidas(){
+            $sql = "SELECT id, nombre, preguntasB, respuestasB, vida_es, vida_en, camino_es, camino_en
+                    FROM ".PREFIJO."partidas
+                    ORDER BY id DESC";
+            return $this->fetchTodo($sql);
+        }
+
+        // vida y camino llegan ya como texto desde VResultados.js ("Etiqueta: valor; Etiqueta: valor")
+        public function insertarPartida($partida){
+            $sql = "INSERT INTO ".PREFIJO."partidas (nombre, preguntasB, respuestasB, vida_es, vida_en, camino_es, camino_en)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)";
+            return $this->ejecutar($sql, [
+                $partida['nombre'],
+                $partida['preguntasB'],
+                $partida['respuestasB'],
+                $partida['vida_es'],
+                $partida['vida_en'] ?? null,
+                $partida['camino_es'],
+                $partida['camino_en'] ?? null
+            ]);
         }
     }
 ?>

@@ -12,9 +12,7 @@
         $datosPost = json_decode(file_get_contents('php://input'), true);
     }
 
-    // PROTECCIÓN DE LA ADMINISTRACIÓN: sin sesión iniciada solo se deja usar CSesion (para poder entrar).
-    // CSesion->iniciarSesion guarda 'idUsuario' en $_SESSION cuando el usuario y la contraseña son correctos.
-    // Se responde con el código 401 (no autorizado) y peticion.js, al verlo, manda al usuario a la pantalla de login.
+    // sin sesión iniciada solo se puede usar CSesion; peticion.js, al recibir el 401, lleva al inicio de sesión
     if ($controlador !== 'CSesion' && !isset($_SESSION['idUsuario'])) {
         http_response_code(401);
         echo json_encode(['ok' => false, 'mensaje' => 'Sesión no iniciada']);

@@ -19,20 +19,19 @@
                     <li>Saber más</li>
                 </a>
                 <li id="idioma-es">
-                    <button>Español</button>
+                    <button id="btnEs">Español</button>
                 </li>
                 <li id="idioma-en" class="boton-deshabilitado">
-                    <button>English</button>
+                    <button id="btnEn">English</button>
                 </li>
                 <li>
-                    <button class="btn-lente"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
+                    <button class="btn-lente" type="button" popovertarget="dlg-lente" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
                 </li>
             </ul>
         </nav>
     </header>
 
     <main>
-        
         <section id="seccion-camino">
             <h1>Partida terminada</h1>
             <div id="caja-hecha-para-meter-un-scroll">
@@ -42,24 +41,32 @@
                     <p>Pedir cita en la oficina municipal de escolarización para que me orienten</p>
                     <h3><i>"Quiero conocer a mis compañeros de clase"</i></h3>
                     <p>Pedir a la profesora una dinámica de presentación por grupos</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
-                    <h3><i>"..."</i></h3>
-                    <p>.........................................................................................................................................................................</p>
+                    <h3><i>"Quiero comer en el comedor del colegio"</i></h3>
+                    <p>Traer mi comida de casa en fiambrera</p>
+                    <h3><i>"Quiero abrir una cuenta bancaria"</i></h3>
+                    <p>Pedir a una asociación que me acompañe en el trámite</p>
+                    <h3><i>"Quiero empadronarme en mi municipio"</i></h3>
+                    <p>Acudir sin cita a la oficina municipal de atención a la ciudadanía</p>
+                    <h3><i>"Quiero encontrar trabajo"</i></h3>
+                    <p>Apuntarme a la bolsa de empleo del servicio público</p>
+                    <h3><i>"Quiero tener libre el día de mi festividad"</i></h3>
+                    <p>Intercambiar el turno con una compañera por mi cuenta</p>
+                    <h3><i>"Quiero celebrar mi festividad religiosa"</i></h3>
+                    <p>Celebrarla en casa con mi familia</p>
+                    <h3><i>"Quiero despedir a un familiar fallecido según mi rito"</i></h3>
+                    <p>Hacer una ceremonia privada con mi familia y mi comunidad</p>
+                    <h3><i>"Quiero entender mi diagnóstico y mi tratamiento"</i></h3>
+                    <p>Pedir un resumen escrito con explicación sencilla y pictogramas</p>
+                    <h3><i>"Quiero alquilar una vivienda"</i></h3>
+                    <p>Acudir a un programa de alquiler social con mediación</p>
+                    <h3><i>"Quiero inscribir a mi hijo recién nacido en el registro"</i></h3>
+                    <p>Pedir a servicios sociales que me acompañen en el trámite</p>
+                    <h3><i>"Quiero que alguien cuide de mis hijos mientras trabajo"</i></h3>
+                    <p>Organizar turnos de cuidado con otras familias de la escuela</p>
+                    <h3><i>"Quiero participar en las decisiones de mi barrio"</i></h3>
+                    <p>Dejar mi propuesta en el buzón de sugerencias del centro cívico</p>
+                    <h3><i>"Quiero hacer voluntariado"</i></h3>
+                    <p>Participar en una jornada abierta de limpieza del parque</p>
                 </div>
             </div>
         </section>
@@ -67,22 +74,22 @@
         <section id="seccion-numeros">
             <div id="cajita-circulos">
                 <div class="circulo circulo-claro">
-                    <p class="numerito">20</p>
+                    <p class="numerito" id="resp-disponibles">29</p>
                     <h3>Respuestas</h3>
                     <p>disponibles</p>
                 </div>
                 <div class="circulo circulo-oscuro">
-                    <p class="numerito">64</p>
+                    <p class="numerito" id="resp-bloqueadas">31</p>
                     <h3>Respuestas</h3>
                     <p>Bloqueadas</p>
                 </div>
                 <div class="circulo circulo-claro">
-                    <p class="numerito">1</p>
+                    <p class="numerito" id="preg-inclusion">1</p>
                     <h3>Preguntas</h3>
                     <p>inclusión total</p>
                 </div>
                 <div class="circulo circulo-oscuro">
-                    <p class="numerito">20</p>
+                    <p class="numerito" id="preg-limitacion">14</p>
                     <h3>Preguntas</h3>
                     <p>con limitación</p>
                 </div>
@@ -95,5 +102,25 @@
         </section>
 
     </main>
+
+    <dialog id="dlg-lente" class="dlg-lente" aria-labelledby="titulo-lente" popover>
+            <form>
+                <h2 id="titulo-lente">Elige un modo de color</h2>
+                <label>
+                    <input type="radio" name="lente" value="original"> Original</label>
+                <label>
+                    <input type="radio" name="lente" value="protanopia"> Protanopia
+                </label>
+                <label>
+                    <input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label>
+                <label>
+                    <input type="radio" name="lente" value="tritanopia"> Tritanopia
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-lente">Cancelar</button>
+                    <button type="button" popovertarget="dlg-lente">Aplicar</button>
+                </div>
+            </form>
+        </dialog>
 </body>
 </html>

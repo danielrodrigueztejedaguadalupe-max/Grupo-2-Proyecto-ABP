@@ -1,7 +1,61 @@
-// funciones que comparten las vistas: avisos, confirmaciones, traducción, botón volver, arrastrar y renumerar
-import { Controlador } from "../controlador.js"; // importa la clase Controlador para poder pedir la traducción
+// funciones que comparten las vistas: avisos, confirmaciones, traducción, botón volver, arrastrar, renumerar, menú y administradores
+import { Controlador } from "../controlador.js"; // importa la clase Controlador para poder pedir la traducción, la sesión y los administradores
 
-const controlador = new Controlador(); // objeto Controlador, sirve para llamar a la API de traducción
+const controlador = new Controlador(); // objeto Controlador, sirve para llamar a la API de traducción y pedir la sesión y los administradores
+
+// prepara el menú, igual en todas las páginas: la pestaña "Administradores" está oculta en el HTML y solo se enseña al superadministrador
+export async function iniciarComun() {
+  let superadmin = false;
+  try {
+    superadmin = await controlador.esSuperadministrador();
+  } catch (error) { // si falla se trata como administrador normal
+    console.error("No se pudo comprobar el tipo de usuario:", error);
+  }
+
+  // las páginas de administradores llevan data-solo-superadmin en el body; quien no lo sea vuelve a inicio
+  if (!superadmin && "soloSuperadmin" in document.body.dataset) {
+    window.location.replace("./inicio.html"); // con replace el botón "atrás" no vuelve a esta página
+    return;
+  }
+
+  const pestana = document.getElementById("pestana-administradores");
+  if (superadmin) pestana.hidden = false;
+  else pestana.remove();
+}
+
+// vuelve al listado de administradores
+export function volverAlListado() {
+  window.location.href = "./listar_administradores.html";
+}
+
+// carga el administrador cuyo id llega en la URL (?idAdministrador=3), para modificarlo o borrarlo
+// titulo (título del aviso si no existe); devuelve { administrador, numero, esUnoMismo } o null si no existe
+export async function cargarAdministradorDeLaURL(titulo) {
+  const id = Number(new URLSearchParams(window.location.search).get("idAdministrador"));
+  const administradores = await controlador.obtenerAdministradores();
+  const posicion = administradores.findIndex((administrador) => administrador.id === id);
+  if (posicion === -1) { // no hay ninguno con ese id
+    await mostrarAviso(titulo, "Ese administrador no existe.");
+    volverAlListado();
+    return null;
+  }
+  return {
+    administrador: administradores[posicion],
+    numero: posicion + 1, // el mismo número que tiene en el listado
+    esUnoMismo: id === await controlador.idUsuarioSesion(), // true si es el usuario que ha entrado
+  };
+}
+
+// comprueba la contraseña de un administrador; devuelve el mensaje del error o "" si es válida
+// PHP vuelve a comprobar lo mismo en CUsuario, si se cambia algo aquí hay que cambiarlo también allí
+export function validarPassword(password) {
+  if (password.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
+  if (!/[a-z]/.test(password)) return "La contraseña debe tener al menos una letra minúscula.";
+  if (!/[A-Z]/.test(password)) return "La contraseña debe tener al menos una letra mayúscula.";
+  if (!/[0-9]/.test(password)) return "La contraseña debe tener al menos un número.";
+  if (!/^[a-zA-Z0-9.,_!@#$%&*?-]+$/.test(password)) return "La contraseña solo puede tener letras sin tilde ni ñ, números y estos símbolos: . , _ - ! @ # $ % & * ?"; // ^ y $ obligan a que todos los caracteres sean de la lista
+  return "";
+}
 
 // muestra un aviso con un diálogo (en lugar de alert) y espera a que el usuario pulse "Aceptar"
 // titulo (el encabezado del diálogo), mensaje (el texto que se muestra)
@@ -79,14 +133,11 @@ const ZONA_SCROLL = 80; // píxeles desde el borde donde empieza a hacer scroll 
 const VELOCIDAD_SCROLL = 6; // píxeles que se mueve la lista en cada fotograma
 
 // permite reordenar con el ratón los elementos de un contenedor (arrastrar y soltar), con scroll automático en los bordes
-// contenedor (la lista con scroll), selector (los elementos que se arrastran, ej ".etapa"), alTerminar (función que se ejecuta al soltar, recibe el elemento arrastrado)
-export function activarArrastre(contenedor, selector, alTerminar) {
+// contenedor (la lista con scroll), selector (los elementos que se arrastran, ej ".etapa"), alTerminar (función que se ejecuta al soltar, recibe el elemento arrastrado), agarre (la parte por la que se coge; si no se pasa, vale todo el elemento)
+export function activarArrastre(contenedor, selector, alTerminar, agarre = selector) {
   let arrastrado = null; // elemento que se está arrastrando ahora (null = ninguno)
   let velocidadScroll = 0; // velocidad actual: negativa sube, positiva baja, 0 parado
   let scrollActivo = false; // indica si el bucle de scroll ya está funcionando (evita lanzarlo dos veces)
-
-  const imagenVacia = document.createElement("img"); // imagen que sustituye al "fantasma" del navegador al arrastrar
-  imagenVacia.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"; // GIF transparente de 1x1 píxel, escrito directamente como texto
 
   // hace scroll continuo mientras velocidadScroll no sea 0
   function bucleScroll() {
@@ -115,25 +166,25 @@ export function activarArrastre(contenedor, selector, alTerminar) {
     }
   }
 
-  // dragstart: se dispara una vez, al empezar a arrastrar
-  contenedor.addEventListener("dragstart", (evento) => {
-    arrastrado = evento.target.closest?.(selector); // busca el elemento que contiene lo arrastrado (?. evita error si no existe closest)
-    if (!arrastrado) return; // si no es uno de los elementos, no hace nada
+  // mousedown: al pulsar el ratón se coge el elemento
+  contenedor.addEventListener("mousedown", (evento) => {
+    if (evento.button !== 0 || evento.target.closest("input, button, select, label")) return; // solo con el botón izquierdo, y sin molestar a los campos y botones
+    const parte = evento.target.closest(agarre);
+    if (!parte) return; // si no se ha pulsado en la parte que se agarra, no hace nada
 
-    evento.dataTransfer.setDragImage(imagenVacia, 0, 0); // sustituye el "fantasma" del navegador por la imagen transparente
-    evento.dataTransfer.setData("text/plain", ""); // mete un dato vacío porque Firefox lo exige para dejar arrastrar
-    evento.dataTransfer.effectAllowed = "move"; // indica que arrastrar es "mover" (cambia el icono del cursor)
+    evento.preventDefault(); // evita que se seleccione el texto al mover el ratón
+    arrastrado = parte.closest(selector);
     arrastrado.classList.add("arrastrando"); // añade la clase CSS que cambia el color del elemento
+    document.body.classList.add("agarrando"); // pone la mano cerrada en toda la página
   });
 
-  // dragover: se dispara muchas veces mientras arrastras por encima de la lista
-  contenedor.addEventListener("dragover", (evento) => {
-    evento.preventDefault(); // cancela el comportamiento por defecto; sin esto el navegador no permite soltar
+  // mousemove: va en document para seguir el ratón aunque se salga de la lista
+  document.addEventListener("mousemove", (evento) => {
     if (!arrastrado) return; // si no hay nada arrastrándose, sale
 
     actualizarScroll(evento.clientY); // comprueba si hay que hacer scroll según la altura del cursor
 
-    const destino = evento.target.closest(selector); // elemento sobre el que está el cursor ahora mismo (también si está sobre algo de su interior)
+    const destino = evento.target.closest?.(selector); // elemento sobre el que está el cursor (?. evita error si el ratón se sale de la ventana)
     if (!destino || destino === arrastrado) return; // si no hay elemento debajo o es el mismo que arrastro, sale
 
     const mitad = destino.getBoundingClientRect().top + destino.offsetHeight / 2; // calcula la altura del punto medio del elemento destino
@@ -144,17 +195,13 @@ export function activarArrastre(contenedor, selector, alTerminar) {
     }
   });
 
-  // dragleave: se dispara cuando el cursor sale de un elemento
-  contenedor.addEventListener("dragleave", (evento) => {
-    if (!contenedor.contains(evento.relatedTarget)) velocidadScroll = 0; // relatedTarget = lo que hay ahora bajo el cursor; si ya no es la lista, para el scroll
-  });
-
-  // dragend: se dispara al soltar (o cancelar) el arrastre
-  contenedor.addEventListener("dragend", () => {
+  // mouseup: al soltar el ratón termina el arrastre
+  document.addEventListener("mouseup", () => {
     velocidadScroll = 0; // para el scroll automático
     if (!arrastrado) return; // si no había elemento arrastrado, sale
 
     arrastrado.classList.remove("arrastrando"); // quita la clase del color de arrastre
+    document.body.classList.remove("agarrando");
     const elemento = arrastrado; // guarda el elemento antes de borrar la referencia
     arrastrado = null; // vuelve a "nada arrastrándose"
     alTerminar(elemento); // avisa a la vista de que ha terminado (renumerar, etc.)
@@ -183,7 +230,10 @@ async function traducirCampo(boton) {
     bloque.querySelector(".texto-en").value = await controlador.traducirAlIngles(texto); // espera la traducción y la pone en el input en inglés
   } catch (error) { // si la API falla, avisa al usuario
     console.error("No se pudo traducir:", error);
-    await mostrarAviso("No se pudo traducir", "No se ha podido traducir el texto. Inténtalo más tarde."); // diálogo en lugar de alert
+    if (error.cupoAgotado) // la API se ha quedado sin caracteres: el input en inglés no se toca
+      await mostrarAviso("Límite de traducción alcanzado", "Se ha agotado el límite diario de la API de traducción. Escribe el texto en inglés a mano o inténtalo más tarde."); // diálogo en lugar de alert
+    else
+      await mostrarAviso("No se pudo traducir", "No se ha podido traducir el texto. Inténtalo más tarde."); // diálogo en lugar de alert
   } finally {
     boton.disabled = false; // pase lo que pase, vuelve a activar el botón
   }

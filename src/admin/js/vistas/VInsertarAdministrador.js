@@ -1,38 +1,57 @@
+// Vista de insertar_administrador.html
 import { Controlador } from "../controlador.js";
-import { mostrarAviso } from "./VComun.js";
+import { iniciarComun, mostrarAviso, volverAlListado, validarPassword } from "./VComun.js";
 
 const controlador = new Controlador();
-const numero = document.querySelector(".numero-administrador");
-const usuario = document.getElementById("usuario");
-const password = document.getElementById("password");
-const tipo = document.getElementById("tipo");
-const boton = document.getElementById("boton-confirmar");
+const formulario = document.getElementById("form-insertar-administrador");
+const numero = formulario.querySelector(".numero-administrador");
+const inputUsuario = document.getElementById("usuario-nuevo");
+const inputPassword = document.getElementById("password-nuevo");
+const selectTipo = document.getElementById("tipo-nuevo"); // "a" admin o "s" superadmin
+const botonConfirmar = formulario.querySelector(".boton-confirmar");
 
-async function cargarNumero() {
-    try {
-        const usuarios = await controlador.obtenerUsuarios();
-        numero.textContent = usuarios.length + 1;
-    } catch (error) {
-        console.error("No se pudieron cargar los administradores:", error);
-        await mostrarAviso("No se pudieron cargar los administradores", error.message);
-    }
+// pone el número que tendrá en el listado: los que ya hay + 1
+async function ponerNumero() {
+  try {
+    const administradores = await controlador.obtenerAdministradores();
+    numero.textContent = administradores.length + 1;
+  } catch (error) {
+    console.error("No se pudo contar los administradores:", error);
+  }
 }
 
-boton.addEventListener("click", async () => {
-    boton.disabled = true;
-    try {
-        const respuesta = await controlador.crearUsuario({
-            usuario: usuario.value,
-            password: password.value,
-            tipo: tipo.value
-        });
-        if (!respuesta.ok) throw new Error(respuesta.mensaje);
-        window.location.href = "./listar_administradores.html";
-    } catch (error) {
-        console.error("No se pudo crear el administrador:", error);
-        await mostrarAviso("No se pudo crear el administrador", error.message);
-        boton.disabled = false;
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault(); // evita que el formulario recargue la página
+
+  const usuario = inputUsuario.value.trim();
+  const password = inputPassword.value;
+  if (!usuario || !password) {
+    await mostrarAviso("Faltan datos", "Escribe el usuario y la contraseña.");
+    return;
+  }
+
+  const errorPassword = validarPassword(password);
+  if (errorPassword) {
+    await mostrarAviso("Contraseña no válida", errorPassword);
+    return;
+  }
+
+  botonConfirmar.disabled = true; // que no se pulse dos veces
+  try {
+    const respuesta = await controlador.insertarAdministrador(usuario, password, selectTipo.value);
+    if (respuesta.ok) {
+      volverAlListado();
+      return;
     }
+    await mostrarAviso("No se ha podido insertar", respuesta.mensaje);
+  } catch (error) {
+    console.error("No se pudo insertar el administrador:", error);
+    await mostrarAviso("No se ha podido insertar", "Inténtalo más tarde.");
+  } finally {
+    botonConfirmar.disabled = false;
+  }
 });
 
-cargarNumero();
+iniciarComun();
+ponerNumero();
+inputUsuario.focus();

@@ -16,10 +16,13 @@
                         <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
                     </li>
                     <li class="activo">
-                        <a href="./modificar_etapa.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
+                        <a href="./listado_etapas.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
                     </li>
                     <li>
                         <a href="./info.html"><button id="boton-info">Info</button></a>
+                    </li>
+                    <li id="pestana-administradores">
+                        <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
                     </li>
                     <li>
                         <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
@@ -29,98 +32,172 @@
         </header>
         <main>
             <div id="cabecera-modificar-etapa">
-                <button id="boton-volver" type="button">
-                    <a href="./listar_etapas.html">← Volver</a>
-                </button>
+                <button id="boton-volver" popovertarget="dialogo-volver" type="button">← Volver</button>
                 <h1>MODIFICAR ETAPA</h1>
             </div>
 
             <section id="section-modificar-etapa">
                 <div id="titulo-etapa">
-                    <p class="nombre-etapa">Etapa 2</p>
-                    <p class="descripcion-etapa">JUVENTUD / TRÁMITES</p>
+                    <p class="nombre-etapa">Etapa 1</p>
+                    <p class="descripcion-etapa">Infancia / Educación</p>
                 </div>
 
                 <div id="contenedor-preguntas">
-
                     <div class="pregunta">
                         <div class="fila-pregunta">
                             <p class="nombre-pregunta">Pregunta 1</p>
-                            <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                            <div class="campo-traducible">
+                                <span>ES</span>
+                                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero matricularme en el colegio"/>
+                                <span>EN</span>
+                                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="I want to enrol in school"/>
+                            </div>
+                            <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                            <button class="boton-eliminar" popovertarget="dialogo-eliminar-pregunta" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
                             <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open"></use></svg></button>
                         </div>
-
                         <div class="lista-respuestas">
-
                             <div class="respuesta">
                                 <div class="fila-respuesta">
                                     <p class="nombre-respuesta">Respuesta 1</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 2</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 3</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 4</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
+                                    <div class="campo-traducible">
+                                        <span>ES</span>
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Presentar la documentación completa en secretaría"/>
+                                        <span>EN</span>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Submit all the required documents to the school office"/>
+                                    </div>
+                                    <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                                    <select class="select-categoria" aria-label="Barrera">
+                                        <option value="">Sin barrera</option>
+                                        <option value="1" selected>administrativas</option>
+                                        <option value="2">etnocentrismo</option>
+                                        <option value="3">estereotipos</option>
+                                        <option value="4">idioma</option>
+                                        <option value="5">normativa_no_inclusiva</option>
+                                        <option value="6">desconocimiento</option>
+                                        <option value="7">racismo</option>
+                                        <option value="8">xenofobia</option>
+                                        <option value="9">machismo_cultural</option>
+                                        <option value="10">exclusion_educativa_laboral</option>
                                     </select>
                                     <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
                                     <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
                                 </div>
-
                                 <div class="filtros-respuesta">
                                     <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Origen:</span>
-                                        <label><input type="checkbox" name="origen" value="desarrollado"/> Desarrollado</label>
-                                        <label><input type="checkbox" name="origen" value="en-desarrollo"/> En desarrollo</label>
-                                        <label><input type="checkbox" name="origen" value="tercer-mundo"/> Tercer mundo</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Religión:</span>
-                                        <label><input type="checkbox" name="religion" value="mayoritaria"/> Mayoritaria</label>
-                                        <label><input type="checkbox" name="religion" value="minoritaria"/> Minoritaria</label>
+                                        <span class="etiqueta-filtro">Origen_cultural:</span>
+                                        <label><input type="checkbox" name="origen_cultural" value="1"/> Desarrollado</label>
+                                        <label><input type="checkbox" name="origen_cultural" value="2"/> En_desarrollo</label>
+                                        <label><input type="checkbox" name="origen_cultural" value="3"/> Tercer_mundo</label>
                                     </div>
                                     <div class="grupo-filtros">
                                         <span class="etiqueta-filtro">Idioma:</span>
-                                        <label><input type="checkbox" name="idioma" value="domina"/> Domina</label>
-                                        <label><input type="checkbox" name="idioma" value="aprendiendo"/> Aprendiendo</label>
-                                        <label><input type="checkbox" name="idioma" value="no-domina"/> No domina</label>
+                                        <label><input type="checkbox" name="idioma" value="4"/> Lo_domina</label>
+                                        <label><input type="checkbox" name="idioma" value="5"/> Lo_esta_aprendiendo</label>
+                                        <label><input type="checkbox" name="idioma" value="6"/> No_lo_domina</label>
                                     </div>
                                     <div class="grupo-filtros">
-                                        <span class="mas-filtros">...</span>
+                                        <span class="etiqueta-filtro">Religion:</span>
+                                        <label><input type="checkbox" name="religion" value="7"/> Mayoritaria</label>
+                                        <label><input type="checkbox" name="religion" value="8"/> Minoritaria</label>
                                     </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Etnia:</span>
+                                        <label><input type="checkbox" name="etnia" value="9"/> Sin_riesgo</label>
+                                        <label><input type="checkbox" name="etnia" value="10"/> Con_riesgo</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Sexo_genero:</span>
+                                        <label><input type="checkbox" name="sexo_genero" value="11"/> Sin_limitacion</label>
+                                        <label><input type="checkbox" name="sexo_genero" value="12"/> Con_limitacion</label>
+                                    </div>
+                                    <div class="grupo-filtros">
+                                        <span class="etiqueta-filtro">Situacion_administrativa:</span>
+                                        <label><input type="checkbox" name="situacion_administrativa" value="13" checked/> Regularizada</label>
+                                        <label><input type="checkbox" name="situacion_administrativa" value="14"/> En_tramite</label>
+                                        <label><input type="checkbox" name="situacion_administrativa" value="15"/> Irregular</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 2</p>
+                                    <div class="campo-traducible">
+                                        <span>ES</span>
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Hablar directamente con la dirección del centro"/>
+                                        <span>EN</span>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Speak directly with the school management"/>
+                                    </div>
+                                    <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                                    <select class="select-categoria" aria-label="Barrera">
+                                        <option value="">Sin barrera</option>
+                                        <option value="1">administrativas</option>
+                                        <option value="2">etnocentrismo</option>
+                                        <option value="3">estereotipos</option>
+                                        <option value="4" selected>idioma</option>
+                                        <option value="5">normativa_no_inclusiva</option>
+                                        <option value="6">desconocimiento</option>
+                                        <option value="7">racismo</option>
+                                        <option value="8">xenofobia</option>
+                                        <option value="9">machismo_cultural</option>
+                                        <option value="10">exclusion_educativa_laboral</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 3</p>
+                                    <div class="campo-traducible">
+                                        <span>ES</span>
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Presentar los estudios previos de mi país para que los reconozcan"/>
+                                        <span>EN</span>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Submit my previous educational qualifications from my country for recognition"/>
+                                    </div>
+                                    <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                                    <select class="select-categoria" aria-label="Barrera">
+                                        <option value="">Sin barrera</option>
+                                        <option value="1" selected>administrativas</option>
+                                        <option value="2">etnocentrismo</option>
+                                        <option value="3">estereotipos</option>
+                                        <option value="4">idioma</option>
+                                        <option value="5">normativa_no_inclusiva</option>
+                                        <option value="6">desconocimiento</option>
+                                        <option value="7">racismo</option>
+                                        <option value="8">xenofobia</option>
+                                        <option value="9">machismo_cultural</option>
+                                        <option value="10">exclusion_educativa_laboral</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
+                                </div>
+                            </div>
+                            <div class="respuesta">
+                                <div class="fila-respuesta">
+                                    <p class="nombre-respuesta">Respuesta 4</p>
+                                    <div class="campo-traducible">
+                                        <span>ES</span>
+                                        <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Pedir cita en la oficina municipal de escolarización para que me orienten"/>
+                                        <span>EN</span>
+                                        <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Make an appointment at the municipal school enrolment office for guidance"/>
+                                    </div>
+                                    <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                                    <select class="select-categoria" aria-label="Barrera">
+                                        <option value="" selected>Sin barrera</option>
+                                        <option value="1">administrativas</option>
+                                        <option value="2">etnocentrismo</option>
+                                        <option value="3">estereotipos</option>
+                                        <option value="4">idioma</option>
+                                        <option value="5">normativa_no_inclusiva</option>
+                                        <option value="6">desconocimiento</option>
+                                        <option value="7">racismo</option>
+                                        <option value="8">xenofobia</option>
+                                        <option value="9">machismo_cultural</option>
+                                        <option value="10">exclusion_educativa_laboral</option>
+                                    </select>
+                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
+                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
                                 </div>
                             </div>
                         </div>
@@ -128,183 +205,91 @@
                     <div class="pregunta">
                         <div class="fila-pregunta">
                             <p class="nombre-pregunta">Pregunta 2</p>
-                            <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
-                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open"></use></svg></button>
-                        </div>
-
-                        <div class="lista-respuestas">
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 1</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
+                            <div class="campo-traducible">
+                                <span>ES</span>
+                                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero conocer a mis compañeros de clase"/>
+                                <span>EN</span>
+                                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="I want to get to know my classmates"/>
                             </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 2</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 3</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 4</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
-                                </div>
-
-                                <div class="filtros-respuesta">
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Origen:</span>
-                                        <label><input type="checkbox" name="origen" value="desarrollado"/> Desarrollado</label>
-                                        <label><input type="checkbox" name="origen" value="en-desarrollo"/> En desarrollo</label>
-                                        <label><input type="checkbox" name="origen" value="tercer-mundo"/> Tercer mundo</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Religión:</span>
-                                        <label><input type="checkbox" name="religion" value="mayoritaria"/> Mayoritaria</label>
-                                        <label><input type="checkbox" name="religion" value="minoritaria"/> Minoritaria</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Idioma:</span>
-                                        <label><input type="checkbox" name="idioma" value="domina"/> Domina</label>
-                                        <label><input type="checkbox" name="idioma" value="aprendiendo"/> Aprendiendo</label>
-                                        <label><input type="checkbox" name="idioma" value="no-domina"/> No domina</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="mas-filtros">...</span>
-                                    </div>
-                                </div>
-                            </div>
-
+                            <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                            <button class="boton-eliminar" popovertarget="dialogo-eliminar-pregunta" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close"></use></svg></button>
                         </div>
                     </div>
                     <div class="pregunta">
                         <div class="fila-pregunta">
                             <p class="nombre-pregunta">Pregunta 3</p>
-                            <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
-                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open"></use></svg></button>
-                        </div>
-
-                        <div class="lista-respuestas">
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 1</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
+                            <div class="campo-traducible">
+                                <span>ES</span>
+                                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Quiero comer en el comedor del colegio"/>
+                                <span>EN</span>
+                                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="I want to eat in the school cafeteria"/>
                             </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 2</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 3</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
-                                </div>
-                            </div>
-
-                            <div class="respuesta">
-                                <div class="fila-respuesta">
-                                    <p class="nombre-respuesta">Respuesta 4</p>
-                                    <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                                    <select class="select-categoria">
-                                        <option value="administrativas" selected>administrativas</option>
-                                    </select>
-                                    <button class="boton-limpiar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-broom"></use></svg></button>
-                                    <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
-                                </div>
-
-                                <div class="filtros-respuesta">
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Origen:</span>
-                                        <label><input type="checkbox" name="origen" value="desarrollado"/> Desarrollado</label>
-                                        <label><input type="checkbox" name="origen" value="en-desarrollo"/> En desarrollo</label>
-                                        <label><input type="checkbox" name="origen" value="tercer-mundo"/> Tercer mundo</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Religión:</span>
-                                        <label><input type="checkbox" name="religion" value="mayoritaria"/> Mayoritaria</label>
-                                        <label><input type="checkbox" name="religion" value="minoritaria"/> Minoritaria</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="etiqueta-filtro">Idioma:</span>
-                                        <label><input type="checkbox" name="idioma" value="domina"/> Domina</label>
-                                        <label><input type="checkbox" name="idioma" value="aprendiendo"/> Aprendiendo</label>
-                                        <label><input type="checkbox" name="idioma" value="no-domina"/> No domina</label>
-                                    </div>
-                                    <div class="grupo-filtros">
-                                        <span class="mas-filtros">...</span>
-                                    </div>
-                                </div>
-                            </div>
-
+                            <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                            <button class="boton-eliminar" popovertarget="dialogo-eliminar-pregunta" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                            <button class="boton-desplegar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close"></use></svg></button>
                         </div>
                     </div>
-                    <div class="pregunta">
-                        <div class="fila-pregunta">
-                            <p class="nombre-pregunta">Pregunta 4</p>
-                            <input type="text" value="Quiero abrir una cuenta bancaria"/>
-                            <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
-                            <button class="boton-desplegar desplegado" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-close"></use></svg></button>
-                        </div>
-                    </div>
-                    <button id="boton-anadir-pregunta" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button>
                 </div>
             </section>
         </main>
         <footer>
+            <div id="botones-pregunta">
+                <button id="boton-anadir-pregunta" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button>
+                <button id="boton-backlog" popovertarget="dialogo-backlog" type="button" title="Preguntas sin etapa (backlog)"><svg class="icono"><use href="../icons/spline.svg#icon-archive"></use></svg></button>
+            </div>
             <button id="boton-aplicar-cambios">Aplicar cambios</button>
         </footer>
+        <dialog id="dialogo-eliminar-pregunta" class="dlg-borrar-etapa" popover>
+            <h2>Eliminar pregunta</h2>
+            <p>Esta pregunta se eliminará por completo, con todas sus respuestas, cuando apliques los cambios. No pasará al backlog y no se podrá recuperar. ¿Quieres continuar?</p>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-eliminar-pregunta" id="boton-cancelar-eliminar">Cancelar</button>
+                <button type="button" popovertarget="dialogo-eliminar-pregunta" id="boton-confirmar-eliminar">Eliminar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-backlog" class="dlg-borrar-etapa" popover>
+            <h2>Backlog de preguntas</h2>
+            <p>Estas preguntas no pertenecen a ninguna etapa. Puedes recuperarlas en esta etapa o eliminarlas por completo.</p>
+            <div id="lista-backlog">
+                <div class="pregunta-backlog">
+                    <p class="texto-backlog">Quiero participar en las decisiones de mi barrio</p>
+                    <button class="boton-recuperar" popovertarget="dialogo-recuperar-pregunta" type="button" title="Recuperar en esta etapa"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button>
+                    <button class="boton-eliminar-backlog" popovertarget="dialogo-eliminar-backlog" type="button" title="Eliminar por completo"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                </div>
+                <div class="pregunta-backlog">
+                    <p class="texto-backlog">Quiero hacer voluntariado</p>
+                    <button class="boton-recuperar" popovertarget="dialogo-recuperar-pregunta" type="button" title="Recuperar en esta etapa"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button>
+                    <button class="boton-eliminar-backlog" popovertarget="dialogo-eliminar-backlog" type="button" title="Eliminar por completo"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                </div>
+            </div>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-backlog" id="boton-cerrar-backlog">Cerrar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-recuperar-pregunta" class="dlg-borrar-etapa" popover>
+            <h2>Recuperar pregunta</h2>
+            <p>La pregunta se añadirá al final de esta etapa, con todas sus respuestas, y dejará de estar en el backlog cuando apliques los cambios. ¿Quieres recuperarla?</p>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-recuperar-pregunta" id="boton-cancelar-recuperar">Cancelar</button>
+                <button type="button" popovertarget="dialogo-recuperar-pregunta" id="boton-confirmar-recuperar">Recuperar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-eliminar-backlog" class="dlg-borrar-etapa" popover>
+            <h2>Eliminar pregunta del backlog</h2>
+            <p>Esta pregunta se eliminará por completo, con todas sus respuestas, cuando apliques los cambios. No se podrá recuperar. ¿Quieres continuar?</p>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-eliminar-backlog" id="boton-cancelar-eliminar-backlog">Cancelar</button>
+                <button type="button" popovertarget="dialogo-eliminar-backlog" id="boton-confirmar-eliminar-backlog">Eliminar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-volver" class="dlg-lente" popover>
+            <h2>Salir sin aplicar</h2>
+            <p>Los cambios que no hayas aplicado no se conservarán. ¿Quieres volver igualmente?</p>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-volver" id="boton-cancelar-volver">Seguir editando</button>
+                <a href="./listado_etapas.html"><button type="button" id="boton-confirmar-volver">Salir sin guardar</button></a>
+            </div>
+        </dialog>
     </body>
 </html>

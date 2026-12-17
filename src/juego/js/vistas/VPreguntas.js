@@ -1,7 +1,7 @@
 import { Controlador } from "../controlador.js";
-import { iniciarComun, TEXTOS_ESTADOS } from "./VComun.js";
+import { iniciarComun, comprobarJuego, mostrarPagina, TEXTOS_ESTADOS } from "./VComun.js";
 
-/* Textos de barreras (motivos de bloqueo) */
+// motivo que se muestra al pasar por una respuesta bloqueada; la clave es el codigo de la tabla barreras
 const TEXTOS_BARRERAS = {
   administrativas: {
     es: "No puedes elegir esta opción porque tu situación administrativa te lo impide.",
@@ -45,7 +45,6 @@ const TEXTOS_BARRERAS = {
   },
 };
 
-/* Referencias del DOM y estado */
 const controlador = new Controlador();
 const contenedorRespuestas = document.getElementById("section-respuestas");
 const mensajeBloqueo = document.getElementById("mensaje-bloqueo");
@@ -56,18 +55,17 @@ const btnInfoPartida = document.getElementById("btn-info-partida");
 const dlgInfoPartida = document.getElementById("dlg-info-partida");
 const contenidoInfoPartida = document.getElementById("contenido-info-partida");
 
-let datos = null;
-let indiceActual = 0;
-let numElegida = null;
+let datos = null; // preguntas y contadores que manda PHP
+let indiceActual = 0; // pregunta que se está mostrando (empieza en 0)
+let numElegida = null; // respuesta marcada, null si todavía no hay ninguna
 
-/* Poner texto bilingüe en un elemento */
+// guarda los dos idiomas en el elemento y muestra el actual (si no hay inglés, usa el español)
 function ponerTexto(elemento, es, en) {
   elemento.dataset.es = es;
   elemento.dataset.en = en || es;
   elemento.textContent = elemento.dataset[document.documentElement.lang];
 }
 
-/* Mostrar/ocultar mensaje de bloqueo */
 function mostrarMensaje(es, en) {
   ponerTexto(mensajeBloqueo, es, en);
   cajaMensaje.classList.add("visible");
@@ -77,7 +75,6 @@ function ocultarMensaje() {
   cajaMensaje.classList.remove("visible");
 }
 
-/* Mostrar motivo de bloqueo de una respuesta */
 function mostrarMotivoBloqueo(respuesta) {
   const texto = TEXTOS_BARRERAS[respuesta.barrera] ?? {
     es: `No puedes elegir esta opción (${respuesta.barrera ?? "sin barrera"}).`,
@@ -86,7 +83,6 @@ function mostrarMotivoBloqueo(respuesta) {
   mostrarMensaje(texto.es, texto.en);
 }
 
-/* Seleccionar una respuesta */
 function seleccionar(div, numRespuesta) {
   numElegida = numRespuesta;
   contenedorRespuestas.querySelectorAll(".seleccionada").forEach((otra) => otra.classList.remove("seleccionada"));
@@ -95,7 +91,6 @@ function seleccionar(div, numRespuesta) {
   botonConfirmar.disabled = false;
 }
 
-/* Crear el div de una respuesta */
 function crearRespuesta(respuesta) {
   const div = document.createElement("div");
   const parrafo = document.createElement("p");
@@ -115,7 +110,6 @@ function crearRespuesta(respuesta) {
   return div;
 }
 
-/* Actualizar el título de la etapa */
 function actualizarTituloEtapa(etapa) {
   ponerTexto(
     document.getElementById("titulo-etapa"),
@@ -124,7 +118,19 @@ function actualizarTituloEtapa(etapa) {
   );
 }
 
-/* Mostrar la pregunta actual */
+// hace que un elemento aparezca subiendo un poco; animate() se repite cada vez que se llama, aunque el elemento sea el mismo
+function animarSubida(elemento) {
+  elemento.animate(
+    [
+      { opacity: 0, transform: "translateY(30px)" }, // empieza invisible y 30px más abajo
+      { opacity: 1, transform: "translateY(0)" },
+    ],
+    { duration: 400, easing: "ease-out" } // milisegundos
+  );
+}
+
+// pinta la pregunta actual con sus respuestas
+// conservarSeleccion (true al cambiar de idioma, para no perder la respuesta marcada)
 function mostrarPregunta(conservarSeleccion = false) {
   const pregunta = datos.preguntas[indiceActual];
   const seleccionPrevia = conservarSeleccion ? numElegida : null;
@@ -139,6 +145,12 @@ function mostrarPregunta(conservarSeleccion = false) {
   );
 
   contenedorRespuestas.replaceChildren(...pregunta.respuestas.map(crearRespuesta));
+
+  if (!conservarSeleccion) { // al cambiar de idioma la pregunta es la misma, no se anima
+    animarSubida(document.getElementById("texto-pregunta"));
+    animarSubida(contenedorRespuestas);
+  }
+
   ocultarMensaje();
 
   botonConfirmar.disabled = true;
@@ -147,8 +159,8 @@ function mostrarPregunta(conservarSeleccion = false) {
   if (indiceActual === datos.totalPreguntas - 1) ponerTexto(botonConfirmar, "TERMINAR", "FINISH");
   else ponerTexto(botonConfirmar, "CONFIRMAR", "CONFIRM");
 
-  if (seleccionPrevia !== null) {
-    const div = [...contenedorRespuestas.children].find(
+  if (seleccionPrevia !== null) { // las respuestas se han pintado de nuevo, hay que volver a marcar la que estaba
+    const div = [...contenedorRespuestas.children].find( // children no es un array, con [...] se convierte para poder usar find
       (el, i) => pregunta.respuestas[i]?.numRespuesta === seleccionPrevia
     );
     if (div) {
@@ -161,7 +173,7 @@ function mostrarPregunta(conservarSeleccion = false) {
   document.getElementById("barra-relleno").style.width = `${((indiceActual + 1) / datos.totalPreguntas) * 100}%`;
 }
 
-/* Mostrar fin de partida */
+// guarda los contadores de la partida y pasa a resultados
 function mostrarFinPartida() {
   contenedorRespuestas.replaceChildren();
   ocultarMensaje();
@@ -180,7 +192,7 @@ function mostrarFinPartida() {
 
 
 
-/* Construir el contenido del diálogo de info de partida */
+// rellena el diálogo con el nombre, las preguntas respondidas y la vida
 function construirInfoPartida() {
   const partida = controlador.obtenerPartida();
   if (!partida) return;
@@ -204,7 +216,7 @@ function construirInfoPartida() {
     [textos.total, datos ? String(datos.totalPreguntas) : "—"]
   ];
 
-  const fragmento = document.createDocumentFragment();
+  const fragmento = document.createDocumentFragment(); // se monta todo aquí y se añade a la página de una vez
 
   for (const [etiqueta, valor] of filas) {
     const p = document.createElement("p");
@@ -238,7 +250,6 @@ function construirInfoPartida() {
   contenidoInfoPartida.replaceChildren(fragmento);
 }
 
-/* Cargar preguntas al iniciar */
 async function cargarPreguntas() {
   try {
     datos = await controlador.obtenerProgreso();
@@ -248,7 +259,7 @@ async function cargarPreguntas() {
       return;
     }
 
-    indiceActual = controlador.obtenerPartida().indice;
+    indiceActual = controlador.obtenerPartida().indice; // si se recarga la página sigue por donde iba
 
     if (indiceActual < datos.totalPreguntas) mostrarPregunta();
     else mostrarFinPartida();
@@ -258,7 +269,6 @@ async function cargarPreguntas() {
   }
 }
 
-/* Listeners */
 botonConfirmar.addEventListener("click", () => {
   if (numElegida === null) return;
 
@@ -290,10 +300,11 @@ document.addEventListener("idioma-cambiado", () => {
   if (!datos) return;
   if (indiceActual < datos.totalPreguntas) mostrarPregunta(true);
   else mostrarFinPartida();
-  if (dlgInfoPartida?.open) construirInfoPartida();
+  if (dlgInfoPartida?.open) construirInfoPartida(); // si el diálogo está abierto también se traduce
 });
 
-/* Inicialización */
 iniciarComun();
 ocultarMensaje();
-cargarPreguntas();
+await comprobarJuego();
+await cargarPreguntas();
+mostrarPagina();

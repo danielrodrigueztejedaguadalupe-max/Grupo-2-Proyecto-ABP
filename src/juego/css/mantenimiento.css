@@ -1,31 +1,31 @@
-nav li, nav button, main {
-    text-transform: uppercase;
-}
-
 main {
-    padding: 35px 55px;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-xxl);
 }
 
 #section-mantenimiento {
     display: flex;
-    justify-content: space-between;
-    padding: 40px 50px 35px 32px;
-    border-radius: 22px;
-    background-color: var(--rojo-oscuro);
-    color: var(--beige-oscuro);
-}
-
-#section-mantenimiento h1 {
-    color: var(--beige-oscuro);
-    font-size: 3rem;
+    flex-direction: column;
+    gap: var(--espacio-l);
 }
 
 #section-mantenimiento p {
-    font-size: 1.4rem;
-    font-style: italic;
+    color: var(--gris-oscuro);
+    font-size: var(--texto-l);
 }
 
-#section-mantenimiento svg {
-    width: 185px;
-    height: 185px;
+#section-dado img {
+    display: block;
+    width: 280px;
+}
+
+/* responsive teléfono: el dado debajo del texto */
+@media (max-width: 600px) {
+    main {
+        flex-direction: column;
+        justify-content: center;
+    }
 }

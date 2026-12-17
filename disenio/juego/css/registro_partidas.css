@@ -1,151 +1,128 @@
-html {
-    overflow: hidden;
-}
-
 body {
     height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
 }
 
 main {
     flex: 1;
+    min-height: 0; /* permite que se haga más pequeño que su contenido, sin esto la lista no tendría scroll */
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-l);
+    padding: var(--espacio-xl) 0;
+}
+
+#section-listar-partidas {
+    flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    padding: 50px 80px;
-    box-sizing: border-box;
+    gap: var(--espacio-l);
+    padding-right: var(--espacio-l);
+    overflow-y: auto;
 }
 
-main h1 {
-    flex-shrink: 0;
+#section-listar-partidas::-webkit-scrollbar { /* estas tres reglas son la barra de scroll: ancho, fondo y la parte que se mueve */
+    width: 12px;
 }
 
-h2 {
-    color: var(--marron-claro);
-    font-size: 3.2rem;
-    text-decoration: underline var(--beige-oscuro);
+#section-listar-partidas::-webkit-scrollbar-track {
+    border-radius: var(--radio-l);
+    background-color: var(--beige-oscuro);
+}
+
+#section-listar-partidas::-webkit-scrollbar-thumb {
+    border-radius: var(--radio-l);
+    background-color: var(--rojo-oscuro);
 }
 
 .tarjeta-partida {
     flex-shrink: 0;
-    margin: 20px 0;
-    background-color: var(--beige-claro);
     display: grid;
-    gap: 20px 0;
-    padding: 30px;
-    border-radius: 15px;
-    grid-template-columns: 65% 35%;
-    grid-template-rows: 200px auto;
-}
-
-.cajita-camino {
-    grid-column: 1 / -1;
-}
-
-.desplegable-camino {
-    color: var(--marron-claro);
-    font-weight: bold;
-    margin: 0 0 10px 0;
+    grid-template-columns: 1fr 480px;
+    gap: var(--espacio-l);
+    padding: var(--espacio-l);
+    border-radius: var(--radio-m);
+    background-color: var(--beige-claro);
 }
 
 .caja-nombre-estados {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: var(--espacio-m);
 }
 
-.desplegable-camino p {
-    display: inline-block;
-}
-
-.cuadro-camino {
-    background-color: var(--marron-claro);
-    border-radius: 6px;
-    padding: 10px;
-    border: none;
-    color: var(--blanco);
-    font-size: 1.2rem;
-}
-
-.cuadro-camino p {
-    line-height: 2rem;
+.caja-nombre-estados h2 {
+    color: var(--marron-claro);
+    font-size: var(--titulo-m);
+    text-decoration: underline var(--beige-oscuro);
 }
 
 .cajita-estados {
     display: grid;
-    grid-template-columns: 50% 50%;
-    grid-template-rows: 1fr 1fr 1fr;
-    justify-content: space-between;
-    height: 50%;
+    grid-template-columns: auto auto;
+    gap: var(--espacio-s) var(--espacio-m);
     color: var(--rojo-oscuro);
-}
-
-.cajita-estados p {
-    display: inline-block;
-    align-self: center;
-    line-height: 0;
-    margin: 0;
-    padding: 0;
-    text-align: left;
-    font-size: 1.2rem;
 }
 
 .div-4-cajitas {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    font-weight: bold;
+    gap: var(--espacio-m);
 }
 
-.cajita-beige-oscuro{
-    background-color: var(--beige-oscuro);
-    color: var(--marron-claro);
-}
-
-.cajita-marron-claro{
-    background-color: var(--marron-claro);
-    color: var(--beige-claro);
-}
-
-.cajita-marron-claro, .cajita-beige-oscuro {
+.cajita-beige-oscuro, .cajita-marron-claro {
     display: grid;
-    grid-template-columns: auto 50%;
-    padding: 10px 20px;
-    border-radius: 15px;
+    grid-template-columns: 56px 1fr;
+    align-items: center;
+    gap: var(--espacio-s);
+    padding: var(--espacio-m);
+    border-radius: var(--radio-m);
+}
+
+.cajita-beige-oscuro {
+    background-color: var(--beige-oscuro);
+    color: var(--marron-oscuro);
+}
+
+.cajita-marron-claro {
+    background-color: var(--marron-claro);
+    color: var(--blanco);
 }
 
 .cajita-numerito-grande {
-    font-size: 3rem;
+    font-size: var(--titulo-m);
+    font-weight: bold;
 }
 
-.cajita-texto-estadistica, .cajita-numerito-grande {
-    align-content: center;
+.cajita-texto-estadistica h3 {
+    font-size: var(--texto-m);
 }
 
-#section-listar-partidas {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
+.cajita-texto-estadistica p {
+    font-size: var(--texto-s);
+}
+
+.cajita-camino {
+    grid-column: 1 / -1; /* ocupa todas las columnas, de la primera a la última */
+}
+
+.desplegable-camino button {
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding-right: 40px;
-    box-sizing: border-box;
+    align-items: center;
+    gap: var(--espacio-s);
+    color: var(--marron-oscuro);
 }
 
-#section-listar-partidas::-webkit-scrollbar {
-    width: 14px;
+.cuadro-camino {
+    margin-top: var(--espacio-s);
+    padding: var(--espacio-m);
+    border-radius: var(--radio-m);
+    background-color: var(--marron-claro);
+    color: var(--blanco);
 }
 
-#section-listar-partidas::-webkit-scrollbar-track {
-    background-color: var(--beige-oscuro);
-    border-radius: 10px;
-}
-
-#section-listar-partidas::-webkit-scrollbar-thumb {
-    background-color: var(--rojo-oscuro);
-    border-radius: 10px;
+.pregunta-camino {
+    font-weight: bold;
+    font-style: italic;
 }

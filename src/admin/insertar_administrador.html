@@ -6,9 +6,9 @@
         <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
         <title>ADMINISTRACIÓN EL DADO</title>
         <link href="./css/index.css" rel="stylesheet"/>
-        <link href="./css/administradores.css" rel="stylesheet"/>
+        <link href="./css/formulario_administrador.css" rel="stylesheet"/>
     </head>
-    <body>
+    <body data-solo-superadmin>
         <header>
             <nav>
                 <ul>
@@ -21,7 +21,7 @@
                     <li>
                         <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
-                    <li class="activo">
+                    <li id="pestana-administradores" class="activo" hidden>
                         <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
                     </li>
                     <li>
@@ -31,18 +31,20 @@
             </nav>
         </header>
         <main>
-            <h1>Insertar Administrador</h1>
-            <section id="section-insertar-administrador">
-                <div class="administrador">
+            <h1>INSERTAR ADMINISTRADOR</h1>
+            <section>
+                <form class="administrador" id="form-insertar-administrador">
                     <p class="numero-administrador"></p>
-                    <input type="text" id="usuario" placeholder="Usuario" aria-label="Usuario" maxlength="40"/>
-                    <input type="password" id="password" placeholder="Contraseña" aria-label="Contraseña"/>
-                    <select id="tipo" aria-label="Tipo de administrador">
-                        <option value="a" selected>Admin</option>
+                    <input type="text" id="usuario-nuevo" placeholder="Usuario" aria-label="Usuario" maxlength="40" autocomplete="off" required/>
+                    <input type="password" id="password-nuevo" placeholder="Contraseña" aria-label="Contraseña" autocomplete="new-password" required/>
+                    <select id="tipo-nuevo" aria-label="Tipo de administrador">
+                        <option value="a">Admin</option>
+                        <option value="s">Superadmin</option>
                     </select>
-                    <button id="boton-confirmar" class="boton-confirmar" type="button" aria-label="Insertar administrador"><svg class="icono"><use href="./icons/spline.svg#icon-check-simple"></use></svg></button>
-                    <a href="./listar_administradores.html"><button class="boton-cancelar" type="button" aria-label="Cancelar"><svg class="icono"><use href="./icons/spline.svg#icon-x"></use></svg></button></a>
-                </div>
+                    <button class="boton-confirmar" type="submit" aria-label="Insertar administrador"><svg class="icono"><use href="./icons/spline.svg#icon-check"></use></svg></button>
+                    <a href="./listar_administradores.html"><button class="boton-cancelar" type="button" aria-label="Cancelar"><svg class="icono"><use href="./icons/spline.svg#icon-right-arrow"></use></svg></button></a>
+                </form>
+                <p class="requisitos-password">La contraseña debe tener mínimo 8 caracteres, una minúscula, una mayúscula y un número. Símbolos permitidos: . , _ - ! @ # $ % &amp; * ?</p>
             </section>
         </main>
         <script type="module" src="./js/vistas/VInsertarAdministrador.js"></script>

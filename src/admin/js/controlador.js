@@ -3,8 +3,8 @@ import { MEtapa } from "./modelos/MEtapa.js";
 import { MPregunta } from "./modelos/MPregunta.js";
 import { MEstados } from "./modelos/MEstados.js";
 import { MBarrera } from "./modelos/MBarrera.js";
-import { MUsuario } from "./modelos/MUsuario.js";
 import { MSesion } from "./modelos/MSesion.js";
+import { MAdministrador } from "./modelos/MAdministrador.js";
 
 export class Controlador {
 
@@ -14,8 +14,30 @@ export class Controlador {
   mPregunta = new MPregunta();
   mEstados = new MEstados();
   mBarrera = new MBarrera();
-  mUsuario = new MUsuario();
   mSesion = new MSesion();
+  mAdministrador = new MAdministrador();
+
+  // SESIÓN
+
+  iniciarSesion(usuario, password) {
+    return this.mSesion.iniciarSesion(usuario, password);
+  }
+
+  cerrarSesion() {
+    return this.mSesion.cerrarSesion();
+  }
+
+  // true si quien ha entrado es superadministrador (tipo "s")
+  async esSuperadministrador() {
+    const sesion = await this.mSesion.obtenerSesion();
+    return sesion.ok === true && sesion.tipo === "s";
+  }
+
+  // id del administrador que ha entrado (null si no hay sesión)
+  async idUsuarioSesion() {
+    const sesion = await this.mSesion.obtenerSesion();
+    return sesion.ok === true ? sesion.id : null;
+  }
 
   // GESTION CONTENIDO
 
@@ -23,21 +45,23 @@ export class Controlador {
     return this.mGestionContenido.obtenerProduccion();
   }
 
-  contarSinTraducir() {
-    return this.mGestionContenido.contarSinTraducir();
+  comprobarAvisos() {
+    return this.mGestionContenido.comprobarAvisos();
   }
 
   cambiarProduccion(produccion) {
     return this.mGestionContenido.cambiarProduccion(produccion);
   }
 
-  obtenerMensajes() {
-    return this.mGestionContenido.obtenerMensajes();
+  // true si alguno de los avisos tiene al menos un elemento (avisos es el objeto de comprobarAvisos, con una lista por aviso; null = no se ha podido comprobar)
+  hayErrores(avisos) {
+    if (avisos === null) return null; // desconocido
+    return Object.values(avisos).some(lista => lista.length > 0); // lista es cada array de elementos
   }
 
-  // Encendido siempre se puede apagar; apagado solo se enciende si está todo traducido
-  puedeCambiarProduccion(produccion, sinTraducir) {
-    return produccion || sinTraducir === 0;
+  // Encendido siempre se puede apagar; apagado solo se enciende si no hay ningún error (con null, sin comprobar, no se puede)
+  puedeCambiarProduccion(produccion, hayErrores) {
+    return produccion || hayErrores === false;
   }
 
   traducirAlIngles(texto) {
@@ -80,28 +104,22 @@ export class Controlador {
     return this.mBarrera.obtenerBarreras();
   }
 
-  iniciarSesion(usuario, password) {
-    return this.mSesion.iniciarSesion(usuario, password);
+  // ADMINISTRADORES
+
+  obtenerAdministradores() {
+    return this.mAdministrador.obtenerAdministradores();
   }
 
-  cerrarSesion() {
-    return this.mSesion.cerrarSesion();
+  insertarAdministrador(usuario, password, tipo) {
+    return this.mAdministrador.insertarAdministrador({ usuario, password, tipo });
   }
 
-  obtenerUsuarios() {
-    return this.mUsuario.obtenerUsuarios();
+  modificarAdministrador(id, usuario, password, tipo) {
+    return this.mAdministrador.modificarAdministrador({ id, usuario, password, tipo });
   }
 
-  crearUsuario(datos) {
-    return this.mUsuario.crearUsuario(datos);
-  }
-
-  editarUsuario(datos) {
-    return this.mUsuario.editarUsuario(datos);
-  }
-
-  borrarUsuario(id) {
-    return this.mUsuario.borrarUsuario(id);
+  borrarAdministrador(id) {
+    return this.mAdministrador.borrarAdministrador({ id });
   }
 
 }

@@ -5,8 +5,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
         <title>ADMINISTRACIÓN EL DADO</title>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet"/>
-        <link href="../css/base.css" rel="stylesheet"/>
         <link href="./css/index.css" rel="stylesheet"/>
         <link href="./css/listar_administradores.css" rel="stylesheet"/>
     </head>
@@ -23,7 +21,7 @@
                     <li>
                         <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
-                    <li class="activo">
+                    <li id="pestana-administradores" class="activo">
                         <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
                     </li>
                     <li>
@@ -33,28 +31,31 @@
             </nav>
         </header>
         <main>
-            <h1>Gestión Administradores</h1>
-            <section class="lista-administradores">
+            <h1>GESTIÓN ADMINISTRADORES</h1>
+            <section id="lista-administradores">
                 <div class="administrador">
                     <p class="numero-administrador">1</p>
-                    <input type="text" value="Admin 1" aria-label="Usuario" readonly/>
-                    <a href="./modificar_administrador.html"><button class="boton-editar-administrador" type="button" aria-label="Editar Admin 1"><svg class="icono"><use href="../icons/spline.svg#icon-pencil-line"></use></svg></button></a>
-                    <a href="./borrar_administrador.html"><button class="boton-borrar-administrador" type="button" aria-label="Borrar Admin 1"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button></a>
+                    <input type="text" class="usuario-administrador" aria-label="Usuario" readonly value="superAdminTesting"/>
+                    <p class="tipo-administrador">Superadmin</p>
+                    <a href="./modificar_administrador.html"><button class="boton-editar" type="button" aria-label="Editar superAdminTesting"><svg class="icono"><use href="../icons/spline.svg#icon-pencil-line"></use></svg></button></a>
+                    <button class="boton-eliminar" type="button" aria-label="Borrar superAdminTesting" disabled title="No te puedes borrar a ti mismo"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
                 </div>
                 <div class="administrador">
                     <p class="numero-administrador">2</p>
-                    <input type="text" value="Admin 2" aria-label="Usuario" readonly/>
-                    <a href="./modificar_administrador.html"><button class="boton-editar-administrador" type="button" aria-label="Editar Admin 2"><svg class="icono"><use href="../icons/spline.svg#icon-pencil-line"></use></svg></button></a>
-                    <a href="./borrar_administrador.html"><button class="boton-borrar-administrador" type="button" aria-label="Borrar Admin 2"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button></a>
+                    <input type="text" class="usuario-administrador" aria-label="Usuario" readonly value="Ana"/>
+                    <p class="tipo-administrador">Superadmin</p>
+                    <a href="./modificar_administrador.html"><button class="boton-editar" type="button" aria-label="Editar Ana"><svg class="icono"><use href="../icons/spline.svg#icon-pencil-line"></use></svg></button></a>
+                    <a href="./borrar_administradores.html"><button class="boton-eliminar" type="button" aria-label="Borrar Ana"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button></a>
                 </div>
                 <div class="administrador">
                     <p class="numero-administrador">3</p>
-                    <input type="text" value="Admin 3" aria-label="Usuario" readonly/>
-                    <a href="./modificar_administrador.html"><button class="boton-editar-administrador" type="button" aria-label="Editar Admin 3"><svg class="icono"><use href="../icons/spline.svg#icon-pencil-line"></use></svg></button></a>
-                    <a href="./borrar_administrador.html"><button class="boton-borrar-administrador" type="button" aria-label="Borrar Admin 3"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button></a>
+                    <input type="text" class="usuario-administrador" aria-label="Usuario" readonly value="Carlos"/>
+                    <p class="tipo-administrador">Admin</p>
+                    <a href="./modificar_administrador.html"><button class="boton-editar" type="button" aria-label="Editar Carlos"><svg class="icono"><use href="../icons/spline.svg#icon-pencil-line"></use></svg></button></a>
+                    <a href="./borrar_administradores.html"><button class="boton-eliminar" type="button" aria-label="Borrar Carlos"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button></a>
                 </div>
-                <div class="fila-anadir-administrador">
-                    <a href="./insertar_administrador.html"><button class="boton-anadir-administrador" type="button" aria-label="Insertar administrador"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button></a>
+                <div id="fila-anadir-administrador">
+                    <a href="./insertar_administrador.html"><button id="boton-anadir-administrador" type="button" aria-label="Insertar administrador"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button></a>
                 </div>
             </section>
         </main>

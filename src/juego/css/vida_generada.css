@@ -1,91 +1,122 @@
-/* Layout principal */
 main {
-    padding: 25px 80px;
     display: flex;
-    min-height: 90vh;
     flex-direction: column;
-    justify-content: space-between;
-    box-sizing: border-box;
+    gap: var(--espacio-l);
+    padding: var(--espacio-l) 0;
 }
 
-/* Sección del título con imagen del dado */
 #section-titulo {
-    color: var(--rojo-oscuro);
-    align-content: center;
     display: flex;
-    gap: 20px;
     align-items: center;
-}
-
-#section-titulo > * {
-    display: inline-block;
-}
-
-#section-titulo h1 {
-    font-size: 4rem;
-    margin: 0;
-    padding: 0;
-}
-
-#contenedor-imagen-dado {
-    width: 70px;
+    gap: var(--espacio-m);
 }
 
 #contenedor-imagen-dado img {
-    width: 100%;
-    height: auto;
+    display: block;
+    width: 56px;
 }
 
-/* Sección de la vida generada */
 #section-vida {
-    color: var(--rojo-oscuro);
-    background-color: var(--beige-claro);
-    border-radius: 4px;
-    padding: 50px;
     display: flex;
     justify-content: space-between;
-}
-
-#section-vida > * {
-    display: inline-block;
+    align-items: center;
+    gap: var(--espacio-xxl);
+    padding: var(--espacio-l) var(--espacio-xxl);
+    border-radius: var(--radio-m);
+    background-color: var(--beige-claro);
+    color: var(--rojo-oscuro);
 }
 
 #contenedor-texto-vida {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-}
-
-#contenedor-texto-vida p {
-    font-size: 2rem;
+    gap: var(--espacio-m);
+    font-size: var(--texto-l);
     font-weight: bold;
 }
 
-/* Sección de descripción y botón comenzar */
-#section-descripcion {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+#contenedor-imagen-camino img {
+    display: block;
+    width: 280px;
 }
 
-#section-descripcion > * {
-    display: inline;
+#section-descripcion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-xxl);
 }
 
 #section-descripcion h2 {
     color: var(--negro);
+    font-size: var(--texto-l);
     font-style: italic;
-    font-size: 1.7rem;
 }
 
 #section-descripcion button {
-    color: var(--beige-claro);
-    font-weight: bold;
-    font-size: 3em;
+    padding: var(--espacio-m) var(--espacio-xl);
+    border-radius: var(--radio-s);
     background-color: var(--rojo-oscuro);
-    border: none;
-    border-radius: 4px;
-    padding: 10px 30px;
+    color: var(--beige-claro);
+    font-size: var(--titulo-s);
     animation: latido 4.2s ease-in-out infinite;
-    cursor: pointer;
+}
+
+/* responsive tablet y teléfono: la imagen abajo a la derecha del texto, más pequeña y suave para que destaque el texto */
+@media (max-width: 768px) {
+    #section-vida {
+        gap: var(--espacio-m);
+        padding: var(--espacio-l);
+        position: relative;
+    }
+
+    #contenedor-texto-vida {
+        position: relative;
+        z-index: 1; /* el texto por encima de la imagen, por si se juntan en pantallas pequeñas */
+    }
+
+    #contenedor-imagen-camino {
+        position: absolute;
+        right: var(--espacio-l);
+        bottom: var(--espacio-l);
+    }
+
+    #contenedor-imagen-camino img {
+        width: 200px;
+        opacity: 0.5;
+    }
+
+    #section-descripcion {
+        flex-direction: column;
+        gap: var(--espacio-l);
+    }
+}
+
+/* responsive teléfono: la imagen todavía más pequeña para dejar sitio al texto */
+@media (max-width: 600px) {
+    #contenedor-imagen-camino img {
+        width: 100px;
+    }
+}
+
+/* responsive solo tablet: letra más grande para que se lea bien */
+@media (min-width: 601px) and (max-width: 1100px) {
+    #contenedor-texto-vida, #section-descripcion h2 {
+        font-size: var(--titulo-s);
+    }
+
+    #section-descripcion button {
+        font-size: var(--titulo-m);
+    }
+}
+
+/* responsive iPad Pro en vertical: más letra, porque la pantalla es más ancha */
+@media (min-width: 900px) and (max-width: 1100px) and (orientation: portrait) {
+    html {
+        font-size: 16px;
+    }
+
+    nav {
+        font-size: 12px; /* el menú se queda como en las demás páginas */
+    }
 }

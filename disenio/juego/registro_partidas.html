@@ -12,67 +12,73 @@
     <header>
         <nav>
             <ul>
-                <a href="./index.html">
-                    <li>Lanzar el dado<svg class="icono"><use href="../icons/spline.svg#icon-dice-dark"></use></svg></li>
-                </a>
+                <a href="./index.html"><li>
+                    <span>Lanzar el dado</span>
+                    <svg class="icono"><use href="../icons/spline.svg#icon-dice-dark"></use></svg>
+                </li></a>
                 <a href="./saber_mas.html">
                     <li>Saber más</li>
                 </a>
                 <li id="idioma-es">
-                    <button>Español</button>
+                    <button id="btnEs" type="button">Español</button>
                 </li>
                 <li id="idioma-en" class="boton-deshabilitado">
-                    <button>English</button>
+                    <button id="btnEn" type="button">English</button>
                 </li>
                 <li>
-                   <button class="btn-lente"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
+                   <button class="btn-lente" type="button" popovertarget="dlg-lente" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
                 </li>
             </ul>
         </nav>
     </header>
-
     <main>
-
         <h1>Registro partidas</h1>
 
         <section id="section-listar-partidas">
-
             <div class="tarjeta-partida">
                 <div class="caja-nombre-estados">
                     <h2>Rubi</h2>
                     <div class="cajita-estados">
-                        <p><b>Origen cultural:</b> En desarrollo</p>
-                        <p><b>Etnia:</b> Con riesgo</p>
-                        <p><b>Idioma:</b> Lo está aprendiendo</p>
-                        <p><b>Sexo:</b> Sin limitación</p>
-                        <p><b>Situación administrativa:</b> En trámite</p>
-                        <p><b>Religión:</b> Minoritaria</p>
+                        <p><b>Origen cultural:</b> <span>En desarrollo</span></p>
+                        <p><b>Idioma:</b> <span>Aprendiendo</span></p>
+                        <p><b>Religión:</b> <span>Minoría</span></p>
+                        <p><b>Etnia:</b> <span>Arriesgado</span></p>
+                        <p><b>Sexo:</b> <span>Sin límites</span></p>
+                        <p><b>Situación administrativa:</b> <span>En trámite</span></p>
                     </div>
                 </div>
                 <div class="div-4-cajitas">
                     <div class="cajita-beige-oscuro">
-                        <div class="cajita-numerito-grande"><p>20</p></div>
+                        <div class="cajita-numerito-grande">
+                            <p class="resp-disponibles">29</p>
+                        </div>
                         <div class="cajita-texto-estadistica">
                             <h3>Respuestas</h3>
                             <p>disponibles</p>
                         </div>
                     </div>
                     <div class="cajita-marron-claro">
-                        <div class="cajita-numerito-grande"><p>64</p></div>
+                        <div class="cajita-numerito-grande">
+                            <p class="resp-bloqueadas">31</p>
+                        </div>
                         <div class="cajita-texto-estadistica">
                             <h3>Respuestas</h3>
                             <p>bloqueadas</p>
                         </div>
                     </div>
                     <div class="cajita-beige-oscuro">
-                        <div class="cajita-numerito-grande"><p>01</p></div>
+                        <div class="cajita-numerito-grande">
+                            <p class="preg-inclusion">1</p>
+                        </div>
                         <div class="cajita-texto-estadistica">
                             <h3>Preguntas</h3>
                             <p>con total inclusión</p>
                         </div>
                     </div>
                     <div class="cajita-marron-claro">
-                        <div class="cajita-numerito-grande"><p>20</p></div>
+                        <div class="cajita-numerito-grande">
+                            <p class="preg-limitacion">14</p>
+                        </div>
                         <div class="cajita-texto-estadistica">
                             <h3>Preguntas</h3>
                             <p>con limitación</p>
@@ -81,54 +87,207 @@
                 </div>
                 <div class="cajita-camino">
                     <div class="desplegable-camino">
-                        <button><p>Ver Camino</p>
-                        <svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg></button>
+                        <button type="button">
+                            <span>Ver camino</span>
+                            <svg class="icono"><use href="../icons/spline.svg#icon-close-small"></use></svg>
+                        </button>
                     </div>
                     <div class="cuadro-camino">
-                        <p><i><b>"Quiero matricularme en el colegio"</b></i></p>
+                        <p class="pregunta-camino">"Quiero matricularme en el colegio"</p>
                         <p>Pedir cita en la oficina municipal de escolarización para que me orienten</p>
-                        <p><i><b>"Quiero conocer a mis compañeros de clase"</b></i></p>
-                        <p>Pedir a la profesora una dinámica de presentación por grupos</p> 
+                        <p class="pregunta-camino">"Quiero conocer a mis compañeros de clase"</p>
+                        <p>Pedir a la profesora una dinámica de presentación por grupos</p>
+                        <p class="pregunta-camino">"Quiero comer en el comedor del colegio"</p>
+                        <p>Traer mi comida de casa en fiambrera</p>
+                        <p class="pregunta-camino">"Quiero abrir una cuenta bancaria"</p>
+                        <p>Pedir a una asociación que me acompañe en el trámite</p>
+                        <p class="pregunta-camino">"Quiero empadronarme en mi municipio"</p>
+                        <p>Acudir sin cita a la oficina municipal de atención a la ciudadanía</p>
+                        <p class="pregunta-camino">"Quiero encontrar trabajo"</p>
+                        <p>Apuntarme a la bolsa de empleo del servicio público</p>
+                        <p class="pregunta-camino">"Quiero tener libre el día de mi festividad"</p>
+                        <p>Intercambiar el turno con una compañera por mi cuenta</p>
+                        <p class="pregunta-camino">"Quiero celebrar mi festividad religiosa"</p>
+                        <p>Celebrarla en casa con mi familia</p>
+                        <p class="pregunta-camino">"Quiero despedir a un familiar fallecido según mi rito"</p>
+                        <p>Hacer una ceremonia privada con mi familia y mi comunidad</p>
+                        <p class="pregunta-camino">"Quiero entender mi diagnóstico y mi tratamiento"</p>
+                        <p>Pedir un resumen escrito con explicación sencilla y pictogramas</p>
+                        <p class="pregunta-camino">"Quiero alquilar una vivienda"</p>
+                        <p>Acudir a un programa de alquiler social con mediación</p>
+                        <p class="pregunta-camino">"Quiero inscribir a mi hijo recién nacido en el registro"</p>
+                        <p>Pedir a servicios sociales que me acompañen en el trámite</p>
+                        <p class="pregunta-camino">"Quiero que alguien cuide de mis hijos mientras trabajo"</p>
+                        <p>Organizar turnos de cuidado con otras familias de la escuela</p>
+                        <p class="pregunta-camino">"Quiero participar en las decisiones de mi barrio"</p>
+                        <p>Dejar mi propuesta en el buzón de sugerencias del centro cívico</p>
+                        <p class="pregunta-camino">"Quiero hacer voluntariado"</p>
+                        <p>Participar en una jornada abierta de limpieza del parque</p>
                     </div>
                 </div>
             </div>
-
+            <div class="tarjeta-partida">
+                <div class="caja-nombre-estados">
+                    <h2>Ana</h2>
+                    <div class="cajita-estados">
+                        <p><b>Origen cultural:</b> <span>En desarrollo</span></p>
+                        <p><b>Idioma:</b> <span>Lo domina</span></p>
+                        <p><b>Situación administrativa:</b> <span>Regularizada</span></p>
+                        <p><b>Etnia:</b> <span>Con riesgo</span></p>
+                        <p><b>Sexo:</b> <span>Sin limitación</span></p>
+                        <p><b>Religión:</b> <span>Mayoritaria</span></p>
+                    </div>
+                </div>
+                <div class="div-4-cajitas">
+                    <div class="cajita-beige-oscuro">
+                        <div class="cajita-numerito-grande">
+                            <p class="resp-disponibles">51</p>
+                        </div>
+                        <div class="cajita-texto-estadistica">
+                            <h3>Respuestas</h3>
+                            <p>disponibles</p>
+                        </div>
+                    </div>
+                    <div class="cajita-marron-claro">
+                        <div class="cajita-numerito-grande">
+                            <p class="resp-bloqueadas">9</p>
+                        </div>
+                        <div class="cajita-texto-estadistica">
+                            <h3>Respuestas</h3>
+                            <p>bloqueadas</p>
+                        </div>
+                    </div>
+                    <div class="cajita-beige-oscuro">
+                        <div class="cajita-numerito-grande">
+                            <p class="preg-inclusion">7</p>
+                        </div>
+                        <div class="cajita-texto-estadistica">
+                            <h3>Preguntas</h3>
+                            <p>con total inclusión</p>
+                        </div>
+                    </div>
+                    <div class="cajita-marron-claro">
+                        <div class="cajita-numerito-grande">
+                            <p class="preg-limitacion">8</p>
+                        </div>
+                        <div class="cajita-texto-estadistica">
+                            <h3>Preguntas</h3>
+                            <p>con limitación</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="cajita-camino">
+                    <div class="desplegable-camino">
+                        <button type="button">
+                            <span>Ver camino</span>
+                            <svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="tarjeta-partida">
+                <div class="caja-nombre-estados">
+                    <h2>Carlos</h2>
+                    <div class="cajita-estados">
+                        <p><b>Origen cultural:</b> <span>Tercer mundo</span></p>
+                        <p><b>Idioma:</b> <span>No lo domina</span></p>
+                        <p><b>Situación administrativa:</b> <span>Irregular</span></p>
+                        <p><b>Etnia:</b> <span>Con riesgo</span></p>
+                        <p><b>Sexo:</b> <span>Con limitación</span></p>
+                        <p><b>Religión:</b> <span>Minoritaria</span></p>
+                    </div>
+                </div>
+                <div class="div-4-cajitas">
+                    <div class="cajita-beige-oscuro">
+                        <div class="cajita-numerito-grande">
+                            <p class="resp-disponibles">15</p>
+                        </div>
+                        <div class="cajita-texto-estadistica">
+                            <h3>Respuestas</h3>
+                            <p>disponibles</p>
+                        </div>
+                    </div>
+                    <div class="cajita-marron-claro">
+                        <div class="cajita-numerito-grande">
+                            <p class="resp-bloqueadas">45</p>
+                        </div>
+                        <div class="cajita-texto-estadistica">
+                            <h3>Respuestas</h3>
+                            <p>bloqueadas</p>
+                        </div>
+                    </div>
+                    <div class="cajita-beige-oscuro">
+                        <div class="cajita-numerito-grande">
+                            <p class="preg-inclusion">0</p>
+                        </div>
+                        <div class="cajita-texto-estadistica">
+                            <h3>Preguntas</h3>
+                            <p>con total inclusión</p>
+                        </div>
+                    </div>
+                    <div class="cajita-marron-claro">
+                        <div class="cajita-numerito-grande">
+                            <p class="preg-limitacion">15</p>
+                        </div>
+                        <div class="cajita-texto-estadistica">
+                            <h3>Preguntas</h3>
+                            <p>con limitación</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="cajita-camino">
+                    <div class="desplegable-camino">
+                        <button type="button">
+                            <span>Ver camino</span>
+                            <svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
             <div class="tarjeta-partida">
                 <div class="caja-nombre-estados">
                     <h2>Bodes</h2>
                     <div class="cajita-estados">
-                        <p><b>Origen cultural:</b> ...</p>
-                        <p><b>Etnia:</b> ...</p>
-                        <p><b>Idioma:</b> ...</p>
-                        <p><b>Sexo:</b> ...</p>
-                        <p><b>Situación administrativa:</b> ...</p>
-                        <p><b>Religión:</b> ...</p>
+                        <p><b>Origen cultural:</b> <span>Desarrollado</span></p>
+                        <p><b>Idioma:</b> <span>Lo domina</span></p>
+                        <p><b>Situación administrativa:</b> <span>Regularizada</span></p>
+                        <p><b>Etnia:</b> <span>Sin riesgo</span></p>
+                        <p><b>Sexo:</b> <span>Sin limitación</span></p>
+                        <p><b>Religión:</b> <span>Mayoritaria</span></p>
                     </div>
                 </div>
                 <div class="div-4-cajitas">
                     <div class="cajita-beige-oscuro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
+                        <div class="cajita-numerito-grande">
+                            <p class="resp-disponibles">60</p>
+                        </div>
                         <div class="cajita-texto-estadistica">
                             <h3>Respuestas</h3>
                             <p>disponibles</p>
                         </div>
                     </div>
                     <div class="cajita-marron-claro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
+                        <div class="cajita-numerito-grande">
+                            <p class="resp-bloqueadas">0</p>
+                        </div>
                         <div class="cajita-texto-estadistica">
                             <h3>Respuestas</h3>
                             <p>bloqueadas</p>
                         </div>
                     </div>
                     <div class="cajita-beige-oscuro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
+                        <div class="cajita-numerito-grande">
+                            <p class="preg-inclusion">15</p>
+                        </div>
                         <div class="cajita-texto-estadistica">
                             <h3>Preguntas</h3>
                             <p>con total inclusión</p>
                         </div>
                     </div>
                     <div class="cajita-marron-claro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
+                        <div class="cajita-numerito-grande">
+                            <p class="preg-limitacion">0</p>
+                        </div>
                         <div class="cajita-texto-estadistica">
                             <h3>Preguntas</h3>
                             <p>con limitación</p>
@@ -137,114 +296,34 @@
                 </div>
                 <div class="cajita-camino">
                     <div class="desplegable-camino">
-                        <button><p>Ver Camino</p>
-                        <svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
+                        <button type="button">
+                            <span>Ver camino</span>
+                            <svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg>
+                        </button>
                     </div>
                 </div>
             </div>
-
-            <div class="tarjeta-partida">
-                <div class="caja-nombre-estados">
-                    <h2>Teresa</h2>
-                    <div class="cajita-estados">
-                        <p><b>Origen cultural:</b> ...</p>
-                        <p><b>Etnia:</b> ...</p>
-                        <p><b>Idioma:</b> ...</p>
-                        <p><b>Sexo:</b> ...</p>
-                        <p><b>Situación administrativa:</b> ...</p>
-                        <p><b>Religión:</b> ...</p>
-                    </div>
-                </div>
-                <div class="div-4-cajitas">
-                    <div class="cajita-beige-oscuro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
-                        <div class="cajita-texto-estadistica">
-                            <h3>Respuestas</h3>
-                            <p>disponibles</p>
-                        </div>
-                    </div>
-                    <div class="cajita-marron-claro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
-                        <div class="cajita-texto-estadistica">
-                            <h3>Respuestas</h3>
-                            <p>bloqueadas</p>
-                        </div>
-                    </div>
-                    <div class="cajita-beige-oscuro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
-                        <div class="cajita-texto-estadistica">
-                            <h3>Preguntas</h3>
-                            <p>con total inclusión</p>
-                        </div>
-                    </div>
-                    <div class="cajita-marron-claro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
-                        <div class="cajita-texto-estadistica">
-                            <h3>Preguntas</h3>
-                            <p>con limitación</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="cajita-camino">
-                    <div class="desplegable-camino">
-                        <button><p>Ver Camino</p>
-                        <svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tarjeta-partida">
-                <div class="caja-nombre-estados">
-                    <h2>Daniel</h2>
-                    <div class="cajita-estados">
-                        <p><b>Origen cultural:</b> ...</p>
-                        <p><b>Etnia:</b> ...</p>
-                        <p><b>Idioma:</b> ...</p>
-                        <p><b>Sexo:</b> ...</p>
-                        <p><b>Situación administrativa:</b> ...</p>
-                        <p><b>Religión:</b> ...</p>
-                    </div>
-                </div>
-                <div class="div-4-cajitas">
-                    <div class="cajita-beige-oscuro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
-                        <div class="cajita-texto-estadistica">
-                            <h3>Respuestas</h3>
-                            <p>disponibles</p>
-                        </div>
-                    </div>
-                    <div class="cajita-marron-claro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
-                        <div class="cajita-texto-estadistica">
-                            <h3>Respuestas</h3>
-                            <p>bloqueadas</p>
-                        </div>
-                    </div>
-                    <div class="cajita-beige-oscuro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
-                        <div class="cajita-texto-estadistica">
-                            <h3>Preguntas</h3>
-                            <p>con total inclusión</p>
-                        </div>
-                    </div>
-                    <div class="cajita-marron-claro">
-                        <div class="cajita-numerito-grande"><p>-</p></div>
-                        <div class="cajita-texto-estadistica">
-                            <h3>Preguntas</h3>
-                            <p>con limitación</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="cajita-camino">
-                    <div class="desplegable-camino">
-                        <button><p>Ver Camino</p>
-                        <svg class="icono"><use href="../icons/spline.svg#icon-open-small"></use></svg></button>
-                    </div>
-                </div>
-            </div>
-
         </section>
-
     </main>
+
+    <dialog id="dlg-lente" class="dlg-lente" aria-labelledby="titulo-lente" popover>
+            <form>
+                <h2 id="titulo-lente">Elige un modo de color</h2>
+                <label>
+                    <input type="radio" name="lente" value="original"> Original</label>
+                <label>
+                    <input type="radio" name="lente" value="protanopia"> Protanopia
+                </label>
+                <label>
+                    <input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label>
+                <label>
+                    <input type="radio" name="lente" value="tritanopia"> Tritanopia
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-lente">Cancelar</button>
+                    <button type="button" popovertarget="dlg-lente">Aplicar</button>
+                </div>
+            </form>
+        </dialog>
 </body>
 </html>
