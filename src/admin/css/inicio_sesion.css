@@ -12,6 +12,11 @@ main, footer {
     padding: 0;
 }
 
+body{
+    background-color: var(--beige-claro);
+}
+
+
 #section-inicio-sesion {
     display: flex;
     justify-content: space-between;
@@ -43,7 +48,15 @@ main, footer {
     color: var(--rojo-oscuro);
 }
 
-#formulario-inicio-sesion button {
+#formulario-inicio-sesion #password {
+    padding-right: var(--espacio-xxl); /* deja sitio al ojo para que no tape el texto */
+}
+
+#formulario-inicio-sesion .boton-ver-password {
+    top: var(--borde); /* baja lo que mide el borde del campo para quedar centrado */
+}
+
+#boton-inicio-sesion {
     padding: var(--espacio-s) var(--espacio-l);
     border-radius: var(--radio-s);
     background-color: var(--rojo-oscuro);
@@ -69,4 +82,88 @@ main, footer {
     color: var(--blanco);
     font-weight: bold;
     text-align: center;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    main, footer {
+        width: 84.375%; /* ancho: 864px caja padre: 1024px = 84.375 */
+    }
+}
+
+@media (max-width: 1280px) and (orientation: portrait) {
+    #section-inicio-sesion {
+        flex-direction: column;
+        justify-content: space-evenly; /* reparte el hueco que sobra por igual arriba, en medio y abajo */
+        gap: var(--espacio-xxl);
+        min-height: 60vh;
+    }
+
+    #formulario-inicio-sesion {
+        width: 62.5%; /* ancho: 480px caja padre: 768px = 62.5 */
+    }
+
+    #contenedor-imagen-dado {
+        width: 50%; /* ancho: 384px caja padre: 768px = 50 */
+    }
+}
+
+@media (max-width: 767px) {
+    main, footer {
+        width: 89.887640449438%; /* ancho: 640px caja padre: 712px = 89.887640449438 */
+    }
+}
+
+@media (max-width: 450px) {
+    header {
+        padding: var(--espacio-xxl);
+    }
+
+    main {
+        width: 100%;
+    }
+
+    #section-inicio-sesion {
+        padding: 0 var(--espacio-xl);
+    }
+
+    #formulario-inicio-sesion {
+        width: 100%;
+    }
+}
+
+@media (max-width: 370px) {
+    header h1 {
+        font-size: var(--titulo-s);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    header {
+        padding: var(--espacio-l) 0;
+    }
+
+    body {
+        background-color: var(--beige-claro);
+    }
+
+    main {
+        width: 80%;
+        padding: var(--espacio-m) 0 0 0;
+    }
+
+    #section-inicio-sesion {
+        padding: 0;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 400px) {
+    header {
+        padding: var(--espacio-m) 0;
+    }
+
+    header h1 {
+        font-size: var(--titulo-s);
+    }
 }

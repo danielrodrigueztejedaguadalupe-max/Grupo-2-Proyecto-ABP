@@ -1,6 +1,6 @@
 // Vista de modificar_administrador.html; el id del administrador llega en la URL
 import { Controlador } from "../controlador.js";
-import { iniciarComun, mostrarAviso, volverAlListado, cargarAdministradorDeLaURL, validarPassword } from "./VComun.js";
+import { iniciarComun, mostrarAviso, volverAlListado, cargarAdministradorDeLaURL, validarPassword, iniciarVerPassword } from "./VComun.js";
 
 const controlador = new Controlador();
 const formulario = document.getElementById("form-modificar-administrador");
@@ -67,4 +67,5 @@ formulario.addEventListener("submit", async (evento) => {
 });
 
 iniciarComun();
+iniciarVerPassword(inputPassword);
 cargarAdministrador();

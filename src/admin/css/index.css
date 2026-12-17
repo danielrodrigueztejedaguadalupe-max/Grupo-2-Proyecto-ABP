@@ -10,7 +10,7 @@
 }
 
 html{
-    font-size: 16px; /* 1rem vale 12px, cambiando esto cambia el tamaño de toda la letra */
+    font-size: 16px; /* 1rem vale 16px, cambiando esto cambia el tamaño de toda la letra */
     /*width: 1900px;*/
 }
 
@@ -131,6 +131,10 @@ nav ul li button {
     padding: var(--espacio-s) var(--espacio-m);
 }
 
+nav .icono {
+    display: none; /* en escritorio se ve el texto, los iconos salen en móvil */
+}
+
 nav ul li:not(.activo):hover {
     background-color: var(--beige-oscuro);
 }
@@ -235,7 +239,7 @@ main button:hover, footer button:hover {
     display: grid;
     align-items: center;
     gap: var(--espacio-s);
-    width: 900px;
+    width: 64.285714285714285714285714285714%; /* ancho: 900px caja padre: 1400px = 64.285714285714285714285714285714 */
     margin: 0 auto;
     padding: var(--espacio-s) var(--espacio-m);
     border-radius: var(--radio-s);
@@ -257,6 +261,29 @@ main button:hover, footer button:hover {
 
 .administrador button:disabled, .administrador select:disabled {
     opacity: 0.6;
+}
+
+.campo-password {
+    position: relative; /* para colocar el ojo dentro del campo */
+    display: grid;
+    min-width: 0;
+}
+
+.campo-password input {
+    min-width: 0;
+    padding-right: var(--espacio-xxl); /* deja sitio al ojo para que no tape el texto */
+}
+
+.campo-password input::-ms-reveal {
+    display: none; /* Edge pone su propio ojo, así no salen dos */
+}
+
+.boton-ver-password {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: var(--espacio-s);
+    color: var(--rojo-oscuro);
 }
 
 .numero-administrador {
@@ -344,10 +371,6 @@ main button:hover, footer button:hover {
     margin: var(--espacio-m) 0 0 var(--espacio-l);
 }
 
-#dialogo-detalle-aviso, #dialogo-backlog {
-    width: 640px;
-}
-
 #lista-detalle-aviso, #lista-backlog {
     display: flex;
     flex-direction: column;
@@ -355,4 +378,63 @@ main button:hover, footer button:hover {
     max-height: 45vh;
     margin-top: var(--espacio-m);
     overflow-y: auto;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .administrador {
+        width: auto;
+        margin: 0;
+    }
+}
+
+
+@media (max-width: 767px) {
+    main {
+        padding: var(--espacio-l) 0;
+    }
+
+    main h1 {
+        font-size: var(--titulo-s);
+    }
+
+    nav {
+        padding: var(--espacio-s);
+    }
+
+    nav ul li button {
+        padding: var(--espacio-s);
+    }
+
+    nav span {
+        display: none; /* se cambia el texto por el icono */
+    }
+
+    nav .icono {
+        display: block;
+    }
+
+    .campo-traducible {
+        grid-template-columns: auto 1fr; /* el inglés baja debajo del español */
+    }
+
+    .acciones {
+        flex-wrap: wrap;
+    }
+}
+
+
+@media (orientation: landscape) and (max-height: 440px) {
+    main {
+        padding: var(--espacio-m) 0;
+    }
+
+    nav {
+        padding: var(--espacio-xs) var(--espacio-l);
+    }
+
+    #section-listar-etapas, #contenedor-preguntas, #lista-administradores {
+        max-height: 65vh;
+    }
 }

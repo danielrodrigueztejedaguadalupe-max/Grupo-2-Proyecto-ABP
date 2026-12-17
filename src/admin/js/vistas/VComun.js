@@ -23,6 +23,18 @@ export async function iniciarComun() {
   else pestana.remove();
 }
 
+// muestra u oculta la contraseña al pulsar el ojo
+// input (el campo de la contraseña; en el HTML su botón va justo después)
+export function iniciarVerPassword(input) {
+  const boton = input.nextElementSibling;
+  boton.addEventListener("click", () => {
+    const visible = input.type === "text"; // con type "text" se ve lo escrito, con "password" salen puntos
+    input.type = visible ? "password" : "text";
+    boton.querySelector("use").setAttribute("href", `./icons/spline.svg#${visible ? "icon-eye" : "icon-eye-off"}`);
+    boton.setAttribute("aria-label", visible ? "Mostrar contraseña" : "Ocultar contraseña");
+  });
+}
+
 // vuelve al listado de administradores
 export function volverAlListado() {
   window.location.href = "./listar_administradores.html";

@@ -22,3 +22,24 @@ main {
     background-color: var(--beige-claro);
     color: var(--rojo-oscuro);
 }
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 767px) {
+
+
+    .etapa {
+        grid-template-columns: 1fr auto;
+    }
+
+    .etapa .campo-traducible {
+        grid-column: 1 / -1; /* ocupa la fila entera */
+        order: 1; /* lo pone el último, debajo del nombre y los botones */
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    body {
+        height: auto; /* quita el 100vh para que haga scroll la página entera */
+    }
+}

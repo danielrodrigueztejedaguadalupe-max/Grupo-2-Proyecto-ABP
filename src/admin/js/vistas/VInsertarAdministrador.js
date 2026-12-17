@@ -1,6 +1,6 @@
 // Vista de insertar_administrador.html
 import { Controlador } from "../controlador.js";
-import { iniciarComun, mostrarAviso, volverAlListado, validarPassword } from "./VComun.js";
+import { iniciarComun, mostrarAviso, volverAlListado, validarPassword, iniciarVerPassword } from "./VComun.js";
 
 const controlador = new Controlador();
 const formulario = document.getElementById("form-insertar-administrador");
@@ -53,5 +53,6 @@ formulario.addEventListener("submit", async (evento) => {
 });
 
 iniciarComun();
+iniciarVerPassword(inputPassword);
 ponerNumero();
 inputUsuario.focus();

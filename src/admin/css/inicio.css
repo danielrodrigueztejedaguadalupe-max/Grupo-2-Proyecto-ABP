@@ -58,7 +58,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 64px;
+    width: 64px; /*lo tenemos como un tamaño fijo no responsive en %*/
     padding: var(--espacio-xs) var(--espacio-s);
     border-radius: var(--radio-l);
     background-color: var(--blanco);

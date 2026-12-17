@@ -1,7 +1,0 @@
-main h1 {
-    margin-bottom: var(--espacio-l);
-}
-
-.administrador {
-    grid-template-columns: 48px 1fr auto auto;
-}

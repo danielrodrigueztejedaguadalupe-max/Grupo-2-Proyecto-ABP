@@ -78,3 +78,25 @@
     --azul-oscuro: #004242;
     --azul-claro: #00A8A8;
 }
+
+/* MEDIAS QUERIES*/
+
+@media (max-width: 1440px) {
+    :root {
+        --ancho-pagina: 83.333333333333333333333333333333%; /* ancho: 1200px caja padre: 1440px = 83.333333333333333333333333333333 */
+    }
+}
+
+@media (max-width: 1280px) {
+    :root {
+        --ancho-pagina: 92.1875%; /* ancho: 944px caja padre: 1024px = 92.1875 */
+        --ancho-dialogo: 58.59375%; /* ancho: 600px caja padre: 1024px = 58.59375 */
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --ancho-pagina: 91.794871794871794871794871794872%; /* ancho: 358px caja padre: 390px = 91.794871794871794871794871794872 */
+        --ancho-dialogo: 75.897435897435897435897435897436%; /* ancho: 296px caja padre: 390px = 75.897435897435897435897435897436 */
+    }
+}
