@@ -1,0 +1,5 @@
+main h2 {
+    margin-bottom: var(--espacio-l);
+    font-size: var(--texto-l);
+    overflow-wrap: anywhere;
+}

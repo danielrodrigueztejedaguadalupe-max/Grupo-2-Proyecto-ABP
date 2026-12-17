@@ -1,0 +1,98 @@
+main {
+    flex: 1;
+}
+
+#section-advertencias-inicio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-m);
+}
+
+.advertencia-mensaje {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-m);
+    padding: var(--espacio-m) var(--espacio-l);
+    border-radius: var(--radio-s);
+    background-color: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+    font-weight: bold;
+}
+
+.advertencia-mensaje p {
+    flex: 1;
+}
+
+.boton-ver-mas {
+    padding: var(--espacio-s) var(--espacio-l);
+    border-radius: var(--radio-s);
+    background-color: var(--rosa-claro);
+    color: var(--rojo-oscuro);
+}
+
+.mensaje-sin-errores {
+    padding: var(--espacio-l);
+    border-radius: var(--radio-s);
+    background-color: var(--beige-claro);
+    color: var(--rojo-oscuro);
+    font-weight: bold;
+    text-align: center;
+}
+
+#boton-poner-produccion {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-l);
+    padding: var(--espacio-s) var(--espacio-m);
+    border-radius: var(--radio-s);
+    background-color: var(--gris-claro);
+    color: var(--gris-oscuro);
+}
+
+#boton-poner-produccion.sin-errores {
+    background-color: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+}
+
+.interruptor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 64px;
+    padding: var(--espacio-xs) var(--espacio-s);
+    border-radius: var(--radio-l);
+    background-color: var(--blanco);
+    color: var(--gris-oscuro);
+}
+
+#boton-poner-produccion.sin-errores .interruptor {
+    color: var(--rojo-oscuro);
+}
+
+#boton-poner-produccion.encendido .interruptor {
+    flex-direction: row-reverse; /* al encender, el círculo y el texto se cambian de lado */
+}
+
+.estado {
+    font-size: var(--texto-s);
+}
+
+.elemento-aviso {
+    padding: var(--espacio-s) var(--espacio-m);
+    border-radius: var(--radio-s);
+    background-color: var(--beige-oscuro);
+    color: var(--marron-oscuro);
+}
+
+.ubicacion-aviso {
+    color: var(--rojo-oscuro);
+    font-weight: bold;
+}
+
+.linea-aviso {
+    overflow-wrap: anywhere; /* parte las palabras muy largas para que no se salgan */
+}
+
+.linea-aviso span {
+    font-weight: bold;
+}

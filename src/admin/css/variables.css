@@ -1,3 +1,5 @@
+/*el ancho del html es 1900px*/
+
 :root {
     --rojo-oscuro: #770101;
     --rojo-claro: #C1111E;
@@ -39,8 +41,15 @@
     --borde: 3px;
     --alto-control: 24px;
 
-    --ancho-pagina: 1400px;
-    --ancho-dialogo: 650px;
+    --ancho-pagina: 73.684210526315789473684210526316%; /* ancho: 1400px caja padre: 1900px =  73.684210526315789473684210526316 */
+    --ancho-dialogo: 34.210526315789473684210526315789%; /* ancho: 650px caja padre: 1900px = 34.210526315789473684210526315789  */
+    --ancho-inicio-sesion: 50.526315789473684210526315789474%;/* ancho: 960px caja padre: 1900px = 50.526315789473684210526315789474  */
+
+    --icono-xs: 16px;
+    --icono-s: 20px;
+    --icono-m: 24px;
+    --icono-l: 28px;
+    --icono-xl: 32px;
 }
 
 :root[data-lente="protanopia"] {

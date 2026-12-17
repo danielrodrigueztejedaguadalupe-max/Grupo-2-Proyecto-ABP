@@ -10,7 +10,8 @@
 }
 
 html{
-    font-size: 12px; /* 1rem vale 12px, cambiando esto cambia el tamaño de toda la letra */
+    font-size: 16px; /* 1rem vale 12px, cambiando esto cambia el tamaño de toda la letra */
+    /*width: 1900px;*/
 }
 
 body {
@@ -73,8 +74,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .icono {
     display: block;
-    width: 24px;
-    height: 24px;
+    width: var(--icono-m);
+    height: var(--icono-m);
     flex-shrink: 0;
     color: inherit;
 }

@@ -1,0 +1,37 @@
+body {
+    height: 100vh;
+}
+
+main {
+    position: relative;
+    flex: 1;
+    min-height: 0; /* permite que se haga más pequeño que su contenido, sin esto la lista no tendría scroll */
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-l);
+}
+
+#boton-volver {
+    position: absolute;
+    top: var(--espacio-xl);
+    left: 0;
+}
+
+.etapa {
+    grid-template-columns: 96px 1fr auto auto;
+    cursor: grab;
+}
+
+.etapa.arrastrando {
+    background-color: var(--beige-oscuro);
+}
+
+.etapa.arrastrando p, .etapa.arrastrando span {
+    color: var(--rojo-oscuro);
+}
+
+#boton-anadir-etapa {
+    align-self: flex-start;
+    background-color: var(--beige-oscuro);
+    color: var(--rojo-oscuro);
+}
