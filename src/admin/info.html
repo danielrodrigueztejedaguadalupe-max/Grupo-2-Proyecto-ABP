@@ -11,6 +11,9 @@
     <body>
         <header>
             <nav>
+                <button type="button" id="boton-menu" aria-label="Menú" aria-expanded="false">
+                    <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
+                </button>
                 <ul>
                     <li>
                         <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
@@ -21,8 +24,7 @@
                     <li class="activo">
                         <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
-                    <!-- en esta carpeta (admin, sin inicio de sesión) la ve todo el mundo; en adminConInicio solo los superadministradores -->
-                    <li id="pestana-administradores">
+                    <li id="pestana-administradores" hidden>
                         <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
                     </li>
                     <li>
@@ -33,10 +35,11 @@
         </header>
         <main>  
             <h2>Versión de la aplicación: v.2</h2>
-            <h2>Versión Javascript: ECMA2017</h2>
+            <h2>Versión Javascript: ECMA2022</h2>
             <h2>Versión PHP: 8.3.37</h2>
             <h2>URL de producción (pública): https://2dawgrupo02.esvirgua.org</h2>
             <h2>URL de GIT: https://github.com/danielrodrigueztejedaguadalupe-max/Grupo-2-Proyecto-ABP</h2>
         </main>
+        <script type="module" src="./js/vistas/VInfo.js"></script>
     </body>
 </html>

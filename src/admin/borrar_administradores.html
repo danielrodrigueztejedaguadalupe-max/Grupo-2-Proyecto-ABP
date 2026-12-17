@@ -6,12 +6,14 @@
         <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
         <title>ADMINISTRACIÓN EL DADO</title>
         <link href="./css/index.css" rel="stylesheet"/>
-        <link href="./css/administradores.css" rel="stylesheet"/>
-        <link href="./css/borrar_administrador.css" rel="stylesheet"/> <!-- columnas de la fila de borrar -->
+        <link href="./css/borrar_administradores.css" rel="stylesheet"/>
     </head>
-    <body>
+    <body data-solo-superadmin>
         <header>
             <nav>
+                <button type="button" id="boton-menu" aria-label="Menú" aria-expanded="false">
+                    <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
+                </button>
                 <ul>
                     <li>
                         <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
@@ -22,8 +24,7 @@
                     <li>
                         <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
-                    <!-- en esta carpeta (admin, sin inicio de sesión) la ve todo el mundo; en adminConInicio solo los superadministradores -->
-                    <li id="pestana-administradores" class="activo">
+                    <li id="pestana-administradores" class="activo" hidden>
                         <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
                     </li>
                     <li>
@@ -33,14 +34,12 @@
             </nav>
         </header>
         <main>
-            <h1>Borrar Administrador</h1>
-            <section id="section-borrar-administrador" class="lista-administradores"> <!-- lista-administradores: mismo centrado que el listado -->
+            <h1>BORRAR ADMINISTRADOR</h1>
+            <section>
                 <div class="administrador">
-                    <p class="numero-administrador"></p> <!-- VBorrarAdministrador.js pone el número y el usuario que llegan en la URL -->
+                    <p class="numero-administrador"></p>
                     <input type="text" id="usuario" aria-label="Usuario" readonly/>
-                    <!-- ✓ borra (VBorrarAdministrador.js); no va dentro de un enlace como en el mockup: primero tiene que borrar y luego volver al listado -->
                     <button id="boton-confirmar" class="boton-confirmar" type="button" aria-label="Confirmar borrado"><svg class="icono"><use href="./icons/spline.svg#icon-check"></use></svg></button>
-                    <!-- ✗ no borra: vuelve al listado, la página desde la que se llega aquí (igual que la ✗ de insertar y modificar) -->
                     <a href="./listar_administradores.html"><button class="boton-cancelar" type="button" aria-label="Cancelar"><svg class="icono"><use href="./icons/spline.svg#icon-right-arrow"></use></svg></button></a>
                 </div>
             </section>

@@ -6,12 +6,14 @@
         <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
         <title>ADMINISTRACIÓN EL DADO</title>
         <link href="./css/index.css" rel="stylesheet"/>
-        <link href="./css/administradores.css" rel="stylesheet"/>
-        <link href="./css/formulario_administrador.css" rel="stylesheet"/> <!-- la misma fila que insertar -->
+        <link href="./css/formulario_administrador.css" rel="stylesheet"/>
     </head>
-    <body>
+    <body data-solo-superadmin>
         <header>
             <nav>
+                <button type="button" id="boton-menu" aria-label="Menú" aria-expanded="false">
+                    <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
+                </button>
                 <ul>
                     <li>
                         <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
@@ -22,8 +24,7 @@
                     <li>
                         <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
-                    <!-- en esta carpeta (admin, sin inicio de sesión) la ve todo el mundo; en adminConInicio solo los superadministradores -->
-                    <li id="pestana-administradores" class="activo">
+                    <li id="pestana-administradores" class="activo" hidden>
                         <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
                     </li>
                     <li>
@@ -33,25 +34,20 @@
             </nav>
         </header>
         <main>
-            <h1>Modificar Administrador</h1>
-            <section class="lista-administradores">
-                <!-- copia del diseño de insertar_administrador.html, con los datos del administrador ya puestos -->
-                <!-- form: así también se guarda pulsando Enter. VModificarAdministrador.js cancela el envío normal y lo manda a PHP con fetch -->
+            <h1>MODIFICAR ADMINISTRADOR</h1>
+            <section>
                 <form class="administrador" id="form-modificar-administrador">
-                    <p class="numero-administrador"></p> <!-- VModificarAdministrador.js pone el número que tiene en el listado -->
-                    <input type="text" id="usuario-modificar" placeholder="Usuario" aria-label="Usuario" maxlength="40" autocomplete="off"/>
-                    <!-- contraseña nueva: si se deja vacía, CUsuario editarUsuario deja la que tenía -->
+                    <p class="numero-administrador"></p>
+                    <input type="text" id="usuario-modificar" placeholder="Usuario" aria-label="Usuario" maxlength="40" autocomplete="off" required/>
                     <input type="password" id="password-modificar" placeholder="Contraseña nueva" aria-label="Contraseña nueva (vacía para no cambiarla)" autocomplete="new-password"/>
-                    <!-- tipo: a = administrador normal, s = superadministrador. Se puede cambiar el de los demás, no el propio
-                         (VModificarAdministrador.js lo desactiva en tu propia fila y CUsuario editarUsuario tampoco lo deja) -->
                     <select id="tipo-modificar" aria-label="Tipo de administrador">
                         <option value="a">Admin</option>
                         <option value="s">Superadmin</option>
                     </select>
-                    <!-- ✓ no va dentro de un enlace (como en el mockup): primero tiene que guardar y luego volver al listado -->
                     <button class="boton-confirmar" type="submit" aria-label="Guardar cambios"><svg class="icono"><use href="./icons/spline.svg#icon-check"></use></svg></button>
                     <a href="./listar_administradores.html"><button class="boton-cancelar" type="button" aria-label="Cancelar"><svg class="icono"><use href="./icons/spline.svg#icon-right-arrow"></use></svg></button></a>
                 </form>
+                <p class="requisitos-password">Deja la contraseña vacía si no quieres cambiarla. Si la cambias, debe tener mínimo 8 caracteres, una minúscula, una mayúscula y un número. Símbolos permitidos: . , _ - ! @ # $ % &amp; * ?</p>
             </section>
         </main>
         <script type="module" src="./js/vistas/VModificarAdministrador.js"></script>

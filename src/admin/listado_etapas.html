@@ -11,6 +11,9 @@
     <body>
         <header>
             <nav>
+                <button type="button" id="boton-menu" aria-label="Menú" aria-expanded="false">
+                    <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
+                </button>
                 <ul>
                     <li>
                         <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
@@ -21,8 +24,7 @@
                     <li>
                         <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
-                    <!-- en esta carpeta (admin, sin inicio de sesión) la ve todo el mundo; en adminConInicio solo los superadministradores -->
-                    <li id="pestana-administradores">
+                    <li id="pestana-administradores" hidden>
                         <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
                     </li>
                     <li>

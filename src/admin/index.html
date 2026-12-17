@@ -14,15 +14,12 @@
         </header>
         <main>
             <section id="section-inicio-sesion">
-                <!-- form: así también se entra pulsando Enter. En esta carpeta (admin) no se comprueba nada: VSesion.js entra directamente al panel -->
-                <form id="form-inicio-sesion">
-                    <div id="formulario-inicio-sesion">
-                        <label for="usuario">Usuario:</label>
-                        <input type="text" id="usuario" maxlength="40" autocomplete="username"/>
-                        <label for="password">Contraseña:</label>
-                        <input type="password" id="password" autocomplete="current-password"/>
-                        <button type="submit" id="boton-inicio-sesion">Iniciar sesión</button>
-                    </div>
+                <form id="formulario-inicio-sesion">
+                    <label for="usuario">Usuario:</label>
+                    <input type="text" id="usuario" maxlength="40" autocomplete="username" required/>
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" autocomplete="current-password" required/>
+                    <button type="submit" id="boton-inicio-sesion">Iniciar sesión</button>
                 </form>
                 <div id="contenedor-imagen-dado">
                     <img src="./img/dado.png" alt="Foto de dado"/>
@@ -30,7 +27,6 @@
             </section>
         </main>
         <footer>
-            <!-- oculto (hidden) hasta que VSesion.js tenga un error que mostrar; role="alert" hace que los lectores de pantalla lo lean -->
             <div id="contenedor-mensaje-inicio-sesion" role="alert" hidden>
                 <p id="mensaje-inicio-sesion"></p>
             </div>

@@ -11,6 +11,9 @@
     <body>
         <header>
             <nav>
+                <button type="button" id="boton-menu" aria-label="Menú" aria-expanded="false">
+                    <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
+                </button>
                 <ul>
                     <li class="activo">
                         <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
@@ -21,8 +24,7 @@
                     <li>
                         <a href="./info.html"><button id="boton-info">Info</button></a>
                     </li>
-                    <!-- en esta carpeta (admin, sin inicio de sesión) la ve todo el mundo; en adminConInicio solo los superadministradores -->
-                    <li id="pestana-administradores">
+                    <li id="pestana-administradores" hidden>
                         <a href="./listar_administradores.html"><button id="boton-administradores">Administradores</button></a>
                     </li>
                     <li>
@@ -33,23 +35,6 @@
         </header>
         <main>  
             <section id="section-advertencias-inicio">
-                <div class="advertencia-mensaje">
-                    <svg class="icono"><use href="./icons/spline.svg#icon-warning"></use></svg>
-                    <p>Queda contenido por traducir</p>
-                    <button>Completar traducción</button>
-                </div>
-                <div class="advertencia-mensaje">
-                    <svg class="icono"><use href="./icons/spline.svg#icon-warning"></use></svg>
-                    <p>Inserción fallida en la tabla ...</p>
-                </div>
-                <div class="advertencia-mensaje">
-                    <svg class="icono"><use href="./icons/spline.svg#icon-warning"></use></svg>
-                    <p>Error crítico: Tabla ... no encontrada</p>
-                </div>
-                <div class="advertencia-mensaje">
-                    <svg class="icono"><use href="./icons/spline.svg#icon-warning"></use></svg>
-                    <p>Hay respuestas a las que les queda contenido por definir</p>
-                </div>
             </section>
         </main>
         <footer>
@@ -61,6 +46,23 @@
                 </span>
             </button>
         </footer>
+        <dialog id="dialogo-detalle-aviso" class="dlg-borrar-etapa">
+            <h2 id="titulo-detalle-aviso"></h2>
+            <p id="explicacion-detalle-aviso"></p>
+            <div id="lista-detalle-aviso">
+            </div>
+            <div class="acciones">
+                <button type="button" id="boton-cerrar-detalle-aviso">Cerrar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-quitar-produccion" class="dlg-borrar-etapa">
+            <h2>Quitar de producción</h2>
+            <p>El juego dejará de estar disponible para los jugadores hasta que lo vuelvas a poner en producción. ¿Quieres continuar?</p>
+            <div class="acciones">
+                <button type="button" id="boton-cancelar-quitar-produccion">Cancelar</button>
+                <button type="button" id="boton-confirmar-quitar-produccion">Quitar</button>
+            </div>
+        </dialog>
         <script type="module" src="./js/vistas/VInicio.js"></script>
     </body>
 </html>
