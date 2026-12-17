@@ -45,8 +45,7 @@ a:focus-visible, button:focus-visible, select:focus-visible {
 }
 
 main {
-    width: 92%;
-    max-width: var(--ancho-pagina);
+    width: var(--ancho-pagina);
     margin: 0 auto;
     padding: var(--espacio-xl) 0 var(--espacio-xxl);
     display: flex;
@@ -132,6 +131,7 @@ nav ul li:not(.activo):hover {
     display: flex;
     align-items: center;
     gap: var(--espacio-m);
+    width: 47.337278106508875739644970414201%; /* ancho: 640px caja padre: 1352px = 47.337278106508875739644970414201 */
 }
 
 .formulario label {
@@ -139,7 +139,8 @@ nav ul li:not(.activo):hover {
 }
 
 select {
-    width: 280px;
+    flex: 1;
+    min-width: 0;
     height: var(--alto-control);
     padding: var(--espacio-s) var(--espacio-m);
     border: var(--borde) solid var(--rojo-oscuro);
@@ -255,7 +256,7 @@ tr:nth-child(even) td { /* las filas pares de la tabla */
 
 .filtros {
     display: grid;
-    grid-template-columns: 360px 1fr;
+    grid-template-columns: 26.946107784431137724550898203593% 1fr; /* ancho: 360px caja padre: 1336px = 26.946107784431137724550898203593 */
     gap: var(--espacio-s) var(--espacio-l);
     margin-top: var(--espacio-m);
     font-size: var(--texto-s);
@@ -289,17 +290,81 @@ tr:nth-child(even) td { /* las filas pares de la tabla */
     font-style: italic;
 }
 
-@media (max-width: 760px) {
-    .fila, .filtros {
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .formulario {
+        gap: var(--espacio-s);
+        width: 65.625%; /* ancho: 588px caja padre: 896px = 65.625 */
+    }
+
+    select {
+        padding: var(--espacio-s);
+    }
+
+    .filtros {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    main {
+        padding: var(--espacio-l) 0;
+    }
+
+    h1 {
+        font-size: var(--titulo-s);
+    }
+
+    nav {
+        padding: var(--espacio-s);
+    }
+
+    .tarjeta {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--espacio-m);
+    }
+
+    .boton {
+        text-align: center;
     }
 
     .formulario {
         flex-direction: column;
         align-items: stretch;
+        width: auto;
     }
 
     select {
-        width: auto;
+        flex: none;
+    }
+
+    .fila {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-xs);
+    }
+
+    .pregunta, .respuesta {
+        padding: var(--espacio-s);
+    }
+
+    th, td {
+        padding: var(--espacio-s);
+        font-size: var(--texto-s);
+    }
+
+    td:not(:first-child) {
+        overflow-wrap: anywhere; /* parte los códigos muy largos para que no se salgan */
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    main {
+        padding: var(--espacio-m) 0;
+    }
+
+    nav {
+        padding: var(--espacio-xs) var(--espacio-l);
     }
 }
