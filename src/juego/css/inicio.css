@@ -8,7 +8,6 @@ main {
         "partida mensaje dado";
     gap: var(--espacio-xxl);
     align-items: end;
-    width: 90%;
 }
 
 #section-titulo {

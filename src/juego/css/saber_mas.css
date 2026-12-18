@@ -3,7 +3,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--espacio-xl) var(--espacio-xxxl);
-    padding-bottom: var(--espacio-xxl);
+    padding: var(--espacio-xxl) 0;
 }
 
 header {
@@ -38,6 +38,7 @@ section h1 {
 
 section p, section ul, section ol {
     margin: var(--espacio-l) 0;
+    padding: 0 0 0 var(--espacio-xxl);
     font-size: var(--texto-l);
 }
 
@@ -217,11 +218,7 @@ footer {
     }
 }
 
-@media (max-width: 770px) {
-    header {
-        position: static; /* en móvil el menú ocupa varias líneas y taparía los títulos */
-    }
-
+@media (max-width: 1290px){
     .tarjeta {
         flex-direction: column;
         align-items: flex-start;
@@ -232,10 +229,22 @@ footer {
     }
 
     .div-img-tarjeta {
-        width: 100%;
+        width: 60%;
+        margin: 0 auto;
     }
 
     .div-imagen-sections img {
         width: 100%;
+    }
+
+    .div-imagen-sections{
+        width: 50%;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 770px) {
+    header {
+        position: static; /* en móvil el menú ocupa varias líneas y taparía los títulos */
     }
 }
