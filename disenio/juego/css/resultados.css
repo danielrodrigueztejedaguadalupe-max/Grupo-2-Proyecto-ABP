@@ -6,7 +6,7 @@ main {
     flex: 1;
     min-height: 0; /* permite que se haga más pequeño que su contenido, sin esto la lista no tendría scroll */
     display: grid;
-    grid-template-columns: 1fr 400px;
+    grid-template-columns: 1fr 28.571428571428571428571428571429%; /* ancho: 400px caja padre: 1400px = 28.571428571428571428571428571429 */
     grid-template-rows: 100%;
     gap: var(--espacio-xxl);
     padding: var(--espacio-xl) 0;
@@ -120,4 +120,47 @@ main {
 
 #boton-lanzar-dado:hover {
     filter: brightness(1.2);
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    body {
+        height: auto;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    #caja-hecha-para-meter-un-scroll {
+        flex: none;
+        height: 50vh; /* alto fijo para que el camino siga teniendo su scroll */
+    }
+}
+
+@media (max-width: 770px) {
+    #caja-hecha-para-meter-un-scroll {
+        padding: var(--espacio-m);
+    }
+
+    #your-way {
+        padding-right: var(--espacio-s);
+    }
+
+    .circulo {
+        width: 140px;
+        height: 140px;
+    }
+
+    .numerito {
+        font-size: var(--titulo-m);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    #caja-hecha-para-meter-un-scroll {
+        height: 65vh;
+    }
 }

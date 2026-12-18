@@ -10,6 +10,11 @@
     </head>
     <body>
         <header>
+            <ul id="botones-letra">
+                <li>
+                    <button class="btn-letra" type="button" popovertarget="dlg-letra" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                </li>
+            </ul>
             <h1>ADMINISTRACIÓN JUEGO DEL DADO</h1>
         </header>
         <main>
@@ -18,7 +23,10 @@
                     <label for="usuario">Usuario:</label>
                     <input type="text" id="usuario" maxlength="40" autocomplete="username"/>
                     <label for="password">Contraseña:</label>
-                    <input type="password" id="password" autocomplete="current-password"/>
+                    <div class="campo-password">
+                        <input type="password" id="password" autocomplete="current-password"/>
+                        <button class="boton-ver-password" type="button" aria-label="Mostrar contraseña"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
+                    </div>
                     <button type="submit" id="boton-inicio-sesion">Iniciar sesión</button>
                 </form>
                 <div id="contenedor-imagen-dado">
@@ -28,5 +36,23 @@
         </main>
         <footer>
         </footer>
+        <dialog id="dlg-letra" class="dlg-lente" aria-labelledby="titulo-letra" popover>
+            <form>
+                <h2 id="titulo-letra">Elige un tamaño de letra</h2>
+                <label>
+                    <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> Pequeña
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="normal" checked> <span class="muestra-normal">aA</span> Normal
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> Grande
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-letra">Cancelar</button>
+                    <button type="button" popovertarget="dlg-letra">Aceptar</button>
+                </div>
+            </form>
+        </dialog>
     </body>
 </html>

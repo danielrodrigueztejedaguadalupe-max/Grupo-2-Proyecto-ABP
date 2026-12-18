@@ -16,11 +16,11 @@ main {
 }
 
 #section-titulo h1 {
-    font-size: var(--titulo-xxl);
+    font-size: var(--titulo-xl);
 }
 
 #section-titulo h2 {
-    font-size: var(--titulo-xl);
+    font-size: var(--titulo-l);
 }
 
 #section-partida {
@@ -53,10 +53,6 @@ main {
     color: var(--beige-claro);
     font-size: var(--titulo-s);
     animation: latido 4.2s ease-in-out infinite;
-}
-
-#section-partida a {
-    display: grid;
 }
 
 #section-mensaje {
@@ -92,4 +88,65 @@ main {
 #section-dado img {
     display: block;
     width: 280px;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    main {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:"titulo titulo""partida dado""mensaje mensaje";
+        align-content: start; /* junta las filas arriba, sin esto se estiran hasta llenar la pantalla */
+        align-items: center;
+    }
+
+    #section-dado {
+        justify-self: center;
+    }
+
+    #section-dado img {
+        width: 240px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1280px) {
+    #section-partida p {
+        font-size: var(--titulo-s);
+    }
+
+    #section-partida input, .contenedor-mensaje-informativo {
+        font-size: var(--texto-l);
+    }
+
+    .contenedor-mensaje-informativo {
+        padding: var(--espacio-l);
+    }
+
+    .contenedor-mensaje-informativo h2 {
+        font-size: var(--titulo-s);
+    }
+}
+
+@media (max-width: 770px) {
+    main {
+        grid-template-columns: 100%; /* con 1fr la columna crece si una palabra larga no cabe */
+        grid-template-areas:"titulo""partida""mensaje""dado";
+        gap: var(--espacio-xl);
+    }
+    #section-dado img {
+        width: 180px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    main {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:"titulo titulo""partida dado""mensaje mensaje";
+        gap: var(--espacio-l);
+    }
+
+    #section-dado img {
+        width: 140px;
+    }
 }

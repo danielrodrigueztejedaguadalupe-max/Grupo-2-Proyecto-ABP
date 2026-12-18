@@ -117,10 +117,6 @@ main {
     opacity: 1;
 }
 
-#section-informativo-confirmar a {
-    display: grid;
-}
-
 #boton-confirmar {
     padding: var(--espacio-m) var(--espacio-xl);
     border-radius: var(--radio-m);
@@ -141,4 +137,54 @@ main {
 
 #contenido-info-partida ul {
     margin: var(--espacio-s) 0 0 var(--espacio-l);
+}
+
+/* MEDIAS QUERIES */
+
+@media (min-width: 768px) and (max-width: 1280px) {
+    #section-progreso h1, #section-progreso h2 {
+        font-size: var(--titulo-m);
+    }
+
+    #volver {
+        font-size: var(--texto-l);
+    }
+
+    #section-pregunta h1 {
+        font-size: var(--titulo-l);
+    }
+
+    .respuesta, #caja-bloqueo {
+        font-size: var(--titulo-s);
+    }
+
+    .respuesta {
+        min-height: 100px;
+    }
+}
+
+@media (max-width: 770px) {
+    #section-pregunta h1 {
+        font-size: var(--titulo-s);
+    }
+
+    #section-respuestas {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-m);
+    }
+
+    .respuesta {
+        padding: var(--espacio-m) var(--espacio-xl);
+    }
+
+    #section-informativo-confirmar {
+        flex-direction: column;
+        gap: var(--espacio-m);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    #section-respuestas {
+        grid-template-columns: 1fr 1fr;
+    }
 }

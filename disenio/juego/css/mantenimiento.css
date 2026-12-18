@@ -1,0 +1,36 @@
+main {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-xxl);
+}
+
+#section-mantenimiento {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-l);
+}
+
+#section-mantenimiento p {
+    color: var(--gris-oscuro);
+    font-size: var(--texto-l);
+}
+
+#section-dado img {
+    display: block;
+    width: 280px;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 770px) {
+    main {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #section-dado img {
+        width: 180px;
+    }
+}

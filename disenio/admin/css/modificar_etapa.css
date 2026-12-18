@@ -3,7 +3,7 @@ body {
 }
 
 main, footer {
-    width: 92%;
+    width: 92%; /* ancho: 1748px caja padre: 1900px = 92 */
 }
 
 main {
@@ -203,4 +203,80 @@ footer {
 .boton-recuperar, .boton-eliminar-backlog {
     background-color: var(--rojo-oscuro);
     color: var(--rosa-claro);
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .filtros-respuesta {
+        grid-template-columns: auto; /* un grupo debajo del otro */
+    }
+}
+
+@media (max-width: 1280px) and (orientation: portrait) {
+    .fila-respuesta {
+        grid-template-columns: 1fr auto auto auto auto;
+    }
+
+    .fila-respuesta .campo-traducible {
+        grid-column: 1 / -1; /* ocupa la fila entera */
+        order: 1; /* lo pone el último, debajo del nombre y los botones */
+    }
+}
+
+@media (max-width: 767px) {
+
+    #boton-volver {
+        position: static; /* se coloca encima del título para no taparlo */
+        display: block;
+        margin-bottom: var(--espacio-s);
+    }
+
+    #titulo-etapa {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .pregunta, .respuesta {
+        padding: var(--espacio-s);
+    }
+
+    .fila-pregunta {
+        grid-template-columns: 1fr auto auto auto;
+    }
+
+    .fila-pregunta .campo-traducible {
+        grid-column: 1 / -1;
+        order: 1;
+    }
+
+    .select-categoria {
+        grid-column: 1 / -1; /* la barrera ocupa su propia línea */
+        order: 2;
+        width: auto;
+    }
+
+    .fila-respuesta {
+        grid-template-columns: 1fr auto auto auto;
+    }
+
+    .grupo-filtros {
+        flex-wrap: wrap;
+        gap: var(--espacio-s) var(--espacio-m);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    body {
+        height: auto; /* quita el 100vh para que haga scroll la página entera */
+    }
+
+    .fila-respuesta {
+        grid-template-columns: 1fr auto auto auto auto;
+    }
+
+    .fila-respuesta .campo-traducible {
+        grid-column: 1 / -1; /* ocupa la fila entera */
+        order: 1; /* lo pone el último, debajo del nombre y los botones */
+    }
 }

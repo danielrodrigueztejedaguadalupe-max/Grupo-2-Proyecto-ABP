@@ -2,34 +2,44 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--espacio-xl) 64px;
-    padding-bottom: var(--espacio-xxl);
+    gap: var(--espacio-xl) var(--espacio-xxxl);
+    padding: var(--espacio-xxl) 0;
 }
 
 header {
     position: sticky; /* se queda fijo al bajar por la página */
     top: 0;
     z-index: 10;
-    width: 100%;
+    width: var(--ancho-header);
 }
 
 main {
-    width: 800px;
+    width: var(--ancho-main-saber-mas);
     margin: 0;
     padding: 0;
 }
 
+p{
+    font-size: var(--texto-l);
+}
+
+aside{
+    font-size: var(--texto-l);
+}
+
 section {
     margin-bottom: var(--espacio-xxl);
-    scroll-margin-top: 104px;
+    scroll-margin-top: var(--margen-scroll-automatico);
 }
 
 section h1 {
-    font-size: var(--titulo-m);
+    font-size: var(--titulo-l);
 }
 
 section p, section ul, section ol {
     margin: var(--espacio-l) 0;
+    padding: 0 0 0 var(--espacio-xxl);
+    font-size: var(--texto-l);
 }
 
 .cajita-enfasis-informativa {
@@ -54,7 +64,7 @@ section p, section ul, section ol {
 
 .div-imagen-sections img {
     display: block;
-    width: 480px;
+    width: var(--ancho-imagenes-sections-saber-mas);
     margin: var(--espacio-l) auto;
     border-radius: var(--radio-m);
 }
@@ -74,13 +84,14 @@ section p, section ul, section ol {
 
 .ol-chulo li::before {
     content: counter(item); /* escribe el número del contador */
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+    flex-shrink: 0; /* sin esto, si el texto es largo, el círculo se aplasta */
+    width: var(--tamaño-iconos-contadores);
+    height: var(--tamaño-iconos-contadores);
+    border-radius: var(--radio-iconos);
     background-color: var(--rojo-claro);
     color: var(--blanco);
     font-weight: bold;
-    line-height: 32px;
+    line-height: var(--tamaño-iconos-contadores);
     text-align: center;
 }
 
@@ -96,7 +107,7 @@ section p, section ul, section ol {
     margin-bottom: var(--espacio-m);
 }
 
-.ul-svg li.li-punto {
+.ul-svg li[data-es] {
     display: list-item;
     margin: 0 0 var(--espacio-s) var(--espacio-l);
     list-style: disc;
@@ -107,7 +118,7 @@ section p, section ul, section ol {
 }
 
 .ul-svg h3 {
-    font-size: var(--texto-m);
+    font-size: var(--texto-l);
 }
 
 .ul-svg p {
@@ -129,10 +140,11 @@ section p, section ul, section ol {
 .tarjeta:hover {
     transform: translateX(var(--espacio-m));
 }
-
+.div-img-tarjeta{
+    width: var(--ancho-imagenes-tarjetas-saber-mas);
+}
 .div-img-tarjeta img {
-    display: block;
-    width: 160px;
+    width: 100%;
     border-radius: var(--radio-s);
 }
 
@@ -142,9 +154,11 @@ section p, section ul, section ol {
 
 aside {
     position: sticky;
-    top: 104px;
+    top: var(--separacion-vertical-aside-saber-mas);
     align-self: flex-start;
-    width: 320px;
+    width: var(--ancho-aside-saber-mas);
+    max-height: calc(100vh - var(--separacion-vertical-aside-saber-mas)); /* como mucho el alto de la pantalla, quitando lo que baja desde arriba */
+    overflow-y: auto; /* si la letra es grande y no cabe, tiene su propio scroll */
 }
 
 aside h2 {
@@ -179,4 +193,58 @@ footer {
     font-size: var(--texto-s);
     font-style: italic;
     text-align: center;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .principal {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: var(--espacio-xl);
+    }
+
+    main, aside {
+        width: var(--ancho-pagina);
+        margin: 0 auto;
+    }
+
+    main {
+        order: 1; /* el texto después del índice */
+    }
+
+    aside {
+        position: static;
+    }
+}
+
+@media (max-width: 1290px){
+    .tarjeta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tarjeta:hover {
+        transform: none;
+    }
+
+    .div-img-tarjeta {
+        width: 60%;
+        margin: 0 auto;
+    }
+
+    .div-imagen-sections img {
+        width: 100%;
+    }
+
+    .div-imagen-sections{
+        width: 50%;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 770px) {
+    header {
+        position: static; /* en móvil el menú ocupa varias líneas y taparía los títulos */
+    }
 }

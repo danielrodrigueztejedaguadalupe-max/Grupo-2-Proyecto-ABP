@@ -11,7 +11,15 @@
 
 
 html{
-        font-size: 12px; /* 1rem vale 12px, cambiando esto cambia el tamaño de toda la letra */
+    font-size: 16px; /* 1rem vale 16px, cambiando esto cambia el tamaño de toda la letra */
+}
+
+html[data-letra="pequeño"] { /* data-letra lo pone el JS al elegir en el diálogo del botón aA */
+    font-size: 14px;
+}
+
+html[data-letra="grande"] {
+    font-size: 20px;
 }
 
 body {
@@ -65,15 +73,19 @@ button:disabled {
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
     outline: var(--borde) solid var(--azul-claro);
-    outline-offset: 2px;
+    outline-offset: var(--espacio-xxs);
 }
 
 .icono {
     display: block;
-    width: 24px;
-    height: 24px;
+    width: var(--icono-m);
+    height: var(--icono-m);
     flex-shrink: 0;
     color: inherit;
+}
+
+.corto { /* .largo es el texto entero y .corto su versión corta (ES, EN o un icono), que sale en móvil */
+    display: none;
 }
 
 @keyframes latido {
@@ -133,8 +145,8 @@ main {
 }
 
 .cuadro-mantenimiento .icono {
-    width: 220px;
-    height: 220px;
+    width: var(--ancho-icono-mantenimiento);
+    height: var(--alto-icono-mantenimiento);
 }
 
 nav {
@@ -144,6 +156,7 @@ nav {
 
 nav ul {
     display: flex;
+    flex-wrap: wrap; /* si no caben, los botones bajan a otra línea */
     gap: var(--espacio-m);
     list-style: none;
 }
@@ -164,7 +177,7 @@ nav ul li:hover, #nav-principal button:hover {
     filter: brightness(0.95);
 }
 
-nav ul li:nth-last-child(3) { /* el tercero empezando por el final (Español), con su margin empuja los tres últimos a la derecha */
+nav ul li:nth-last-child(4) { /* el cuarto empezando por el final (aA), con su margin empuja los cuatro últimos a la derecha */
     margin-left: auto;
 }
 
@@ -173,7 +186,7 @@ nav ul li.boton-deshabilitado {
     color: var(--gris-oscuro);
 }
 
-nav ul li button, #nav-principal button span {
+nav ul li button, #nav-principal button > span { /* > solo coge el span de fuera, no el ES o EN de dentro */
     display: block;
     margin: calc(var(--espacio-s) * -1) calc(var(--espacio-m) * -1); /* calc pone la variable en negativo: agranda la zona del clic sin que crezca el botón */
     padding: var(--espacio-s) var(--espacio-m);
@@ -247,17 +260,34 @@ nav ul li button, #nav-principal button span {
 
 .dlg-lente input[type="radio"] {
     appearance: none; /* quita el dibujo del navegador para poder hacer el nuestro */
-    width: 14px;
-    height: 14px;
-    border: 2px solid var(--rojo-oscuro);
-    border-radius: 50%;
+    width: var(--espacio-m);
+    height: var(--espacio-m);
+    border: var(--espacio-xxs) solid var(--rojo-oscuro);
+    border-radius: var(--radio-iconos);
     background-color: var(--blanco);
     cursor: pointer;
 }
 
 .dlg-lente input[type="radio"]:checked {
     background-color: var(--rojo-oscuro);
-        box-shadow: inset 0 0 0 2px var(--blanco); /* borde blanco por dentro, para que se vea relleno solo el centro */
+        box-shadow: inset 0 0 0 var(--espacio-xxs) var(--blanco); /* borde blanco por dentro, para que se vea relleno solo el centro */
+}
+
+.muestra-pequeño, .muestra-normal, .muestra-grande {
+    width: var(--espacio-xxl); /* todas igual de anchas para que el texto de después quede alineado */
+    font-weight: bold;
+}
+
+.muestra-pequeño { /* en px para que se vea el tamaño de verdad, aunque ya haya otro elegido */
+    font-size: 14px;
+}
+
+.muestra-normal {
+    font-size: 16px;
+}
+
+.muestra-grande {
+    font-size: 20px;
 }
 
 .acciones {
@@ -284,4 +314,107 @@ nav ul li button, #nav-principal button span {
 
 dialog br {
     display: none;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .cuadro-mantenimiento {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cuadro-mantenimiento h1 {
+        font-size: var(--titulo-l);
+    }
+
+    .cuadro-mantenimiento .icono {
+        height: auto;
+        aspect-ratio: 1; /* el alto igual que el ancho */
+    }
+}
+
+@media (max-width: 940px) { /* el menú más largo (registro con letra grande) necesita 937px; por debajo sale la versión corta para que no salte de línea */
+    .largo {
+        display: none;
+    }
+
+    .corto {
+        display: block;
+    }
+}
+
+@media (max-width: 770px) {
+    html {
+        font-size: 14px;
+    }
+
+    html[data-letra="pequeño"] {
+        font-size: 12px;
+    }
+
+    html[data-letra="grande"] {
+        font-size: 18px;
+    }
+
+    h1, h2 {
+        overflow-wrap: break-word; /* con la letra grande, las palabras muy largas se parten para no salirse */
+    }
+
+    nav ul {
+        gap: var(--espacio-s);
+    }
+
+    nav ul li, nav ul li button {
+        padding: var(--espacio-s); /* menos relleno a los lados para que quepan todos en una línea */
+    }
+
+    nav ul li button {
+        margin: calc(var(--espacio-s) * -1);
+    }
+
+    #nav-principal, .nav-izquierda, .nav-derecha {
+        flex-wrap: wrap; /* en el menú de la partida no caben todos los botones en una línea */
+        gap: var(--espacio-s);
+    }
+
+    nav {
+        padding: var(--espacio-s);
+    }
+
+    #btn-abrir-menu {
+        margin: var(--espacio-s);
+    }
+
+    main {
+        padding: var(--espacio-l) 0;
+    }
+
+    .cuadro-mantenimiento {
+        padding: var(--espacio-l);
+    }
+
+    .cuadro-mantenimiento h1 {
+        font-size: var(--titulo-m);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    nav {
+        padding: var(--espacio-s) var(--espacio-l);
+    }
+
+    #btn-abrir-menu {
+        margin: var(--espacio-s) var(--espacio-l);
+    }
+
+    main {
+        padding: var(--espacio-l) 0;
+    }
+
+    .cuadro-mantenimiento {
+        flex-direction: row;
+        padding: var(--espacio-l);
+        text-align: left;
+    }
 }

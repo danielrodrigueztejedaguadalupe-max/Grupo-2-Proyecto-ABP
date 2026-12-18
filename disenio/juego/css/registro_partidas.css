@@ -38,7 +38,7 @@ main {
 .tarjeta-partida {
     flex-shrink: 0;
     display: grid;
-    grid-template-columns: 1fr 480px;
+    grid-template-columns: 1fr 36.474164133738601823708206686930%; /* ancho: 480px caja padre: 1316px = 36.474164133738601823708206686930 */
     gap: var(--espacio-l);
     padding: var(--espacio-l);
     border-radius: var(--radio-m);
@@ -125,4 +125,38 @@ main {
 .pregunta-camino {
     font-weight: bold;
     font-style: italic;
+}
+
+/* MEDIAS QUERIES */
+
+/* TABLETS: la tarjeta en una columna */
+
+@media (max-width: 1280px) {
+    .tarjeta-partida {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOVIL: los estados y las cajitas uno debajo de otro */
+
+@media (max-width: 770px) {
+    #section-listar-partidas {
+        padding-right: var(--espacio-s);
+    }
+
+    .cajita-estados, .div-4-cajitas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOVIL TUMBADO */
+
+@media (orientation: landscape) and (max-height: 440px) {
+    body {
+        height: auto;
+    }
+
+    #section-listar-partidas {
+        max-height: 65vh;
+    }
 }
