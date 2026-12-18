@@ -140,7 +140,7 @@ main {
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 770px) {
     #caja-hecha-para-meter-un-scroll {
         padding: var(--espacio-m);
     }

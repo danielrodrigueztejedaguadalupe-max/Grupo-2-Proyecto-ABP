@@ -5,6 +5,7 @@ import { MEstados } from "./modelos/MEstados.js";
 import { MBarrera } from "./modelos/MBarrera.js";
 import { MSesion } from "./modelos/MSesion.js";
 import { MAdministrador } from "./modelos/MAdministrador.js";
+import { MLetra } from "./modelos/MLetra.js";
 
 export class Controlador {
 
@@ -16,6 +17,17 @@ export class Controlador {
   mBarrera = new MBarrera();
   mSesion = new MSesion();
   mAdministrador = new MAdministrador();
+  mLetra = new MLetra();
+
+  // TAMAÑO DE LETRA
+
+  obtenerTamanoLetra() {
+    return this.mLetra.obtenerTamanoLetra();
+  }
+
+  guardarTamanoLetra(tamano) {
+    return this.mLetra.guardarTamanoLetra(tamano);
+  }
 
   // SESIÓN
 

@@ -24,7 +24,7 @@ main {
 
 /* MEDIAS QUERIES */
 
-@media (max-width: 767px) {
+@media (max-width: 770px) {
     main {
         flex-direction: column;
         justify-content: center;

@@ -4,6 +4,7 @@ import AllProfanity from "https://esm.sh/allprofanity"; // librería externa que
 AllProfanity.loadLanguage("spanish");
 
 const MODOS_LENTE = ["original", "protanopia", "deuteranopia", "tritanopia"];
+const TAMANOS_LETRA = ["pequeño", "normal", "grande"];
 
 export class MPartida {
 
@@ -24,6 +25,17 @@ export class MPartida {
     const modoValido = MODOS_LENTE.includes(modo) ? modo : "original";
     localStorage.setItem("lente-daltonismo", modoValido);
     return modoValido;
+  }
+
+  obtenerTamanoLetra() {
+    const tamano = localStorage.getItem("tamano-letra");
+    return TAMANOS_LETRA.includes(tamano) ? tamano : "normal";
+  }
+
+  guardarTamanoLetra(tamano) {
+    const tamanoValido = TAMANOS_LETRA.includes(tamano) ? tamano : "normal";
+    localStorage.setItem("tamano-letra", tamanoValido);
+    return tamanoValido;
   }
 
   censurarNombre(nombre) {

@@ -55,38 +55,6 @@
             ];
         }
 
-        // pone o quita el juego de producción; produccion llega por POST en JSON (true o false)
-        public function cambiarProduccion(){
-            if($_SERVER['REQUEST_METHOD'] !== 'POST'){
-                return [
-                    'ok' => false,
-                    'mensaje' => 'Hay que enviar los datos por POST'
-                ];
-            }
-
-            $datos = json_decode(file_get_contents('php://input'), true); // php://input es el cuerpo de la petición; el JSON no llega en $_POST
-            $produccion = $datos['produccion'] ?? null;
-
-            if(!is_bool($produccion)){
-                return [
-                    'ok' => false,
-                    'mensaje' => 'No se ha indicado el estado de producción'
-                ];
-            }
-
-            if(file_put_contents(ARCHIVO_PRODUCCION, $produccion ? '1' : '0') === false){
-                return [
-                    'ok' => false,
-                    'mensaje' => 'No se ha podido guardar el estado de producción'
-                ];
-            }
-
-            return [
-                'ok' => true,
-                'produccion' => $produccion
-            ];
-        }
-
         // devuelve todas las preguntas con sus respuestas, marcando las bloqueadas para esta vida
         // estados llega por GET con los ids de la vida separados por comas ("2,5,8...")
         public function obtenerPreguntas(){

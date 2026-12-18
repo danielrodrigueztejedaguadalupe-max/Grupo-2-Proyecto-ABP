@@ -1,6 +1,27 @@
 header {
-    padding: var(--espacio-xxl) 0 var(--espacio-l);
+    padding: var(--espacio-l) 0;
     text-align: center;
+}
+
+#botones-letra {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--espacio-s);
+    margin: 0 var(--espacio-l) var(--espacio-m);
+    color: var(--rojo-oscuro);
+    list-style: none;
+}
+
+#botones-letra li {
+    border-radius: var(--radio-s);
+}
+
+#botones-letra li:hover {
+    background-color: var(--beige-oscuro);
+}
+
+#botones-letra button {
+    padding: var(--espacio-s) var(--espacio-m);
 }
 
 header h1 {

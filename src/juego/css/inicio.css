@@ -8,6 +8,7 @@ main {
         "partida mensaje dado";
     gap: var(--espacio-xxl);
     align-items: end;
+    width: 90%;
 }
 
 #section-titulo {
@@ -16,11 +17,11 @@ main {
 }
 
 #section-titulo h1 {
-    font-size: var(--titulo-xxl);
+    font-size: var(--titulo-xl);
 }
 
 #section-titulo h2 {
-    font-size: var(--titulo-xl);
+    font-size: var(--titulo-l);
 }
 
 #section-partida {
@@ -101,14 +102,6 @@ main {
         align-items: center;
     }
 
-    #section-titulo h1 {
-        font-size: var(--titulo-xl);
-    }
-
-    #section-titulo h2 {
-        font-size: var(--titulo-l);
-    }
-
     #section-dado {
         justify-self: center;
     }
@@ -136,21 +129,12 @@ main {
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 770px) {
     main {
-        grid-template-columns: 1fr;
+        grid-template-columns: 100%; /* con 1fr la columna crece si una palabra larga no cabe */
         grid-template-areas:"titulo""partida""mensaje""dado";
         gap: var(--espacio-xl);
     }
-
-    #section-titulo h1 {
-        font-size: var(--titulo-l);
-    }
-
-    #section-titulo h2 {
-        font-size: var(--titulo-s);
-    }
-
     #section-dado img {
         width: 180px;
     }

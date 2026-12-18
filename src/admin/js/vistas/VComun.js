@@ -5,6 +5,8 @@ const controlador = new Controlador(); // objeto Controlador, sirve para llamar 
 
 // prepara el menú, igual en todas las páginas: la pestaña "Administradores" está oculta en el HTML y solo se enseña al superadministrador
 export async function iniciarComun() {
+  iniciarLetra();
+
   let superadmin = false;
   try {
     superadmin = await controlador.esSuperadministrador();
@@ -21,6 +23,36 @@ export async function iniciarComun() {
   const pestana = document.getElementById("pestana-administradores");
   if (superadmin) pestana.hidden = false;
   else pestana.remove();
+}
+
+// el CSS cambia el font-size del html según data-letra; el normal no lleva atributo
+// tamano ("pequeño", "normal" o "grande")
+function aplicarTamanoLetra(tamano) {
+  if (tamano === "normal") document.documentElement.removeAttribute("data-letra");
+  else document.documentElement.dataset.letra = tamano;
+}
+
+function cambiarLetra(tamano) {
+  aplicarTamanoLetra(controlador.guardarTamanoLetra(tamano));
+}
+
+// pone el tamaño de letra guardado y prepara el botón aA, que abre el diálogo para elegirlo
+export function iniciarLetra() {
+  const dialogo = document.querySelector('dialog[aria-labelledby="titulo-letra"]');
+
+  document.querySelector(".btn-letra").addEventListener("click", () => {
+    const tamano = controlador.obtenerTamanoLetra();
+    dialogo.querySelector(`input[name="letra"][value="${tamano}"]`).checked = true; // marca el tamaño que ya está puesto
+    dialogo.returnValue = "";
+    dialogo.showModal();
+  });
+
+  dialogo.addEventListener("close", () => {
+    if (dialogo.returnValue !== "aplicar") return; // con Cancelar o Escape no cambia nada
+    cambiarLetra(dialogo.querySelector('input[name="letra"]:checked').value);
+  });
+
+  aplicarTamanoLetra(controlador.obtenerTamanoLetra());
 }
 
 // muestra u oculta la contraseña al pulsar el ojo

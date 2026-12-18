@@ -54,19 +54,19 @@
     --radio-iconos: 50%;
 
     --ancho-icono-mantenimiento: 16.871165644171779141104294478528%; /* ancho: 220px caja padre: 1304px = 16.871165644171779141104294478528 */
-    --alto-icono-mantenimiento: 18.333333333333333333333333333333rem; /* 220px con la letra base de 12px */
+    --alto-icono-mantenimiento: 13.75rem; /* 220px con la letra base de 16px */
 
-    --ancho-main-saber-mas: 42.105263157894736842105263157895%; /* ancho: 800px caja padre: 1900px = 42.105263157894736842105263157895 */
+    --ancho-main-saber-mas: 47.368421052631578947368421052632%; /* ancho: 900px caja padre: 1900px = 47.368421052631578947368421052632 */
 
-    --margen-scroll-automatico: 8.6666666666666666666666666666667rem; /* 104px con la letra base de 12px */
+    --margen-scroll-automatico: 6.5rem; /* 104px con la letra base de 16px */
 
     --ancho-imagenes-sections-saber-mas: 60%; /* ancho: 480px caja padre: 800px = 60 */
     --ancho-imagenes-tarjetas-saber-mas: 21.276595744680851063829787234043%; /* ancho: 160px caja padre: 752px = 21.276595744680851063829787234043 */
 
-    --tamaño-iconos-contadores: 2.6666666666666666666666666666667rem; /* 32px con la letra base de 12px */
+    --tamaño-iconos-contadores: 2rem; /* 32px con la letra base de 16px */
 
-    --separacion-vertical-aside-saber-mas: 8.6666666666666666666666666666667rem; /* 104px con la letra base de 12px */
-    --ancho-aside-saber-mas: 16.842105263157894736842105263158%; /* ancho: 320px caja padre: 1900px = 16.842105263157894736842105263158 */
+    --separacion-vertical-aside-saber-mas: 6.5rem; /* 104px con la letra base de 16px */
+    --ancho-aside-saber-mas: 26.842105263157894736842105263158%; /* ancho: 510px caja padre: 1900px = 26.842105263157894736842105263158 */
 }
 
 :root[data-lente="protanopia"] { /* colores para daltonismo, el JS pone data-lente en el html al elegir uno */
@@ -111,7 +111,7 @@
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 770px) {
     :root {
         --ancho-pagina: 91.794871794871794871794871794872%; /* ancho: 358px caja padre: 390px = 91.794871794871794871794871794872 */
         --ancho-dialogo: 75.897435897435897435897435897436%; /* ancho: 296px caja padre: 390px = 75.897435897435897435897435897436 */

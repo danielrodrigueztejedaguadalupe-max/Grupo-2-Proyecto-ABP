@@ -163,7 +163,7 @@ main {
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 770px) {
     #section-pregunta h1 {
         font-size: var(--titulo-s);
     }

@@ -26,6 +26,9 @@
                     <a href="./listar_administradores.html"><button id="boton-administradores" aria-label="Administradores"><span>Administradores</span><svg class="icono"><use href="./icons/spline.svg#icon-user-admin"></use></svg></button></a>
                 </li>
                 <li>
+                    <button class="btn-letra" type="button" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                </li>
+                <li>
                     <a href="./index.html"><button id="boton-cerrar-sesion" aria-label="Cerrar Sesión"><span>Cerrar Sesión</span><svg class="icono"><use href="./icons/spline.svg#icon-log-out"></use></svg></button></a>
                 </li>
             </ul>
@@ -69,6 +72,24 @@
             <button type="button" id="boton-cancelar-vaciadas">Cancelar</button>
             <button type="button" id="boton-confirmar-vaciadas">Eliminar</button>
         </div>
+    </dialog>
+    <dialog class="dlg-lente" aria-labelledby="titulo-letra">
+        <form method="dialog">
+            <h2 id="titulo-letra">Elige un tamaño de letra</h2>
+            <label>
+                <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> Pequeña
+            </label>
+            <label>
+                <input type="radio" name="letra" value="normal"> <span class="muestra-normal">aA</span> Normal
+            </label>
+            <label>
+                <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> Grande
+            </label>
+            <div class="acciones">
+                <button value="cancelar">Cancelar</button>
+                <button value="aplicar">Aceptar</button>
+            </div>
+        </form>
     </dialog>
     <script type="module" src="./js/vistas/VModificarListado.js"></script>
 </body>

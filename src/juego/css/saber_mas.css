@@ -83,13 +83,14 @@ section p, section ul, section ol {
 
 .ol-chulo li::before {
     content: counter(item); /* escribe el número del contador */
-    width: var(--icono-m-contadores);
-    height: var(--icono-m-contadores);
+    flex-shrink: 0; /* sin esto, si el texto es largo, el círculo se aplasta */
+    width: var(--tamaño-iconos-contadores);
+    height: var(--tamaño-iconos-contadores);
     border-radius: var(--radio-iconos);
     background-color: var(--rojo-claro);
     color: var(--blanco);
     font-weight: bold;
-    line-height: var(--icono-m-contadores);
+    line-height: var(--tamaño-iconos-contadores);
     text-align: center;
 }
 
@@ -155,6 +156,8 @@ aside {
     top: var(--separacion-vertical-aside-saber-mas);
     align-self: flex-start;
     width: var(--ancho-aside-saber-mas);
+    max-height: calc(100vh - var(--separacion-vertical-aside-saber-mas)); /* como mucho el alto de la pantalla, quitando lo que baja desde arriba */
+    overflow-y: auto; /* si la letra es grande y no cabe, tiene su propio scroll */
 }
 
 aside h2 {
@@ -214,7 +217,11 @@ footer {
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 770px) {
+    header {
+        position: static; /* en móvil el menú ocupa varias líneas y taparía los títulos */
+    }
+
     .tarjeta {
         flex-direction: column;
         align-items: flex-start;

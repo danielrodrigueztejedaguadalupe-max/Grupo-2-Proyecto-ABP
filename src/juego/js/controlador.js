@@ -21,6 +21,15 @@ export class Controlador {
     return this.modelo.guardarModoLente(modo);
   }
 
+  // tamaño de letra
+  obtenerTamanoLetra() {
+    return this.modelo.obtenerTamanoLetra();
+  }
+
+  guardarTamanoLetra(tamano) {
+    return this.modelo.guardarTamanoLetra(tamano);
+  }
+
   censurarNombre(nombre) {
     return this.modelo.censurarNombre(nombre);
   }

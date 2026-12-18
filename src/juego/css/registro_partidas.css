@@ -139,7 +139,7 @@ main {
 
 /* MOVIL: los estados y las cajitas uno debajo de otro */
 
-@media (max-width: 767px) {
+@media (max-width: 770px) {
     #section-listar-partidas {
         padding-right: var(--espacio-s);
     }

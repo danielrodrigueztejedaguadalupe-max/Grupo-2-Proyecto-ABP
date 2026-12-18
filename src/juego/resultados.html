@@ -15,14 +15,17 @@
                 <a href="./registro_partidas.html">
                     <li><svg class="icono"><use href="./icons/spline.svg#icon-stats"></use></svg></li>
                 </a>
-                <a href="./saber_mas.html">
-                    <li data-es="Saber más" data-en="Learn more">Saber más</li>
+                <a href="./saber_mas.html" aria-label="Saber más">
+                    <li><span class="largo" data-es="Saber más" data-en="Learn more">Saber más</span><svg class="icono corto"><use href="./icons/spline.svg#icon-book"></use></svg></li>
                 </a>
+                <li>
+                    <button class="btn-letra" type="button" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                </li>
                 <li id="idioma-es">
-                    <button id="btnEs">Español</button>
+                    <button id="btnEs" aria-label="Español"><span class="largo">Español</span><span class="corto">ES</span></button>
                 </li>
                 <li id="idioma-en" class="boton-deshabilitado">
-                    <button id="btnEn">English</button>
+                    <button id="btnEn" aria-label="English"><span class="largo">English</span><span class="corto">EN</span></button>
                 </li>
                 <li>
                     <button class="btn-lente" type="button" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg></button>
@@ -93,6 +96,24 @@
             </form>
         </dialog>
 
+    <dialog class="dlg-lente" aria-labelledby="titulo-letra">
+        <form method="dialog">
+            <h2 id="titulo-letra" data-es="Elige un tamaño de letra" data-en="Choose a text size">Elige un tamaño de letra</h2>
+            <label>
+                <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> <span data-es="Pequeña" data-en="Small">Pequeña</span>
+            </label>
+            <label>
+                <input type="radio" name="letra" value="normal"> <span class="muestra-normal">aA</span> <span data-es="Normal" data-en="Normal">Normal</span>
+            </label>
+            <label>
+                <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> <span data-es="Grande" data-en="Large">Grande</span>
+            </label>
+            <div class="acciones">
+                <button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button>
+                <button value="aplicar" data-es="Aceptar" data-en="Accept">Aceptar</button>
+            </div>
+        </form>
+    </dialog>
     <script type="module" src="./js/vistas/VResultados.js"></script>
 </body>
 </html>

@@ -23,6 +23,17 @@ function aplicarModoLente(modo) {
   else document.documentElement.dataset.lente = modo;
 }
 
+// el CSS cambia el font-size del html según data-letra; el normal no lleva atributo
+// tamano ("pequeño", "normal" o "grande")
+function aplicarTamanoLetra(tamano) {
+  if (tamano === "normal") document.documentElement.removeAttribute("data-letra");
+  else document.documentElement.dataset.letra = tamano;
+}
+
+function cambiarLetra(tamano) {
+  aplicarTamanoLetra(controlador.guardarTamanoLetra(tamano));
+}
+
 function cambiarIdioma(idioma) {
   controlador.guardarIdioma(idioma);
   aplicarIdioma(idioma);
@@ -122,8 +133,28 @@ export function iniciarComun() {
     aplicarModoLente(controlador.guardarModoLente(elegido));
   });
 
+  // diálogo del tamaño de letra: funciona igual que el de las lentes
+  const dialogoLetra = document.querySelector('dialog[aria-labelledby="titulo-letra"]');
+
+  document.querySelectorAll(".btn-letra").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      if (!dialogoLetra) return;
+      const tamano = controlador.obtenerTamanoLetra();
+      const opcion = dialogoLetra.querySelector(`input[name="letra"][value="${tamano}"]`);
+      if (opcion) opcion.checked = true; // marca el tamaño que ya está puesto
+      dialogoLetra.returnValue = "";
+      dialogoLetra.showModal();
+    });
+  });
+
+  dialogoLetra?.addEventListener("close", () => {
+    if (dialogoLetra.returnValue !== "aplicar") return;
+    cambiarLetra(dialogoLetra.querySelector('input[name="letra"]:checked')?.value);
+  });
+
   aplicarIdioma(controlador.obtenerIdioma());
   aplicarModoLente(controlador.obtenerModoLente());
+  aplicarTamanoLetra(controlador.obtenerTamanoLetra());
   enlazarMenu();
 }
 
