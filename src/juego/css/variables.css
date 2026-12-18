@@ -25,12 +25,14 @@
     --titulo-xl: 4.5rem;
     --titulo-xxl: 8.5rem;
 
+    --espacio-xxs: 2px;
     --espacio-xs: 4px;
     --espacio-s: 8px;
     --espacio-m: 16px;
     --espacio-l: 24px;
     --espacio-xl: 32px;
     --espacio-xxl: 48px;
+    --espacio-xxxl: 64px;
 
     --radio-s: 4px;
     --radio-m: 8px;
@@ -39,8 +41,32 @@
     --borde: 3px;
     --alto-control: 24px;
 
-    --ancho-pagina: 1400px;
-    --ancho-dialogo: 650px;
+    --ancho-pagina: 73.684210526315789473684210526316%; /* ancho: 1400px caja padre: 1900px = 73.684210526315789473684210526316 */
+    --ancho-dialogo: 34.210526315789473684210526315789%; /* ancho: 650px caja padre: 1900px = 34.210526315789473684210526315789 */
+    --ancho-header: 100%;
+
+    --icono-xs: 16px;
+    --icono-s: 20px;
+    --icono-m: 24px;
+    --icono-l: 28px;
+    --icono-xl: 32px;
+
+    --radio-iconos: 50%;
+
+    --ancho-icono-mantenimiento: 16.871165644171779141104294478528%; /* ancho: 220px caja padre: 1304px = 16.871165644171779141104294478528 */
+    --alto-icono-mantenimiento: 18.333333333333333333333333333333rem; /* 220px con la letra base de 12px */
+
+    --ancho-main-saber-mas: 42.105263157894736842105263157895%; /* ancho: 800px caja padre: 1900px = 42.105263157894736842105263157895 */
+
+    --margen-scroll-automatico: 8.6666666666666666666666666666667rem; /* 104px con la letra base de 12px */
+
+    --ancho-imagenes-sections-saber-mas: 60%; /* ancho: 480px caja padre: 800px = 60 */
+    --ancho-imagenes-tarjetas-saber-mas: 21.276595744680851063829787234043%; /* ancho: 160px caja padre: 752px = 21.276595744680851063829787234043 */
+
+    --tamaño-iconos-contadores: 2.6666666666666666666666666666667rem; /* 32px con la letra base de 12px */
+
+    --separacion-vertical-aside-saber-mas: 8.6666666666666666666666666666667rem; /* 104px con la letra base de 12px */
+    --ancho-aside-saber-mas: 16.842105263157894736842105263158%; /* ancho: 320px caja padre: 1900px = 16.842105263157894736842105263158 */
 }
 
 :root[data-lente="protanopia"] { /* colores para daltonismo, el JS pone data-lente en el html al elegir uno */
@@ -68,4 +94,27 @@
     --beige-claro: #FCF2F4;
     --azul-oscuro: #004242;
     --azul-claro: #00A8A8;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1440px) {
+    :root {
+        --ancho-pagina: 83.333333333333333333333333333333%; /* ancho: 1200px caja padre: 1440px = 83.333333333333333333333333333333 */
+    }
+}
+
+@media (max-width: 1280px) {
+    :root {
+        --ancho-pagina: 92.1875%; /* ancho: 944px caja padre: 1024px = 92.1875 */
+        --ancho-dialogo: 58.59375%; /* ancho: 600px caja padre: 1024px = 58.59375 */
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --ancho-pagina: 91.794871794871794871794871794872%; /* ancho: 358px caja padre: 390px = 91.794871794871794871794871794872 */
+        --ancho-dialogo: 75.897435897435897435897435897436%; /* ancho: 296px caja padre: 390px = 75.897435897435897435897435897436 */
+        --ancho-icono-mantenimiento: 40%; /* ancho: 124px caja padre: 310px = 40 */
+    }
 }

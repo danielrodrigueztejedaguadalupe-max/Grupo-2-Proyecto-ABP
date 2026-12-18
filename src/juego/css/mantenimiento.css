@@ -21,3 +21,16 @@ main {
     display: block;
     width: 280px;
 }
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 767px) {
+    main {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #section-dado img {
+        width: 180px;
+    }
+}

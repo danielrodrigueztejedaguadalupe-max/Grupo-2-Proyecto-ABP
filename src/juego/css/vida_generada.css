@@ -61,3 +61,44 @@ main {
     font-size: var(--titulo-s);
     animation: latido 4.2s ease-in-out infinite;
 }
+
+/* MEDIAS QUERIES */
+
+@media (min-width: 768px) and (max-width: 1280px) {
+    #contenedor-texto-vida, #section-descripcion h2 {
+        font-size: var(--titulo-s);
+    }
+
+    #section-descripcion button {
+        font-size: var(--titulo-m);
+    }
+}
+
+@media (max-width: 767px) {
+    #section-vida {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--espacio-m);
+        padding: var(--espacio-l);
+    }
+
+    #contenedor-imagen-camino {
+        align-self: flex-end;
+    }
+
+    #contenedor-imagen-camino img {
+        width: 100px;
+        opacity: 0.5;
+    }
+
+    #section-descripcion {
+        flex-direction: column;
+        gap: var(--espacio-l);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    #contenedor-imagen-camino img {
+        width: 160px;
+    }
+}

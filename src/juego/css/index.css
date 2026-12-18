@@ -11,7 +11,7 @@
 
 
 html{
-        font-size: 12px; /* 1rem vale 12px, cambiando esto cambia el tamaño de toda la letra */
+    font-size: 16px; /* 1rem vale 16px, cambiando esto cambia el tamaño de toda la letra */
 }
 
 body {
@@ -65,13 +65,13 @@ button:disabled {
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
     outline: var(--borde) solid var(--azul-claro);
-    outline-offset: 2px;
+    outline-offset: var(--espacio-xxs);
 }
 
 .icono {
     display: block;
-    width: 24px;
-    height: 24px;
+    width: var(--icono-m);
+    height: var(--icono-m);
     flex-shrink: 0;
     color: inherit;
 }
@@ -133,8 +133,8 @@ main {
 }
 
 .cuadro-mantenimiento .icono {
-    width: 220px;
-    height: 220px;
+    width: var(--ancho-icono-mantenimiento);
+    height: var(--alto-icono-mantenimiento);
 }
 
 nav {
@@ -247,17 +247,17 @@ nav ul li button, #nav-principal button span {
 
 .dlg-lente input[type="radio"] {
     appearance: none; /* quita el dibujo del navegador para poder hacer el nuestro */
-    width: 14px;
-    height: 14px;
-    border: 2px solid var(--rojo-oscuro);
-    border-radius: 50%;
+    width: var(--espacio-m);
+    height: var(--espacio-m);
+    border: var(--espacio-xxs) solid var(--rojo-oscuro);
+    border-radius: var(--radio-iconos);
     background-color: var(--blanco);
     cursor: pointer;
 }
 
 .dlg-lente input[type="radio"]:checked {
     background-color: var(--rojo-oscuro);
-        box-shadow: inset 0 0 0 2px var(--blanco); /* borde blanco por dentro, para que se vea relleno solo el centro */
+        box-shadow: inset 0 0 0 var(--espacio-xxs) var(--blanco); /* borde blanco por dentro, para que se vea relleno solo el centro */
 }
 
 .acciones {
@@ -284,4 +284,87 @@ nav ul li button, #nav-principal button span {
 
 dialog br {
     display: none;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .cuadro-mantenimiento {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cuadro-mantenimiento h1 {
+        font-size: var(--titulo-l);
+    }
+
+    .cuadro-mantenimiento .icono {
+        height: auto;
+        aspect-ratio: 1; /* el alto igual que el ancho */
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1280px) and (orientation: portrait) {
+    html {
+        font-size: 16px;
+    }
+
+    nav {
+        font-size: 12px; /* el menú se queda como en las demás páginas */
+    }
+}
+
+@media (max-width: 767px) {
+    html {
+        font-size: 14px;
+    }
+
+    nav {
+        padding: var(--espacio-s);
+    }
+
+    nav ul, #nav-principal, .nav-izquierda, .nav-derecha {
+        flex-wrap: wrap; /* los botones que no caben bajan a otra línea */
+        gap: var(--espacio-s);
+    }
+
+    nav ul li:nth-last-child(3) {
+        margin-left: 0;
+    }
+
+    #btn-abrir-menu {
+        margin: var(--espacio-s);
+    }
+
+    main {
+        padding: var(--espacio-l) 0;
+    }
+
+    .cuadro-mantenimiento {
+        padding: var(--espacio-l);
+    }
+
+    .cuadro-mantenimiento h1 {
+        font-size: var(--titulo-m);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    nav {
+        padding: var(--espacio-s) var(--espacio-l);
+    }
+
+    #btn-abrir-menu {
+        margin: var(--espacio-s) var(--espacio-l);
+    }
+
+    main {
+        padding: var(--espacio-l) 0;
+    }
+
+    .cuadro-mantenimiento {
+        flex-direction: row;
+        padding: var(--espacio-l);
+        text-align: left;
+    }
 }
