@@ -1,6 +1,6 @@
 // Vista de index.html: inicio de sesión del administrador
 import { Controlador } from "../controlador.js";
-import { iniciarVerPassword, iniciarLetra } from "./VComun.js";
+import { iniciarVerPassword } from "./VComun.js";
 
 const controlador = new Controlador();
 const formulario = document.getElementById("formulario-inicio-sesion");
@@ -20,7 +20,6 @@ function mostrarMensaje(texto) {
 // se guarda la promesa para esperarla antes de entrar; si no, el cierre podría borrar la sesión nueva
 const cierreSesion = controlador.cerrarSesion().catch((error) => console.error("No se pudo cerrar la sesión:", error));
 
-iniciarLetra();
 iniciarVerPassword(inputPassword);
 
 formulario.addEventListener("submit", async (evento) => {

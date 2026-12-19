@@ -23,7 +23,7 @@ html[data-letra="grande"] {
 }
 
 body {
-    min-height: 100ddvh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     font-size: var(--texto-m);
@@ -403,7 +403,7 @@ main button:hover, footer button:hover {
     display: flex;
     flex-direction: column;
     gap: var(--espacio-s);
-    max-height: 45ddvh;
+    max-height: 45dvh;
     margin-top: var(--espacio-m);
     overflow-y: auto;
 }
@@ -475,6 +475,6 @@ main button:hover, footer button:hover {
     }
 
     #section-listar-etapas, #contenedor-preguntas, #lista-administradores {
-        max-height: 65ddvh;
+        max-height: 65dvh;
     }
 }

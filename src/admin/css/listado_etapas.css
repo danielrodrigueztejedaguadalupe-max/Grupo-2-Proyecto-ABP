@@ -1,5 +1,5 @@
 body {
-    height: 100ddvh;
+    height: 100dvh;
 }
 
 main {
@@ -27,7 +27,6 @@ main {
 
 @media (max-width: 767px) {
 
-
     .etapa {
         grid-template-columns: 1fr auto;
     }
@@ -40,6 +39,6 @@ main {
 
 @media (orientation: landscape) and (max-height: 440px) {
     body {
-        height: auto; /* quita el 100ddvh para que haga scroll la página entera */
+        height: auto; /* quita el 100dvh para que haga scroll la página entera */
     }
 }

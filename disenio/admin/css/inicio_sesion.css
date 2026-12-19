@@ -118,7 +118,7 @@ body{
         flex-direction: column;
         justify-content: space-evenly; /* reparte el hueco que sobra por igual arriba, en medio y abajo */
         gap: var(--espacio-xxl);
-        min-height: 60ddvh;
+        min-height: 60dvh;
     }
 
     #formulario-inicio-sesion {
