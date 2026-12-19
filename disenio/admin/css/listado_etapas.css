@@ -27,7 +27,6 @@ main {
 
 @media (max-width: 767px) {
 
-
     .etapa {
         grid-template-columns: 1fr auto;
     }

@@ -141,28 +141,6 @@ main {
 
 /* MEDIAS QUERIES */
 
-@media (min-width: 768px) and (max-width: 1280px) {
-    #section-progreso h1, #section-progreso h2 {
-        font-size: var(--titulo-m);
-    }
-
-    #volver {
-        font-size: var(--texto-l);
-    }
-
-    #section-pregunta h1 {
-        font-size: var(--titulo-l);
-    }
-
-    .respuesta, #caja-bloqueo {
-        font-size: var(--titulo-s);
-    }
-
-    .respuesta {
-        min-height: 100px;
-    }
-}
-
 @media (max-width: 770px) {
     #section-pregunta h1 {
         font-size: var(--titulo-s);
@@ -178,13 +156,38 @@ main {
     }
 
     #section-informativo-confirmar {
+        position: sticky; /* se queda pegado abajo de la pantalla y las respuestas pasan por debajo */
+        bottom: 0;
         flex-direction: column;
         gap: var(--espacio-m);
+        padding: var(--espacio-m) 0;
+        background-color: var(--blanco);
+    }
+
+    #caja-bloqueo:not(.visible) {
+        display: none; /* sin mensaje no ocupa sitio, así el pie de abajo es solo el botón */
+    }
+
+    #section-progreso {
+        grid-template-columns: 1fr; /* en móvil, "Decide tu camino" baja debajo de la etapa */
+        gap: var(--espacio-s);
     }
 }
 
 @media (orientation: landscape) and (max-height: 440px) {
     #section-respuestas {
         grid-template-columns: 1fr 1fr;
+    }
+
+    #section-informativo-confirmar {
+        position: sticky; /* igual que en móvil: confirmar siempre abajo */
+        bottom: 0;
+        justify-content: flex-end; /* sin mensaje, el botón se queda a la derecha como antes */
+        padding: var(--espacio-s) 0;
+        background-color: var(--blanco);
+    }
+
+    #caja-bloqueo:not(.visible) {
+        display: none;
     }
 }

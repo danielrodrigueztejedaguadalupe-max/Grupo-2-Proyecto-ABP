@@ -10,11 +10,6 @@
     </head>
     <body>
         <header>
-            <ul id="botones-letra">
-                <li>
-                    <button class="btn-letra" type="button" popovertarget="dlg-letra" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
-                </li>
-            </ul>
             <h1>ADMINISTRACIÓN JUEGO DEL DADO</h1>
         </header>
         <main>
@@ -39,23 +34,5 @@
                 <p id="mensaje-inicio-sesion">Usuario o contraseña incorrectos</p>
             </div>
         </footer>
-        <dialog id="dlg-letra" class="dlg-lente" aria-labelledby="titulo-letra" popover>
-            <form>
-                <h2 id="titulo-letra">Elige un tamaño de letra</h2>
-                <label>
-                    <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> Pequeña
-                </label>
-                <label>
-                    <input type="radio" name="letra" value="normal" checked> <span class="muestra-normal">aA</span> Normal
-                </label>
-                <label>
-                    <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> Grande
-                </label>
-                <div class="acciones">
-                    <button type="button" popovertarget="dlg-letra">Cancelar</button>
-                    <button type="button" popovertarget="dlg-letra">Aceptar</button>
-                </div>
-            </form>
-        </dialog>
     </body>
 </html>

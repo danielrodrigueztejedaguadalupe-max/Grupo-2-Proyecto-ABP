@@ -418,7 +418,7 @@ main button:hover, footer button:hover {
 }
 
 
-@media (max-width: 767px) {
+@media (max-width: 900px) {
     html {
         font-size: 14px;
     }
