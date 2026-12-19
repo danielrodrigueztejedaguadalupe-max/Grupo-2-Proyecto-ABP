@@ -1,5 +1,5 @@
 body {
-    height: 100vh;
+    height: 100dddvh;
 }
 
 main, footer {
@@ -268,7 +268,7 @@ footer {
 
 @media (orientation: landscape) and (max-height: 440px) {
     body {
-        height: auto; /* quita el 100vh para que haga scroll la página entera */
+        height: auto; /* quita el 100dddvh para que haga scroll la página entera */
     }
 
     .fila-respuesta {

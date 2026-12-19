@@ -1,5 +1,5 @@
 body {
-    height: 100vh;
+    height: 100ddvh;
 }
 
 main {
@@ -136,7 +136,7 @@ main {
 
     #caja-hecha-para-meter-un-scroll {
         flex: none;
-        height: 50vh; /* alto fijo para que el camino siga teniendo su scroll */
+        height: 50dvh; /* alto fijo para que el camino siga teniendo su scroll */
     }
 }
 
@@ -161,6 +161,6 @@ main {
 
 @media (orientation: landscape) and (max-height: 440px) {
     #caja-hecha-para-meter-un-scroll {
-        height: 65vh;
+        height: 65dvh;
     }
 }

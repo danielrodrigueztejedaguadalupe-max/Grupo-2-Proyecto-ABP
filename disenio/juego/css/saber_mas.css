@@ -157,7 +157,7 @@ aside {
     top: var(--separacion-vertical-aside-saber-mas);
     align-self: flex-start;
     width: var(--ancho-aside-saber-mas);
-    max-height: calc(100vh - var(--separacion-vertical-aside-saber-mas)); /* como mucho el alto de la pantalla, quitando lo que baja desde arriba */
+    max-height: calc(100dvh - var(--separacion-vertical-aside-saber-mas)); /* como mucho el alto de la pantalla, quitando lo que baja desde arriba */
     overflow-y: auto; /* si la letra es grande y no cabe, tiene su propio scroll */
 }
 

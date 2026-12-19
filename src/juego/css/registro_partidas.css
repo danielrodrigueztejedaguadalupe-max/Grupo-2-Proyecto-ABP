@@ -1,5 +1,5 @@
 body {
-    height: 100vh;
+    height: 100ddvh;
 }
 
 main {
@@ -157,6 +157,6 @@ main {
     }
 
     #section-listar-partidas {
-        max-height: 65vh;
+        max-height: 65dvh;
     }
 }
