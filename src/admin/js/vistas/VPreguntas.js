@@ -98,16 +98,16 @@ function crearRespuestaHTML(respuesta) {
     item.innerHTML = `
         <div class="fila-respuesta">
             <p class="nombre-respuesta">Respuesta ${respuesta.numRespuesta}</p>
-            <div class="campo-traducible">
-                <span>ES</span>
-                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
-                <span>EN</span>
-                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
-            </div>
             <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
             <select class="select-categoria" aria-label="Barrera"></select>
             <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
             <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+        </div>
+        <div class="campo-traducible">
+            <span>ES</span>
+            <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
+            <span>EN</span>
+            <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
         </div>
     `; // la flecha empieza en close-small porque los filtros empiezan ocultos
     // los textos se ponen por .value y no dentro del HTML de arriba: así unas comillas en el texto no rompen el input
@@ -127,15 +127,15 @@ function crearPreguntaHTML(pregunta, posPregunta, vieneDeBD) {
     item.innerHTML = `
         <div class="fila-pregunta">
             <p class="nombre-pregunta">Pregunta ${posPregunta}</p>
-            <div class="campo-traducible">
-                <span>ES</span>
-                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
-                <span>EN</span>
-                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
-            </div>
             <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
             <button class="boton-eliminar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
             <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close"></use></svg></button>
+        </div>
+        <div class="campo-traducible">
+            <span>ES</span>
+            <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
+            <span>EN</span>
+            <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
         </div>
     `;
     item.querySelector(".texto-es").value = pregunta.texto_es ?? ""; // igual que en las respuestas, los textos se ponen por .value
