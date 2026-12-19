@@ -18,6 +18,7 @@ html[data-letra="pequeño"] { /* data-letra lo pone el JS al elegir en el diálo
     font-size: 14px;
 }
 
+
 html[data-letra="grande"] {
     font-size: 20px;
 }
@@ -342,6 +343,10 @@ dialog br {
     .corto {
         display: block;
     }
+
+    #nav-principal button > .largo {
+        display: none; /* hace falta el id para ganar a "#nav-principal button > span" */
+    }
 }
 
 @media (max-width: 770px) {
@@ -376,6 +381,14 @@ dialog br {
     #nav-principal, .nav-izquierda, .nav-derecha {
         flex-wrap: wrap; /* en el menú de la partida no caben todos los botones en una línea */
         gap: var(--espacio-s);
+    }
+
+    #nav-principal button, #nav-principal button > span {
+        padding: var(--espacio-s); /* menos relleno a los lados, como en el menú de las otras páginas */
+    }
+
+    #nav-principal button > span {
+        margin: calc(var(--espacio-s) * -1);
     }
 
     nav {

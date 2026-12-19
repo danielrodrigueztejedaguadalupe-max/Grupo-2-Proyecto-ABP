@@ -149,13 +149,28 @@ main {
         padding-right: var(--espacio-s);
     }
 
+    .numerito {
+        font-size: var(--titulo-m);
+    }
+}
+
+@media (max-width: 550px){
+
+    #frase-dado{
+        padding: 0 10px;
+    }
+    
     .circulo {
-        width: 140px;
-        height: 140px;
+        width: 150px;
+        height: 150px;
+    }
+
+    .circulo {
+        font-size: var(--texto-s);
     }
 
     .numerito {
-        font-size: var(--titulo-m);
+        font-size: var(--titulo-s);
     }
 }
 

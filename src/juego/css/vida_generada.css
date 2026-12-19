@@ -97,6 +97,16 @@ main {
     }
 }
 
+@media (max-width: 450px) {
+    #section-descripcion h2{
+        font-size: var(--texto-s);
+    }
+
+    #section-titulo h1{
+        font-size: var(--texto-l);
+    }
+}
+
 @media (orientation: landscape) and (max-height: 440px) {
     #contenedor-imagen-camino img {
         width: 160px;

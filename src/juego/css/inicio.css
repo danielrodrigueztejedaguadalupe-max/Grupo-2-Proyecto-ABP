@@ -124,19 +124,41 @@ main {
     }
 
     .contenedor-mensaje-informativo h2 {
-        font-size: var(--titulo-s);
+        font-size: var(--texto-l);
+    }
+
+    .contenedor-mensaje-informativo p {
+        font-size: var(--texto-s);
     }
 }
 
-@media (max-width: 770px) {
+@media (max-width: 800px) {
     main {
-        grid-template-columns: 100%; /* con 1fr la columna crece si una palabra larga no cabe */
-        grid-template-areas:"titulo""partida""mensaje""dado";
-        gap: var(--espacio-xl);
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows:  1fr auto auto;
+        grid-template-areas:
+        "titulo titulo dado"
+        "mensaje mensaje mensaje"
+        "partida partida partida";
+        align-content: space-between;
     }
-    #section-dado img {
-        width: 180px;
+
+    #section-dado{
+        align-self: start;
     }
+
+    #section-dado img{
+        width: 120px;
+    }
+
+    #section-titulo h1 {
+        font-size: var(--titulo-l);
+    }
+
+    #section-titulo h2 {
+        font-size: var(--texto-xl);
+    }
+
 }
 
 @media (orientation: landscape) and (max-height: 440px) {
