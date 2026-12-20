@@ -17,103 +17,157 @@
                     <a href="./inicio.html"><button id="boton-inicio">Inicio</button> </a>
                 </li>
                 <li class="activo">
-                    <a href="./listado_etapas.html"><button id="boton-gestion-contenido">Gestión contenido</button> </a>
+                    <a href="./listado_etapas.html"><button id="boton-gestion-contenido" aria-label="Gestión contenido"><span>Gestión contenido</span><svg class="icono"><use href="../icons/spline.svg#icon-database-cog"></use></svg></button> </a>
                 </li>
                 <li>
-                    <a href="./info.html"><button id="boton-info">Info</button></a>
+                    <a href="./info.html"><button id="boton-info" aria-label="Info"><span>Info</span><svg class="icono"><use href="../icons/spline.svg#icon-info"></use></svg></button></a>
+                </li>
+                <li id="pestana-administradores">
+                    <a href="./listar_administradores.html"><button id="boton-administradores" aria-label="Administradores"><span>Administradores</span><svg class="icono"><use href="../icons/spline.svg#icon-user-admin"></use></svg></button></a>
                 </li>
                 <li>
-                    <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
+                    <button class="btn-letra" type="button" popovertarget="dlg-letra" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                </li>
+                <li>
+                    <a href="./index.html"><button id="boton-cerrar-sesion" aria-label="Cerrar Sesión"><span>Cerrar Sesión</span><svg class="icono"><use href="../icons/spline.svg#icon-log-out"></use></svg></button></a>
                 </li>
             </ul>
         </nav>
     </header>
 
     <main>
+        <button id="boton-volver" popovertarget="dialogo-volver" type="button">← Volver</button>
         <h1>EDITAR ETAPAS</h1>
 
         <section id="section-listar-etapas">
-
             <div class="etapa">
                 <p class="nombre-etapa">Etapa 1</p>
-                <input type="text" value="INFANCIA / EDUCACIÓN"/>
-                <input type="text" value="" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                <div class="campo-traducible">
+                    <span>ES</span>
+                    <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Infancia / Educación"/>
+                    <span>EN</span>
+                    <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Childhood / Education"/>
+                </div>
+                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                <button class="boton-eliminar" popovertarget="dialogo-borrar-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
             </div>
-
             <div class="etapa">
                 <p class="nombre-etapa">Etapa 2</p>
-                <input type="text" value="ADOLESCENCIA"/>
-                <input type="text" value="" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                <div class="campo-traducible">
+                    <span>ES</span>
+                    <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Juventud / Trámites"/>
+                    <span>EN</span>
+                    <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Youth / Administrative Procedures"/>
+                </div>
+                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                <button class="boton-eliminar" popovertarget="dialogo-borrar-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
             </div>
-
             <div class="etapa">
                 <p class="nombre-etapa">Etapa 3</p>
-                <input type="text" value="JUVENTUD"/>
-                <input type="text" value="" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                <div class="campo-traducible">
+                    <span>ES</span>
+                    <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Empleo"/>
+                    <span>EN</span>
+                    <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Employment"/>
+                </div>
+                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                <button class="boton-eliminar" popovertarget="dialogo-borrar-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
             </div>
-
             <div class="etapa">
                 <p class="nombre-etapa">Etapa 4</p>
-                <input type="text" value="ADULTEZ TEMPRANA"/>
-                <input type="text" value="" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                <div class="campo-traducible">
+                    <span>ES</span>
+                    <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Religión"/>
+                    <span>EN</span>
+                    <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Religion"/>
+                </div>
+                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                <button class="boton-eliminar" popovertarget="dialogo-borrar-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
             </div>
-
             <div class="etapa">
                 <p class="nombre-etapa">Etapa 5</p>
-                <input type="text" value="ADULTEZ MEDIA"/>
-                <input type="text" value="" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                <div class="campo-traducible">
+                    <span>ES</span>
+                    <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Salud"/>
+                    <span>EN</span>
+                    <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Health"/>
+                </div>
+                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                <button class="boton-eliminar" popovertarget="dialogo-borrar-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
             </div>
-
             <div class="etapa">
                 <p class="nombre-etapa">Etapa 6</p>
-                <input type="text" value="ADULTEZ TARDÍA"/>
-                <input type="text" value="" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                <div class="campo-traducible">
+                    <span>ES</span>
+                    <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Vivienda / Familia"/>
+                    <span>EN</span>
+                    <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Housing / Family"/>
+                </div>
+                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                <button class="boton-eliminar" popovertarget="dialogo-borrar-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
             </div>
-
             <div class="etapa">
                 <p class="nombre-etapa">Etapa 7</p>
-                <input type="text" value="VEJEZ"/>
-                <input type="text" value="" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
+                <div class="campo-traducible">
+                    <span>ES</span>
+                    <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="Participación social"/>
+                    <span>EN</span>
+                    <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="Social Participation"/>
+                </div>
+                <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="../icons/spline.svg#icon-languages"></use></svg></button>
+                <button class="boton-eliminar" popovertarget="dialogo-borrar-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
             </div>
-
-            <div class="etapa">
-                <p class="nombre-etapa">Etapa 8</p>
-                <input type="text" value="ANCIANIDAD"/>
-                <input type="text" value="" placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
-            </div>
-
-            <div class="etapa">
-                <p class="nombre-etapa">Etapa 9</p>
-                <input type="text" value="PREHISTORIA">
-                <input type="text" value=""placeholder="Texto en inglés"/>
-                <button class="boton-traducir" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-translate"></use></svg></button>
-                <button class="boton-eliminar" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-trash"></use></svg></button>
-            </div>
-
-            <button id="boton-anadir-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button>
-
         </section>
+        <button id="boton-anadir-etapa" type="button"><svg class="icono"><use href="../icons/spline.svg#icon-plus"></use></svg></button>
     </main>
-
     <footer>
-        <a href="./listado_etapas.html"><button id="boton-aplicar-cambios">Aplicar cambios</button></a>
+        <button id="boton-aplicar-cambios" popovertarget="dialogo-etapas-vaciadas" type="button">Aplicar cambios</button>
     </footer>
 
+    <dialog id="dialogo-borrar-etapa" class="dlg-borrar-etapa" popover>
+        <h2>Eliminar etapa</h2>
+        <p>Esta etapa tiene preguntas asociadas. Si la eliminas, sus preguntas pasarán a un borrador (backlog). ¿Quieres continuar?</p>
+        <div class="acciones">
+            <button type="button" popovertarget="dialogo-borrar-etapa" id="boton-cancelar-borrado">Cancelar</button>
+            <button type="button" popovertarget="dialogo-borrar-etapa" id="boton-confirmar-borrado">Eliminar</button>
+        </div>
+    </dialog>
+    <dialog id="dialogo-volver" class="dlg-lente" popover>
+        <h2>Salir sin aplicar</h2>
+        <p>Los cambios que no hayas aplicado se perderán. ¿Quieres volver igualmente?</p>
+        <div class="acciones">
+            <button type="button" popovertarget="dialogo-volver" id="boton-cancelar-volver">Seguir editando</button>
+            <a href="./listado_etapas.html"><button type="button" id="boton-confirmar-volver">Salir sin guardar</button></a>
+        </div>
+    </dialog>
+    <dialog id="dialogo-etapas-vaciadas" class="dlg-borrar-etapa" popover>
+        <h2>Eliminar etapas</h2>
+        <p>Estas etapas se han quedado sin texto y se eliminarán de la base de datos. ¿Quieres continuar?</p>
+        <ul id="lista-etapas-vaciadas">
+            <li>Etapa 3</li>
+        </ul>
+        <div class="acciones">
+            <button type="button" popovertarget="dialogo-etapas-vaciadas" id="boton-cancelar-vaciadas">Cancelar</button>
+            <button type="button" popovertarget="dialogo-etapas-vaciadas" id="boton-confirmar-vaciadas">Eliminar</button>
+        </div>
+    </dialog>
+    <dialog id="dlg-letra" class="dlg-lente" aria-labelledby="titulo-letra" popover>
+        <form>
+            <h2 id="titulo-letra">Elige un tamaño de letra</h2>
+            <label>
+                <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> Pequeña
+            </label>
+            <label>
+                <input type="radio" name="letra" value="normal" checked> <span class="muestra-normal">aA</span> Normal
+            </label>
+            <label>
+                <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> Grande
+            </label>
+            <div class="acciones">
+                <button type="button" popovertarget="dlg-letra">Cancelar</button>
+                <button type="button" popovertarget="dlg-letra">Aceptar</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>

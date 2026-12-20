@@ -2,104 +2,8 @@
     require_once __DIR__ . '/../modelos/MPartida.php';
 
     class CPartida {
-        public function progreso(){
-            if(empty($_SESSION['vida'])){
-                return [
-                    'ok' => false,
-                    'mensaje' => 'Primero hay que lanzar el dado'
-                ];
-            }
 
-            if(empty($_GET['idEtapa'])){
-                return [
-                    'ok' => false,
-                    'mensaje' => 'No se ha indicado la etapa'
-                ];
-            }
-
-            $idEtapa = $_GET['idEtapa'];
-            $vida = $_SESSION['vida'];
-
-            $modelo = new MPartida();
-            $etapa = $modelo->obtenerEtapa($idEtapa);
-
-            if($etapa === null){
-                return [
-                    'ok' => false,
-                    'mensaje' => 'La etapa no existe'
-                ];
-            }
-
-            $idsVida = [];
-            foreach($vida as $estado){
-                $idsVida[] = $estado['idEstado'];
-            }
-
-            $preguntas = $modelo->obtenerPreguntas($idEtapa);
-            $cRespBloq = 0;
-            $cPregBloq = 0;
-
-            foreach($preguntas as $i => $pregunta){
-                $respuestas = $modelo->obtenerRespuestas($pregunta['id']);
-                $bloqueadasPregunta = 0;
-
-                foreach($respuestas as $j => $respuesta){
-                    $requerimientos = $modelo->obtenerRequerimientos($pregunta['id'], $respuesta['numRespuesta']);
-
-                    $bloqueada = false;
-
-                    if(!empty($requerimientos)){
-                        $bloqueada = true;
-
-                        foreach($requerimientos as $requerimiento){
-                            if(in_array($requerimiento['idEstado'], $idsVida)){
-                                $bloqueada = false;
-                            }
-                        }
-                    }
-
-                    $respuestas[$j]['bloqueada'] = $bloqueada;
-                    $respuestas[$j]['categoriaBloqueo'] = null;
-                    $respuestas[$j]['valorBloqueo'] = null;
-
-                    if($bloqueada){
-                        $bloqueadasPregunta++;
-
-                        foreach($vida as $estado){
-                            if($estado['idCategoria'] == $requerimientos[0]['idCategoria']){
-                                $respuestas[$j]['categoriaBloqueo'] = $estado['categoria'];
-                                $respuestas[$j]['valorBloqueo'] = $estado['codigo'];
-                            }
-                        }
-                    } else {
-                        $respuestas[$j]['barrera'] = null;
-                    }
-                }
-
-                $cRespBloq = $cRespBloq + $bloqueadasPregunta;
-
-                if($bloqueadasPregunta > 0){
-                    $cPregBloq++;
-                }
-
-                $preguntas[$i]['respuestas'] = $respuestas;
-            }
-
-            return [
-                'ok' => true,
-                'etapa' => $etapa,
-                'totalEtapas' => $modelo->contarEtapas(),
-                'preguntas' => $preguntas,
-                'cRespBloq' => $cRespBloq,
-                'cPregBloq' => $cPregBloq
-            ];
-        }
-
-        // Devuelve las categorías con sus estados para que JavaScript
-        // elija uno al azar de cada una (Math.random en modelo.js).
-        // Respuesta: {"ok": true, "categorias": [
-        //   {"id": 1, "codigo": "origen_cultural",
-        //    "estados": [{"id": 1, "codigo": "desarrollado"}, ...]}, ...]}
+        // devuelve las categorías, cada una con sus estados dentro
         public function obtenerEstados(){
             $modelo = new MPartida();
             $categorias = $modelo->obtenerCategorias();
@@ -111,7 +15,6 @@
                 ];
             }
 
-            // A cada categoría se le añaden sus estados
             foreach($categorias as $i => $categoria){
                 $categorias[$i]['estados'] = $modelo->obtenerEstadosCategoria($categoria['id']);
             }
@@ -122,9 +25,6 @@
             ];
         }
 
-        // Cuántos textos faltan por traducir al inglés. Si es más de 0, el
-        // administrador no puede poner el juego en producción.
-        // Respuesta: {"ok": true, "sinTraducir": 3}
         public function contarSinTraducir(){
             $modelo = new MPartida();
             $sinTraducir = $modelo->contarSinTraducir();
@@ -138,14 +38,12 @@
 
             return [
                 'ok' => true,
-                'sinTraducir' => (int)$sinTraducir // MySQL lo devuelve como texto
+                'sinTraducir' => (int)$sinTraducir
             ];
         }
 
-        // Dice si el juego está en producción: lee produccion.txt ("1" o "0").
-        // Lo usan vida_generada.html y el interruptor del administrador.
         public function comprobarJuego(){
-            if(trim(file_get_contents(ARCHIVO_PRODUCCION)) === '1'){
+            if(is_file(ARCHIVO_PRODUCCION) && trim(file_get_contents(ARCHIVO_PRODUCCION)) === '1'){ // si el archivo no existe cuenta como apagado
                 return [
                     'ok' => true
                 ];
@@ -157,12 +55,112 @@
             ];
         }
 
-        // Guarda el nuevo estado del interruptor del administrador.
-        // Recibe por POST {"produccion": true/false} y escribe "1" o "0"
-        // en produccion.txt. Respuesta: {"ok": true, "produccion": true/false}
-        // PENDIENTE: comprobar que el administrador ha iniciado sesión
-        public function cambiarProduccion(){
-            // Solo POST, para que no se pueda cambiar abriendo un enlace
+        // devuelve todas las preguntas con sus respuestas, marcando las bloqueadas para esta vida
+        // estados llega por GET con los ids de la vida separados por comas ("2,5,8...")
+        public function obtenerPreguntas(){
+            if(empty($_GET['estados'])){
+                return ['ok' => false, 'mensaje' => 'Primero hay que lanzar el dado'];
+            }
+
+            $modelo = new MPartida();
+
+            // busca cada estado en la BD para saber también su categoría
+            $vida = [];
+            $idsVida = [];
+            foreach(explode(',', $_GET['estados']) as $id){
+                $estado = $modelo->obtenerEstado($id);
+                if($estado !== null){
+                    $vida[] = $estado;
+                    $idsVida[] = $estado['idEstado'];
+                }
+            }
+
+            $etapas = $modelo->obtenerTodasLasPreguntas();
+
+            // las preguntas salen en una sola lista, cada una con los datos de su etapa dentro
+            $preguntasPlanas = [];
+            $cRespBloq = 0; // contador de respuestas bloqueadas
+            $cPregInclusionTotal = 0; // contador de preguntas sin ninguna respuesta bloqueada
+            $cRespuestas = 0; // Técnicamente podemos hacer un preguntas x 4 pero si ese 4 cambia, ya no es escalable
+
+            foreach($etapas as $etapa){
+                foreach($etapa['preguntas'] as $pregunta){
+                    $bloqueadasPregunta = 0;
+
+                    foreach($pregunta['respuestas'] as $j => $respuesta){
+                        $cRespuestas++;
+                        
+                        $requerimientos = $modelo->obtenerRequerimientos($pregunta['id'], $respuesta['numRespuesta']);
+                        $bloqueada = false;
+
+                        // sin requerimientos la respuesta es para todos; si los tiene, basta con que la vida tenga uno de ellos
+                        if(!empty($requerimientos)){
+                            $bloqueada = true;
+                            foreach($requerimientos as $requerimiento){
+                                if(in_array($requerimiento['idEstado'], $idsVida)){
+                                    $bloqueada = false;
+                                    break;
+                                }
+                            }
+                        }
+
+                        $pregunta['respuestas'][$j]['bloqueada'] = $bloqueada;
+                        $pregunta['respuestas'][$j]['categoriaBloqueo'] = null;
+                        $pregunta['respuestas'][$j]['valorBloqueo'] = null;
+
+                        if($bloqueada){ // guarda qué estado de la vida ha causado el bloqueo
+                            $bloqueadasPregunta++;
+                            foreach($vida as $estado){
+                                if($estado['idCategoria'] == $requerimientos[0]['idCategoria']){
+                                    $pregunta['respuestas'][$j]['categoriaBloqueo'] = $estado['categoria'];
+                                    $pregunta['respuestas'][$j]['valorBloqueo'] = $estado['codigo'];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    
+                    $cRespBloq += $bloqueadasPregunta;
+                    if($bloqueadasPregunta === 0) $cPregInclusionTotal++;
+
+                    $preguntasPlanas[] = [
+                        'id' => $pregunta['id'],
+                        'texto_es' => $pregunta['texto_es'],
+                        'texto_en' => $pregunta['texto_en'],
+                        'respuestas' => $pregunta['respuestas'],
+                        'etapa' => [
+                            'id' => $etapa['id'],
+                            'posicion' => $etapa['posicion'],
+                            'texto_es' => $etapa['texto_es'],
+                            'texto_en' => $etapa['texto_en'],
+                        ],
+                    ];
+                }
+            }
+
+            return [
+                'ok' => true,
+                'preguntas' => $preguntasPlanas,
+                'totalPreguntas' => count($preguntasPlanas),
+                'cPregInclusionTotal' => $cPregInclusionTotal,
+                'totalRespuestas' => $cRespuestas,
+                'cRespBloq' => $cRespBloq
+            ];
+        }
+
+        public function obtenerPartidas(){
+            $modelo = new MPartida();
+
+            return [
+                'ok' => true,
+                'partidas' => $modelo->obtenerPartidas()
+            ];
+        }
+
+        // guarda una partida terminada; los datos llegan por POST en JSON
+        // estadisticas es [preguntas, respuestas] bloqueadas; vida y camino son [español, inglés]
+        public function guardarPartida(){
             if($_SERVER['REQUEST_METHOD'] !== 'POST'){
                 return [
                     'ok' => false,
@@ -170,27 +168,35 @@
                 ];
             }
 
-            // php://input es el JSON que envía el JavaScript
-            $datos = json_decode(file_get_contents('php://input'), true);
-            $produccion = $datos['produccion'] ?? null;
+            $partida = json_decode(file_get_contents('php://input'), true);
 
-            if(!is_bool($produccion)){
+            if(empty($partida['nombre']) || !isset($partida['estadisticas'][0], $partida['estadisticas'][1]) || empty($partida['vida'][0]) || empty($partida['camino'][0])){
                 return [
                     'ok' => false,
-                    'mensaje' => 'No se ha indicado el estado de producción'
+                    'mensaje' => 'Faltan datos de la partida'
                 ];
             }
 
-            if(file_put_contents(ARCHIVO_PRODUCCION, $produccion ? '1' : '0') === false){
+            $modelo = new MPartida();
+            $res = $modelo->insertarPartida([
+                'nombre' => $partida['nombre'],
+                'preguntasB' => $partida['estadisticas'][0],
+                'respuestasB' => $partida['estadisticas'][1],
+                'vida_es' => rtrim($partida['vida'][0], ';'), // los textos llegan con un ";" al final que sobra
+                'vida_en' => rtrim($partida['vida'][1], ';'),
+                'camino_es' => rtrim($partida['camino'][0], ';'),
+                'camino_en' => rtrim($partida['camino'][1], ';')
+            ]);
+
+            if(!$res['ok']){
                 return [
                     'ok' => false,
-                    'mensaje' => 'No se ha podido guardar el estado de producción'
+                    'mensaje' => 'No se ha podido guardar la partida'
                 ];
             }
 
             return [
-                'ok' => true,
-                'produccion' => $produccion
+                'ok' => true
             ];
         }
     }

@@ -1,5 +1,5 @@
 // Vista de modificar_etapa.html
-import { iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
+import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso, confirmarQuitarProduccion } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador(); // objeto Controlador, sirve para pedir las etapas, preguntas y respuestas a la BD
@@ -98,16 +98,16 @@ function crearRespuestaHTML(respuesta) {
     item.innerHTML = `
         <div class="fila-respuesta">
             <p class="nombre-respuesta">Respuesta ${respuesta.numRespuesta}</p>
-            <div class="campo-traducible">
-                <span>ES</span>
-                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
-                <span>EN</span>
-                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
-            </div>
             <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
             <select class="select-categoria" aria-label="Barrera"></select>
             <button class="boton-limpiar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-broom"></use></svg></button>
             <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close-small"></use></svg></button>
+        </div>
+        <div class="campo-traducible">
+            <span>ES</span>
+            <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
+            <span>EN</span>
+            <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
         </div>
     `; // la flecha empieza en close-small porque los filtros empiezan ocultos
     // los textos se ponen por .value y no dentro del HTML de arriba: así unas comillas en el texto no rompen el input
@@ -127,15 +127,15 @@ function crearPreguntaHTML(pregunta, posPregunta, vieneDeBD) {
     item.innerHTML = `
         <div class="fila-pregunta">
             <p class="nombre-pregunta">Pregunta ${posPregunta}</p>
-            <div class="campo-traducible">
-                <span>ES</span>
-                <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
-                <span>EN</span>
-                <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
-            </div>
             <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
             <button class="boton-eliminar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-trash"></use></svg></button>
             <button class="boton-desplegar" type="button"><svg class="icono"><use href="./icons/spline.svg#icon-close"></use></svg></button>
+        </div>
+        <div class="campo-traducible">
+            <span>ES</span>
+            <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español"/>
+            <span>EN</span>
+            <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés"/>
         </div>
     `;
     item.querySelector(".texto-es").value = pregunta.texto_es ?? ""; // igual que en las respuestas, los textos se ponen por .value
@@ -376,6 +376,9 @@ async function aplicarCambios() {
         posicion++; // la siguiente pregunta tendrá la posición siguiente
     });
 
+    const confirmado = await confirmarQuitarProduccion(); // si el juego está en producción, avisa de que se quitará y espera a que el usuario responda
+    if (!confirmado) return; // si cancela, no se manda nada y sigue editando
+
     botonAplicar.disabled = true; // desactiva el botón mientras se guarda para que no se pulse dos veces
     try {
         const respuesta = await controlador.aplicarCambiosPreguntas({ // manda las listas; php las aplica en una transacción
@@ -403,23 +406,10 @@ function renumerarPreguntas() {
     renumerar(contenedor, ".pregunta", ".nombre-pregunta", "Pregunta"); // usa la función común de VComun.js
 }
 
-// una pregunta solo se puede arrastrar si se agarra por su nombre ("Pregunta 1"); así los inputs siguen permitiendo seleccionar texto
-contenedor.addEventListener("mousedown", (evento) => {
-    const nombre = evento.target.closest(".nombre-pregunta");
-    if (nombre) nombre.closest(".pregunta").setAttribute("draggable", "true");
-});
+// una pregunta solo se puede arrastrar si se agarra por su nombre ("Pregunta 1"); al soltarla se renumeran
+activarArrastre(contenedor, ".pregunta", renumerarPreguntas, ".nombre-pregunta");
 
-// si se suelta el ratón sin haber arrastrado, la pregunta deja de ser arrastrable
-contenedor.addEventListener("mouseup", () => {
-    contenedor.querySelectorAll(".pregunta[draggable]").forEach(pregunta => pregunta.removeAttribute("draggable"));
-});
-
-// al soltar una pregunta deja de ser arrastrable (hasta que se agarre otra vez por el nombre) y se renumeran
-activarArrastre(contenedor, ".pregunta", (pregunta) => {
-    pregunta.removeAttribute("draggable");
-    renumerarPreguntas();
-});
-
+iniciarComun(); // prepara el menú
 iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo
 iniciarTraduccion(contenedor); // activa los botones de traducir dentro del contenedor
 mostrarTituloEtapa(); // al cargar la página, pinta el título de la etapa

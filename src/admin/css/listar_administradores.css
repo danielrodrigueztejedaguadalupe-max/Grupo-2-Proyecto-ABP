@@ -1,15 +1,66 @@
-/* Página listar_administradores.html. Lo común está en administradores.css */
-
-/* número | usuario | tipo | editar | borrar
-   (el mockup no tiene la columna tipo: se añade para distinguir Admin y Superadmin) */
-.administrador {
-    max-width: 800px;
-    grid-template-columns: 70px 1fr 140px 60px 60px;
+body {
+    height: 100dvh;
 }
 
-/* el botón + queda debajo de la lista, alineado a la izquierda de las filas */
-.fila-anadir-administrador {
-    flex-shrink: 0;
-    width: 100%;
-    max-width: 800px;
+main {
+    flex: 1;
+    min-height: 0; /* permite que se haga más pequeño que su contenido, sin esto la lista no tendría scroll */
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-l);
+}
+
+.administrador {
+    grid-template-columns: 48px 1fr 120px auto auto;
+}
+
+.tipo-administrador {
+    text-align: center;
+}
+
+.boton-editar {
+    background-color: var(--beige-claro);
+    color: var(--rojo-oscuro);
+}
+
+#fila-anadir-administrador {
+    width: 64.285714285714285714285714285714%; /* ancho: 900px caja padre: 1400px = 64.285714285714285714285714285714 */
+    margin: 0 auto;
+    padding-right: var(--espacio-xl); /* los 16px + 16px de padding de .administrador, para que queden alineados */
+}
+
+#boton-anadir-administrador {
+    padding: var(--espacio-s) var(--espacio-l);
+    border-radius: var(--radio-s);
+    background-color: var(--beige-oscuro);
+    color: var(--rojo-oscuro);
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    #fila-anadir-administrador {
+        width: auto;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .administrador {
+        grid-template-columns: auto 1fr auto auto;
+    }
+
+    .tipo-administrador {
+        grid-column: 2 / -1; /* debajo del nombre, desde la segunda columna hasta la última */
+        order: 1;
+        text-align: left;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    body {
+        height: auto; /* quita el 100dvh para que haga scroll la página entera */
+    }
 }

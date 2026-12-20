@@ -3,7 +3,7 @@
 
     class CInstalacion {
 
-        public $vista;
+        public $vista; // nombre del archivo de la vista que carga index.php
         public $mensaje;
 
         public function __construct(){
@@ -11,41 +11,48 @@
             $this->mensaje = '';
         }
 
+        // si las tablas ya están creadas pero falta el usuario, sigue por el segundo formulario
         public function inicio(){
             if(isset($_SESSION['paso']) && $_SESSION['paso'] == 2){
-                $this->vista = 'VDatosIniciales';
+                $ruta = __DIR__ . '/../config/configuracion.php';
+                if(file_exists($ruta)){
+                    $this->vista = 'VDatosIniciales';
+                } else {
+                    unset($_SESSION['paso']);
+                }
             }
         }
 
+        // paso 1: guarda los datos de conexión y crea las tablas
         public function configurar(){
             $this->vista = 'VConfiguracion';
 
             $bd = trim($_POST['bd']);
             $usuario = trim($_POST['usuario']);
-            $password = $_POST['password'];
+            $password = $_POST['password']; // sin trim, porque una contraseña puede llevar espacios
             $host = trim($_POST['host']);
             $prefijo = trim($_POST['prefijo']);
 
-            if($bd == '' || $usuario == '' || $host == '' || $prefijo == ''){
+            if($bd == '' || $usuario == '' || $host == ''){
                 $this->mensaje = 'Rellena todos los campos';
                 return;
             }
 
-            if(!preg_match('/^[a-zA-Z0-9_]+$/', $prefijo)){
-                $this->mensaje = 'El prefijo solo puede tener letras, números y _';
+            if(!preg_match('/^[a-zA-Z0-9_]*$/', $prefijo)){ // el prefijo puede ir vacío
+                $this->mensaje = 'El prefijo solo puede tener letras, numeros y _';
                 return;
             }
 
             $todo = $bd.$usuario.$password.$host;
 
-            if(str_contains($todo, "'") || str_contains($todo, "\\")){
+            if(str_contains($todo, "'") || str_contains($todo, "\\")){ // romperían el archivo PHP donde se guardan los datos
                 $this->mensaje = 'Los datos no pueden tener comillas simples ni barras \\';
                 return;
             }
 
             $this->guardarConfiguracion($bd, $usuario, $password, $host, $prefijo, '');
 
-            require_once __DIR__ . '/../config/configuracion.php';
+            require __DIR__ . '/../config/configuracion.php'; // se carga después de guardarlo para conectar con los datos nuevos
 
             try{
                 $modelo = new MInstalacion();
@@ -55,7 +62,7 @@
             }
 
             if($modelo->existenTablas()){
-                $this->mensaje = 'Ya hay una instalación con el prefijo '.$prefijo.'. Usa otro prefijo';
+                $this->mensaje = 'Ya hay tablas del juego en esa base de datos con ese prefijo (o sin prefijo). Usa otro prefijo';
                 return;
             }
 
@@ -64,11 +71,12 @@
                 return;
             }
 
-            $_SESSION['paso'] = 2;
+            $_SESSION['paso'] = 2; // recuerda que las tablas ya están creadas
 
             $this->vista = 'VDatosIniciales';
         }
 
+        // paso 2: crea el superadministrador
         public function datosIniciales(){
             if(!isset($_SESSION['paso']) || $_SESSION['paso'] != 2){
                 $this->vista = 'VConfiguracion';
@@ -76,39 +84,33 @@
                 return;
             }
 
-            $this->vista = 'VError';
+            $this->vista = 'VError'; // si algo falla más abajo se queda esta vista
 
             $titulo = trim($_POST['titulo']);
             $admin = trim($_POST['admin']);
             $password = $_POST['password'];
-            $tipo = $_POST['tipo'];
 
             if($titulo == '' || $admin == '' || $password == ''){
-                $this->mensaje = 'Rellena el título, el usuario y la contraseña';
+                $this->mensaje = 'Rellena el titulo, el usuario y la contrasena';
                 return;
             }
 
             if(strlen($titulo) > 40){
-                $this->mensaje = 'El título no puede tener más de 40 caracteres';
+                $this->mensaje = 'El titulo no puede tener mas de 40 caracteres';
                 return;
             }
 
             if(str_contains($titulo, "'") || str_contains($titulo, "\\")){
-                $this->mensaje = 'El título no puede tener comillas simples ni barras \\';
+                $this->mensaje = 'El titulo no puede tener comillas simples ni barras \\';
                 return;
             }
 
             if(strlen($admin) > 40){
-                $this->mensaje = 'El usuario no puede tener más de 40 caracteres';
+                $this->mensaje = 'El usuario no puede tener mas de 40 caracteres';
                 return;
             }
 
-            if($tipo != 'a' && $tipo != 's'){
-                $this->mensaje = 'El tipo de usuario no es válido';
-                return;
-            }
-
-            require_once __DIR__ . '/../config/configuracion.php';
+            require __DIR__ . '/../config/configuracion.php';
 
             try{
                 $modelo = new MInstalacion();
@@ -122,8 +124,8 @@
                 return;
             }
 
-            if(!$modelo->instalarDatos($admin, $password, $tipo)){
-                $this->mensaje = 'Error al guardar los datos: '.$modelo->error;
+            if(!$modelo->insertarAdmin($admin, $password)){
+                $this->mensaje = 'Error al guardar el usuario: '.$modelo->error;
                 return;
             }
 
@@ -134,8 +136,9 @@
             $this->vista = 'VFin';
         }
 
+        // escribe configuracion.php con los datos del formulario (cada uno es un define)
         private function guardarConfiguracion($bd, $usuario, $password, $host, $prefijo, $titulo){
-            $fichero = fopen(__DIR__ . '/../config/configuracion.php', 'w');
+            $fichero = fopen(__DIR__ . '/../config/configuracion.php', 'w'); // "w" borra lo que había y lo escribe de nuevo
 
             fwrite($fichero, "<?php\n");
             fwrite($fichero, "    define('SERVIDOR', '".$host."');\n");

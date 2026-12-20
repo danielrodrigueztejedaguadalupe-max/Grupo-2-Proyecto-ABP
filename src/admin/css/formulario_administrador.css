@@ -1,13 +1,35 @@
-/* Páginas insertar_administrador.html y modificar_administrador.html: las dos tienen la misma fila
-   (antes eran dos archivos iguales). Lo común a todas las páginas de administradores está en administradores.css */
-
-/* número | usuario | contraseña | tipo (admin/superadmin) | confirmar | cancelar */
-.administrador {
-    max-width: 1000px;
-    grid-template-columns: 70px 1fr 1fr 160px 60px 60px;
+main h1 {
+    margin-bottom: var(--espacio-l);
 }
 
-/* campos vacíos: texto de ejemplo en gris */
-.administrador input::placeholder {
-    color: var(--gris);
+.administrador {
+    grid-template-columns: 48px 1fr 1fr 160px auto auto;
+}
+
+.requisitos-password {
+    width: 64.285714285714285714285714285714%; /* ancho: 900px caja padre: 1400px = 64.285714285714285714285714285714 */
+    margin: var(--espacio-m) auto 0;
+    padding-right: var(--espacio-xl); /* los 16px + 16px de padding de .administrador, para que queden alineados */
+    color: var(--gris-oscuro);
+    font-size: var(--texto-s);
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .requisitos-password {
+        width: auto;
+        padding: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .administrador {
+        grid-template-columns: 1fr auto auto;
+    }
+
+    .administrador input, .administrador select, .campo-password {
+        grid-column: 1 / -1; /* cada campo ocupa una fila entera */
+        order: 1; /* los campos van debajo del número y los botones */
+    }
 }

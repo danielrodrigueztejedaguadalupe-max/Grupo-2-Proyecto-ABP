@@ -15,31 +15,36 @@
                     <a href="./registro_partidas.html">
                         <li><svg class="icono"><use href="../icons/spline.svg#icon-stats"></use></svg></li>
                     </a>
-                    <a href="./saber_mas.html">
-                        <li>Saber más</li>
+                    <a href="./saber_mas.html" aria-label="Saber más">
+                        <li><span class="largo">Saber más</span><svg class="icono corto"><use href="../icons/spline.svg#icon-book"></use></svg></li>
                     </a>
+                    <li>
+                        <button class="btn-letra" type="button" popovertarget="dlg-letra" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                    </li>
                     <li id="idioma-es">
-                        <button>Español</button>
+                        <button id="btnEs" aria-label="Español"><span class="largo">Español</span><span class="corto">ES</span></button>
                     </li>
                     <li id="idioma-en" class="boton-deshabilitado">
-                        <button>English</button>
+                        <button id="btnEn" aria-label="English"><span class="largo">English</span><span class="corto">EN</span></button>
                     </li>
                     <li>
-                        <button class="btn-lente"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
+                        <button class="btn-lente" type="button" popovertarget="dlg-lente" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
                     </li>
                 </ul>
             </nav>
         </header>
         <main>
             <section id="section-titulo">
-                <h1>¿Naciste incluido<h1>
+                <h1>¿Naciste incluido</h1>
                 <h2>o el dado decidió por ti?</h2>
             </section>
+
             <section id="section-partida">
                 <p>Nombre de la partida:</p>
-                <input type="text" id="input-nombre-partida" placeholder="Ejemplo: Rubi"/>
-                <a href="./vida_generada.html"><button>LANZAR EL DADO</button></a>
+                <input type="text" id="input-nombre-partida" placeholder="Ejemplo: Rubi" maxlength="30" required/>
+                <a href="./vida_generada.html"><button id="btn-lanzar-dado" type="button">LANZAR EL DADO</button></a>
             </section>
+
             <section id="section-mensaje">
                 <div class="contenedor-mensaje-informativo">
                     <svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg>
@@ -47,6 +52,7 @@
                     <p>Si pulsas el icono de la parte superior derecha podrás configurar los colores de la página según el tipo de daltonismo seleccionado.</p>
                 </div>
             </section>
+
             <section id="section-dado">
                 <div>
                     <img src="../img/dado.png" alt="Foto de dado"/>
@@ -54,7 +60,43 @@
             </section>
         </main>
         <footer>
-
         </footer>
+        <dialog id="dlg-lente" class="dlg-lente" aria-labelledby="titulo-lente" popover>
+            <form>
+                <h2 id="titulo-lente">Elige un modo de color</h2>
+                <label>
+                    <input type="radio" name="lente" value="original"> Original</label>
+                <label>
+                    <input type="radio" name="lente" value="protanopia"> Protanopia
+                </label>
+                <label>
+                    <input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label>
+                <label>
+                    <input type="radio" name="lente" value="tritanopia"> Tritanopia
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-lente">Cancelar</button>
+                    <button type="button" popovertarget="dlg-lente">Aplicar</button>
+                </div>
+            </form>
+        </dialog>
+        <dialog id="dlg-letra" class="dlg-lente" aria-labelledby="titulo-letra" popover>
+            <form>
+                <h2 id="titulo-letra">Elige un tamaño de letra</h2>
+                <label>
+                    <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> Pequeña
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="normal" checked> <span class="muestra-normal">aA</span> Normal
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> Grande
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-letra">Cancelar</button>
+                    <button type="button" popovertarget="dlg-letra">Aceptar</button>
+                </div>
+            </form>
+        </dialog>
     </body>
 </html>

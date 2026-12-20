@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
+        <title>ADMINISTRACIÓN EL DADO</title>
+        <link href="./css/index.css" rel="stylesheet"/>
+        <link href="./css/borrar_administradores.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
+                    </li>
+                    <li>
+                        <a href="./listado_etapas.html"><button id="boton-gestion-contenido" aria-label="Gestión contenido"><span>Gestión contenido</span><svg class="icono"><use href="../icons/spline.svg#icon-database-cog"></use></svg></button></a>
+                    </li>
+                    <li>
+                        <a href="./info.html"><button id="boton-info" aria-label="Info"><span>Info</span><svg class="icono"><use href="../icons/spline.svg#icon-info"></use></svg></button></a>
+                    </li>
+                    <li id="pestana-administradores" class="activo">
+                        <a href="./listar_administradores.html"><button id="boton-administradores" aria-label="Administradores"><span>Administradores</span><svg class="icono"><use href="../icons/spline.svg#icon-user-admin"></use></svg></button></a>
+                    </li>
+                    <li>
+                        <button class="btn-letra" type="button" popovertarget="dlg-letra" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                    </li>
+                    <li>
+                        <a href="./index.html"><button id="boton-cerrar-sesion" aria-label="Cerrar Sesión"><span>Cerrar Sesión</span><svg class="icono"><use href="../icons/spline.svg#icon-log-out"></use></svg></button></a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1>BORRAR ADMINISTRADOR</h1>
+            <section>
+                <div class="administrador">
+                    <p class="numero-administrador">2</p>
+                    <input type="text" id="usuario" aria-label="Usuario" readonly value="Ana"/>
+                    <a href="./listar_administradores.html"><button id="boton-confirmar" class="boton-confirmar" type="button" aria-label="Confirmar borrado"><svg class="icono"><use href="../icons/spline.svg#icon-check"></use></svg></button></a>
+                    <a href="./listar_administradores.html"><button class="boton-cancelar" type="button" aria-label="Cancelar"><svg class="icono"><use href="../icons/spline.svg#icon-right-arrow"></use></svg></button></a>
+                </div>
+            </section>
+        </main>
+        <dialog id="dlg-letra" class="dlg-lente" aria-labelledby="titulo-letra" popover>
+            <form>
+                <h2 id="titulo-letra">Elige un tamaño de letra</h2>
+                <label>
+                    <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> Pequeña
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="normal" checked> <span class="muestra-normal">aA</span> Normal
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> Grande
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-letra">Cancelar</button>
+                    <button type="button" popovertarget="dlg-letra">Aceptar</button>
+                </div>
+            </form>
+        </dialog>
+    </body>
+</html>

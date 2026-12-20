@@ -12,9 +12,12 @@
         $datosPost = json_decode(file_get_contents('php://input'), true);
     }
 
-    // ESTA CARPETA (admin) NO TIENE INICIO DE SESIÓN: cualquiera puede usar todos los controladores.
-    // La versión con inicio de sesión y con la parte de administradores solo para superadministradores
-    // está en src/adminConInicio (allí aquí va la comprobación de la sesión).
+    // sin sesión iniciada solo se puede usar CSesion; peticion.js, al recibir el 401, lleva al inicio de sesión
+    if ($controlador !== 'CSesion' && !isset($_SESSION['idUsuario'])) {
+        http_response_code(401);
+        echo json_encode(['ok' => false, 'mensaje' => 'Sesión no iniciada']);
+        exit;
+    }
 
     $archivo = __DIR__ . '/controladores/' . $controlador . '.php';
     if (preg_match('/^C[A-Za-z]+$/', $controlador) && file_exists($archivo)) { // solo letras y empezando por C, así no se puede cargar otro archivo con "../"

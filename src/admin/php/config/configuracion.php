@@ -5,9 +5,5 @@
     // lee comprobarJuego. Tiene que existir siempre.
     define('ARCHIVO_PRODUCCION', __DIR__ . '/produccion.txt');
 
-    define('SERVIDOR', 'localhost');
-    define('BBDD', 'JuegoDelDado');
-    define('USUARIO', 'root');
-    define('PASSWORD', '');
-    define('PREFIJO', '');
+    require_once __DIR__ . '/configdb.php'; // carga los datos de conexión a la base de datos (servidor, bbdd, usuario, password y prefijo)
 ?>

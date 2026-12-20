@@ -4,33 +4,37 @@
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <meta name="author" content="Teresa - Rubi - Daniel - Jose Antonio"/>
-        <title>Saber mas</title>
+        <title>Saber más</title>
         <link href="./css/index.css" rel="stylesheet"/>
         <link href="./css/saber_mas.css" rel="stylesheet"/>
     </head>
     <body>
-        <div class="principal">
-            <header>
+        <header>
                 <nav>
                     <ul>
                         <a href="./registro_partidas.html"><li>
                             <svg class="icono"><use href="../icons/spline.svg#icon-stats"></use></svg>
                         </li></a>
-                        <a href="./index.html"><li>
-                            Lanzar el dado<svg class="icono"><use href="../icons/spline.svg#icon-dice-dark"></use></svg>
+                        <a href="./index.html" aria-label="Lanzar el dado"><li>
+                            <span class="largo">Lanzar el dado</span>
+                            <svg class="icono"><use href="../icons/spline.svg#icon-dice-dark"></use></svg>
                         </li></a>
+                        <li>
+                            <button class="btn-letra" type="button" popovertarget="dlg-letra" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                        </li>
                         <li id="idioma-es">
-                            <button id="btnEs">Español</button>
+                            <button id="btnEs" type="button" aria-label="Español"><span class="largo">Español</span><span class="corto">ES</span></button>
                         </li>
                         <li id="idioma-en" class="boton-deshabilitado">
-                            <button id="btnEn">English</button>
+                            <button id="btnEn" type="button" aria-label="English"><span class="largo">English</span><span class="corto">EN</span></button>
                         </li>
                         <li>
-                            <button class="btn-lente"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
+                            <button class="btn-lente" type="button" popovertarget="dlg-lente" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="../icons/spline.svg#icon-eye"></use></svg></button>
                         </li>
                     </ul>
                 </nav>
             </header>
+        <div class="principal">
             <main>
                 <section id="que-es">
                     <h1>Interculturalidad, ¿Qué es?</h1>
@@ -64,12 +68,11 @@
                             <b>Pluriculturalidad, multiculturalidad e interculturalidad son términos parecidos, pero no significan lo mismo:</b>
                         </p>
                         <p>
-                            <i><u>Multiculturalidad</u></i> implica la existencia y convivencia de múltiples culturas en una sociedad, sin necesariamente implicar 
-                            que interactuasen o se mezclasen entre sí.
+                            <i><u>Multiculturalidad</u></i> <span>implica la existencia y convivencia de múltiples culturas en una sociedad, sin necesariamente implicar que interactuasen o se mezclasen entre sí.</span>
                             <br><br>
-                            <i><u>Pluriculturalidad</u></i> es la convivencia de diversas culturas, pueblos o grupos étnicos dentro de una sociedad o territorio común, que están mas entrelazadas.
+                            <i><u>Pluriculturalidad</u></i> <span>es la convivencia de diversas culturas, pueblos o grupos étnicos dentro de una sociedad o territorio común, que están mas entrelazadas.</span>
                             <br><br>
-                            La <i><u>interculturalidad</u></i> es el proceso activo de de "construir" puentes entre distintas culturas, que aprendan unas de otras y dialoguen en igualdad de condiciones.
+                            <span>La</span> <i><u>interculturalidad</u></i> <span>es el proceso activo de de "construir" puentes entre distintas culturas, que aprendan unas de otras y dialoguen en igualdad de condiciones.</span>
                         </p>
                     </div>
                     
@@ -83,6 +86,7 @@
                         <u>- Albert Einstein</u>
                     </p>
                 </section>
+
                 <section id="importancia">
                     <h1>Importancia de la interculturalidad</h1>
                     <div class="div-imagen-sections">
@@ -95,6 +99,7 @@
                         que impulsa la implementación de nuevas propuestas para alcanzar la evolución laboral.
                     </p>
                 </section>
+
                 <section id="pilares">
                     <h1>Los pilares de la interculturalidad</h1>
                     <ol class="ol-chulo">
@@ -105,6 +110,7 @@
                         <li><b>Comunicación igualitaria.</b></li>
                     </ol>
                 </section>
+
                 <section id="fomentar">
                     <h1>¿Cómo fomentarla?</h1>
                     <p>
@@ -167,8 +173,10 @@
                         </li>
                     </ul>
                 </section>
+
                 <section id="asociaciones">
                     <h1>Asociaciones relacionadas</h1>
+
                     <a target="_blank" href="http://www.afs-intercultura.org">
                         <div class="tarjeta">
                             <div class="div-img-tarjeta">
@@ -182,12 +190,13 @@
                                     familias anfitrionas para jóvenes y estudiantes.
                                 </p>
                                 <p>
-                                    <u>Sede: </u>Calle de Augusto Figueroa 3, 28004, Madrid (Comunidad de Madrid)<br>
-                                    <u>Tfno: </u>915 23 45 95
+                                    <span>Sede:</span> Calle de Augusto Figueroa 3, 28004, Madrid (Comunidad de Madrid)<br>
+                                    <span>Tfno:</span> 915 23 45 95
                                 </p>
                             </div>
                         </div>
                     </a>
+
                     <a target="_blank" href="http://www.redacoge.org">
                         <div class="tarjeta">
                             <div class="div-img-tarjeta">
@@ -202,12 +211,13 @@
                                     formación y sensibilización.
                                 </p>
                                 <p>
-                                    <u>Sede: </u>Calle de Cea Bermúdez 43, 28003, Madrid (Comunidad de Madrid)<br>
-                                    <u>Tfno: </u>915 63 37 79
+                                    <span>Sede:</span> Calle de Cea Bermúdez 43, 28003, Madrid (Comunidad de Madrid)<br>
+                                    <span>Tfno:</span> 915 63 37 79
                                 </p>
                             </div>
                         </div>
                     </a>
+
                     <a target="_blank" href="http://www.tresculturas.org">
                         <div class="tarjeta">
                             <div class="div-img-tarjeta">
@@ -222,12 +232,13 @@
                                     a través de actividades artísticas, debates y educación.
                                 </p>
                                 <p>
-                                    <u>Sede: </u>Calle de Max Planck 2, 41092, Sevilla (Andalucía)<br>
-                                    <u>Tfno: </u>954 088 030
+                                    <span>Sede:</span> Calle de Max Planck 2, 41092, Sevilla (Andalucía)<br>
+                                    <span>Tfno:</span> 954 088 030
                                 </p>
                             </div>
                         </div>
                     </a>
+
                     <a target="_blank" href="https://redespanolafal.iemed.org/">
                         <div class="tarjeta">
                             <div class="div-img-tarjeta">
@@ -242,14 +253,15 @@
                                     diálogo intercultural y el entendimiento mutuo en la región euromediterránea.
                                 </p>
                                 <p>
-                                    <u>Sede: </u>Girona 20, 08010 Barcelona, España<br>
-                                    <u>Tfno: </u>+34 93 244 98 50
+                                    <span>Sede:</span> Girona 20, 08010 Barcelona, España<br>
+                                    <span>Tfno:</span> +34 93 244 98 50
                                 </p>
                             </div>
                         </div>
                     </a>
                 </section>
             </main>
+
             <aside>
                 <h2>Índice</h2>
                 <ul>
@@ -270,11 +282,35 @@
                 </ul>
             </aside>
         </div>
+
         <footer>
-            Diseñado por el grupo 2, compuesto por Teresa, Jose Antonio, Daniel y Rubí, para el
-            proyecto basado en aprendizaje para el grado superior de Desarrollo de Aplicaciones Web,
-            curso 2026-2027.<br>
-            Todos los derechos reservados ™.
+            <p>
+                Diseñado por Grupo 2: Teresa, Jose Antonio, Daniel y Rubí, para el
+                ABP del Grado Superior de Desarrollo de Aplicaciones Web.
+                Curso 2026-2027
+            </p>
+            <p>Todos los derechos reservados ™.</p>
         </footer>
+
+        <dialog id="dlg-lente" class="dlg-lente" aria-labelledby="titulo-lente" popover><form><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button type="button" popovertarget="dlg-lente">Cancelar</button><button type="button" popovertarget="dlg-lente">Aplicar</button></div></form></dialog>
+
+        <dialog id="dlg-letra" class="dlg-lente" aria-labelledby="titulo-letra" popover>
+            <form>
+                <h2 id="titulo-letra">Elige un tamaño de letra</h2>
+                <label>
+                    <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> Pequeña
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="normal" checked> <span class="muestra-normal">aA</span> Normal
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> Grande
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-letra">Cancelar</button>
+                    <button type="button" popovertarget="dlg-letra">Aceptar</button>
+                </div>
+            </form>
+        </dialog>
     </body>
 </html>

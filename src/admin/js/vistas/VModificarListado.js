@@ -1,4 +1,4 @@
-import { iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
+import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso, confirmarQuitarProduccion } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controladorEtapas = new Controlador();
@@ -23,11 +23,13 @@ function crearEtapaHTML(etapa, posEtapa, vieneDeBD) {
     const item = document.createElement("div");
     item.classList.add("etapa");
     if (vieneDeBD) item.setAttribute("data-id-etapa", etapa.id); // si ya existe en la BD, guarda su id en el div para localizarla luego
-    item.setAttribute("draggable", "true"); // permite arrastrar este div con el ratón
+
     item.innerHTML = `
         <p class="nombre-etapa">Etapa ${posEtapa}</p>
         <div class="campo-traducible">
+            <span>ES</span>
             <input type="text" class="texto-es" lang="es" aria-label="Texto en español" placeholder="Texto en español" value="${etapa.texto_es ?? ""}"/>
+            <span>EN</span>
             <input type="text" class="texto-en" lang="en" aria-label="Texto en inglés" placeholder="Texto en inglés" value="${etapa.texto_en ?? ""}"/>
         </div>
         <button class="boton-traducir" type="button" title="Traducir el texto en español al inglés"><svg class="icono"><use href="./icons/spline.svg#icon-languages"></use></svg></button>
@@ -134,6 +136,9 @@ async function aplicarCambios() {
         vaciadas.forEach(etapa => idsBorrar.push(Number(etapa.getAttribute("data-id-etapa")))); // si confirma, sus ids pasan a la lista de borrado
     }
 
+    const confirmado = await confirmarQuitarProduccion(); // si el juego está en producción, avisa de que se quitará y espera a que el usuario responda
+    if (!confirmado) return; // si cancela, no se manda nada y sigue editando
+
     botonAplicar.disabled = true; // desactiva el botón mientras se guarda para que no se pulse dos veces
     try {
         const respuesta = await controladorEtapas.aplicarCambiosEtapas({ // manda las tres listas; php las aplica en este orden: borrar, editar, crear
@@ -153,6 +158,7 @@ async function aplicarCambios() {
 botonAplicar.addEventListener("click", aplicarCambios); // al pulsar "aplicar cambios" se ejecuta todo lo anterior
 
 activarArrastre(seccion, ".etapa", renumerarEtapas); // activa arrastrar etapas; al soltar se renumeran
+iniciarComun(); // prepara el menú
 iniciarVolver("./listado_etapas.html"); // activa el botón "Volver" con su diálogo
 iniciarTraduccion(seccion); // activa los botones de traducir dentro de la sección
 listarEtapas();

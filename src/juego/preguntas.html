@@ -9,61 +9,102 @@
     <link href="./css/preguntas.css" rel="stylesheet"/>
 </head>
 <body>
-    <header>
-        <button class="nav-cerrado">
+    <header class="header-menu">
+        <button id="btn-abrir-menu" class="boton-menu" type="button" aria-label="Abrir navegación">
             <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
         </button>
-    </header>
 
-    <main>
-        <section id="section-progreso">
-            <h1>ETAPA 1 · INFANCIA / EDUCACIÓN</h1>
-            <h2>Decide tu camino</h2>
-
-            <div class="barra-progreso">
-                <div></div>
+        <nav id="nav-principal" class="nav-desplegable" aria-label="Navegación principal" hidden>
+            <div class="nav-izquierda">
+                <button id="btn-cerrar-menu" class="boton-menu" type="button" aria-label="Cerrar navegación">
+                    <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
+                </button>
+                <button id="btn-info-partida" type="button" aria-label="Info partida"><span class="largo" data-es="Info partida" data-en="Game info">Info partida</span><svg class="icono corto"><use href="./icons/spline.svg#icon-info"></use></svg></button>
+                <button id="btn-terminar-partida" type="button" aria-label="Terminar partida"><span class="largo" data-es="Terminar partida" data-en="End game">Terminar partida</span><svg class="icono corto"><use href="./icons/spline.svg#icon-log-out"></use></svg></button>
             </div>
 
-            <a href="./vida_generada.html" id="volver">← Volver</a>
+            <div class="nav-derecha">
+                <button class="btn-letra" type="button" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                <button id="idioma-es" type="button" aria-label="Español"><span id="btnEs"><span class="largo">Español</span><span class="corto">ES</span></span></button>
+                <button id="idioma-en" type="button" aria-label="English" class="boton-deshabilitado"><span id="btnEn"><span class="largo">English</span><span class="corto">EN</span></span></button>
+                <button class="btn-lente" type="button" aria-label="Elegir modo de color" aria-haspopup="dialog">
+                    <svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cargando">
+        <section id="section-progreso">
+            <h1 id="titulo-etapa">Cargando...</h1>
+            <h2 data-es="Decide tu camino" data-en="Choose your path">Decide tu camino</h2>
+
+            <div class="barra-progreso">
+                <div id="barra-relleno"></div>
+            </div>
+
+            <button id="volver" type="button" data-es="← Volver" data-en="← Back" disabled>← Volver</button>
         </section>
 
         <section id="section-pregunta">
-            <h1>"Quiero conocer a mis compañeros de clase"</h1>
+            <h1 id="texto-pregunta"></h1>
         </section>
 
-        <section id="section-respuestas">
-
-            <div class="respuesta bloqueada">
-                <svg class="icono"><use href="./icons/spline.svg#icon-lock"></use></svg>
-                <p>Invitarlos a mi cumpleaños en casa</p>
-            </div>
-
-            <div class="respuesta bloqueada">
-                <svg class="icono"><use href="./icons/spline.svg#icon-lock"></use></svg>
-                <p>Presentarme en voz alta ante toda la clase</p>
-            </div>
-
-            <div class="respuesta bloqueada">
-                <svg class="icono"><use href="./icons/spline.svg#icon-lock"></use></svg>
-                <p>Unirme al juego del recreo al que juegan los demás</p>
-            </div>
-
-            <div class="respuesta seleccionable">
-                <p>Pedir a la profesora una dinámica de presentación por grupos</p>
-            </div>
-
-        </section>
+        <section id="section-respuestas"></section>
 
         <section id="section-informativo-confirmar">
-            <div>
-                <p><strong>*Mensaje genérico motivo bloqueo*</strong> etnia | Valor bloqueo: con_riesgo</p>
+            <div id="caja-bloqueo">
+                <p id="mensaje-bloqueo" aria-live="polite"></p>
             </div>
 
-            <a href="./resultados.html"><button type="button" id="boton-confirmar">
+            <button type="button" id="boton-confirmar" data-es="CONFIRMAR" data-en="CONFIRM" disabled>
                 CONFIRMAR
-            </button></a>
+            </button>
         </section>
     </main>
+
+    <dialog id="dlg-confirmar-salida" class="dlg-lente" aria-labelledby="titulo-salida">
+        <form method="dialog">
+            <h2 id="titulo-salida" data-es="¿Terminar partida?" data-en="End game?">¿Terminar partida?</h2>
+            <p data-es="Perderás el progreso de esta partida." data-en="You will lose your progress in this game.">Perderás el progreso de esta partida.</p>
+            <br/><br/>
+            <div class="acciones">
+                <button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button>
+                <button value="aceptar" data-es="Aceptar" data-en="Accept">Aceptar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dlg-info-partida" class="dlg-lente" aria-labelledby="titulo-info-partida">
+        <form method="dialog">
+            <h2 id="titulo-info-partida" data-es="Info de la partida" data-en="Game info">Info de la partida</h2>
+            <div id="contenido-info-partida"></div>
+            <div class="acciones">
+                <button value="cerrar" data-es="Cerrar" data-en="Close">Cerrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente" data-es="Elige un modo de color" data-en="Choose a colour mode">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button><button value="aplicar" data-es="Aplicar" data-en="Apply">Aplicar</button></div></form></dialog>
+
+    <dialog class="dlg-lente" aria-labelledby="titulo-letra">
+        <form method="dialog">
+            <h2 id="titulo-letra" data-es="Elige un tamaño de letra" data-en="Choose a text size">Elige un tamaño de letra</h2>
+            <label>
+                <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> <span data-es="Pequeña" data-en="Small">Pequeña</span>
+            </label>
+            <label>
+                <input type="radio" name="letra" value="normal"> <span class="muestra-normal">aA</span> <span data-es="Normal" data-en="Normal">Normal</span>
+            </label>
+            <label>
+                <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> <span data-es="Grande" data-en="Large">Grande</span>
+            </label>
+            <div class="acciones">
+                <button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button>
+                <button value="aplicar" data-es="Aceptar" data-en="Accept">Aceptar</button>
+            </div>
+        </form>
+    </dialog>
     <script type="module" src="./js/vistas/VPreguntas.js"></script>
 </body>
 </html>

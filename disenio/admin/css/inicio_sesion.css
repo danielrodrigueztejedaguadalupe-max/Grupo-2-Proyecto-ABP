@@ -1,91 +1,169 @@
-header{
-    text-align: center;
-    padding: 50px;
-    color: var(--rojo-oscuro);
-}
-main{
-    padding: 0 80px;
-}
-
-footer{
-    padding: 20px 80px;
+header {
+    padding: var(--espacio-l) 0;
     text-align: center;
 }
 
-
-#section-inicio-sesion{
-    height: 100%;
-    border-radius: 4px;
-    display: flex;
-    justify-content: space-between;
-    padding: 50px;
+header h1 {
+    font-size: var(--titulo-m);
 }
 
-#section-inicio-sesion div{
-    display: flex;
-    flex-direction: column;
-
+main, footer {
+    width: var(--ancho-inicio-sesion);
+    padding: 0;
 }
 
-#section-inicio-sesion div label{
-    color: var(--rojo-oscuro);
-    font-weight: bolder;
-    font-size: 2rem;
-}
-
-#section-inicio-sesion input{
-    color: var(--rojo-oscuro);
-    font-weight: bold;
-    font-size: 1em;
-    background-color: var(--blanco);
-    border: 3px solid var(--rojo-oscuro);
-    border-radius: 4px;
-    width: 400px;
-    height: 30px;
-    padding: 15px;
-    margin: 0 0 20px 0;
-}
-
-
-#contenedor-imagen-dado{
-    width: 500px;
-}
-
-#contenedor-imagen-dado img{
-    width: 100%;
-    height: auto;
-    animation: latido 4.2s ease-in-out infinite;
-}
-
-
-#section-inicio-sesion{
+body{
     background-color: var(--beige-claro);
 }
 
-#contenedor-mensaje-inicio-sesion{
-    padding: 20px 0;
-    font-weight: bolder;
-    text-align: center;
-    border-radius: 4px;
-    border: 4px solid var(--rojo-oscuro);
+
+#section-inicio-sesion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espacio-xxl);
+    border-radius: var(--radio-m);
+    background-color: var(--beige-claro);
+}
+
+#formulario-inicio-sesion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-s);
+    width: 41.666666666666666666666666666667%; /* ancho: 360px caja padre: 864px = 41,666666666666666666666666666667 */
+}
+
+#formulario-inicio-sesion label {
+    color: var(--rojo-oscuro);
+    font-weight: bold;
+}
+
+#formulario-inicio-sesion input {
+    height: var(--alto-control);
+    margin-bottom: var(--espacio-m);
+    padding: var(--espacio-s) var(--espacio-m);
+    border: var(--borde) solid var(--rojo-oscuro);
+    border-radius: var(--radio-s);
+    background-color: var(--blanco);
+    color: var(--rojo-oscuro);
+}
+
+#formulario-inicio-sesion #password {
+    padding-right: var(--espacio-xxl); /* deja sitio al ojo para que no tape el texto */
+}
+
+#formulario-inicio-sesion .boton-ver-password {
+    top: var(--borde); /* baja lo que mide el borde del campo para quedar centrado */
+}
+
+#boton-inicio-sesion {
+    padding: var(--espacio-s) var(--espacio-l);
+    border-radius: var(--radio-s);
+    background-color: var(--rojo-oscuro);
+    color: var(--rosa-claro);
+}
+
+#contenedor-imagen-dado {
+    display: block;
+    width: 32.407407407407407407407407407407%; /* ancho: 280px caja padre: 864px = 32,407407407407407407407407407407*/
+}
+
+#contenedor-imagen-dado img {
+    width: 100%;
+    animation: latido 4.2s ease-in-out infinite;
+}
+
+#contenedor-mensaje-inicio-sesion {
+    flex: 1;
+    margin-top: var(--espacio-l);
+    padding: var(--espacio-m);
+    border-radius: var(--radio-s);
     background-color: var(--rojo-claro);
     color: var(--blanco);
-}
-
-#formulario-inicio-sesion button{
-    height: 80px;
-    box-sizing: border-box;
-    padding: 20px;
-    font-weight: bolder;
-    align-content: center;
-    font-size: 1.4rem;
+    font-weight: bold;
     text-align: center;
-    border-radius: 4px;
-    border: 4px solid transparent;
-    background-color: var(--beige-oscuro);
-    color: var(--marron-oscuro);
 }
 
-#formulario-inicio-sesion button:hover{
-    border: 4px solid var(--marron-oscuro);
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    main, footer {
+        width: 84.375%; /* ancho: 864px caja padre: 1024px = 84.375 */
+    }
+}
+
+@media (max-width: 1280px) and (orientation: portrait) {
+    #section-inicio-sesion {
+        flex-direction: column;
+        justify-content: space-evenly; /* reparte el hueco que sobra por igual arriba, en medio y abajo */
+        gap: var(--espacio-xxl);
+        min-height: 60dvh;
+    }
+
+    #formulario-inicio-sesion {
+        width: 62.5%; /* ancho: 480px caja padre: 768px = 62.5 */
+    }
+
+    #contenedor-imagen-dado {
+        width: 26.041666666666666666666666666667%; /* ancho: 200px caja padre: 768px = 26,041666666666666666666666666667 */
+    }
+}
+
+@media (max-width: 767px) {
+    main, footer {
+        width: 89.887640449438%; /* ancho: 640px caja padre: 712px = 89.887640449438 */
+    }
+}
+
+@media (max-width: 450px) {
+    header {
+        padding: var(--espacio-xxl);
+    }
+
+    main {
+        width: 100%;
+    }
+
+    #section-inicio-sesion {
+        padding: 0 var(--espacio-xl);
+    }
+
+    #formulario-inicio-sesion {
+        width: 100%;
+    }
+}
+
+@media (max-width: 370px) {
+    header h1 {
+        font-size: var(--titulo-s);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    header {
+        padding: var(--espacio-l) 0;
+    }
+
+    body {
+        background-color: var(--beige-claro);
+    }
+
+    main {
+        width: 80%;
+        padding: var(--espacio-m) 0 0 0;
+    }
+
+    #section-inicio-sesion {
+        padding: 0;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 400px) {
+    header {
+        padding: var(--espacio-m) 0;
+    }
+
+    header h1 {
+        font-size: var(--titulo-s);
+    }
 }

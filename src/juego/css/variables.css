@@ -1,0 +1,120 @@
+:root {
+    --rojo-oscuro: #770101;
+    --rojo-claro: #C1111E;
+    --rosa-claro: #FFFAF2;
+    --beige-claro: #FFEFD5;
+    --beige-oscuro: #FFD5AA;
+    --marron-claro: #B0644C;
+    --marron-oscuro: #683E31;
+    --gris-claro: #EEEEEE;
+    --gris: #ACB5B5;
+    --gris-oscuro: #545454;
+    --blanco: white;
+    --negro: black;
+    --azul-claro: #669BBB;
+    --azul-oscuro: #012F49;
+
+    --fuente: "Inter", "Google Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    --texto-s: 0.875rem;
+    --texto-m: 1rem;
+    --texto-l: 1.25rem;
+    --titulo-s: 1.5rem;
+    --titulo-m: 2rem;
+    --titulo-l: 2.5rem;
+    --titulo-xl: 4.5rem;
+    --titulo-xxl: 8.5rem;
+
+    --espacio-xxs: 2px;
+    --espacio-xs: 4px;
+    --espacio-s: 8px;
+    --espacio-m: 16px;
+    --espacio-l: 24px;
+    --espacio-xl: 32px;
+    --espacio-xxl: 48px;
+    --espacio-xxxl: 64px;
+
+    --radio-s: 4px;
+    --radio-m: 8px;
+    --radio-l: 20px;
+
+    --borde: 3px;
+    --alto-control: 24px;
+
+    --ancho-pagina: 90%; /* ancho: 1.710px caja padre: 1900px = 90 */
+    --ancho-dialogo: 34.210526315789473684210526315789%; /* ancho: 650px caja padre: 1900px = 34.210526315789473684210526315789 */
+    --ancho-header: 100%;
+
+    --icono-xs: 16px;
+    --icono-s: 20px;
+    --icono-m: 24px;
+    --icono-l: 28px;
+    --icono-xl: 32px;
+
+    --radio-iconos: 50%;
+
+    --ancho-icono-mantenimiento: 16.871165644171779141104294478528%; /* ancho: 220px caja padre: 1304px = 16.871165644171779141104294478528 */
+    --alto-icono-mantenimiento: 13.75rem; /* 220px con la letra base de 16px */
+
+    --ancho-main-saber-mas: 47.368421052631578947368421052632%; /* ancho: 900px caja padre: 1900px = 47.368421052631578947368421052632 */
+
+    --margen-scroll-automatico: 6.5rem; /* 104px con la letra base de 16px */
+
+    --ancho-imagenes-sections-saber-mas: 60%; /* ancho: 480px caja padre: 800px = 60 */
+    --ancho-imagenes-tarjetas-saber-mas: 21.276595744680851063829787234043%; /* ancho: 160px caja padre: 752px = 21.276595744680851063829787234043 */
+
+    --tamaño-iconos-contadores: 2rem; /* 32px con la letra base de 16px */
+
+    --separacion-vertical-aside-saber-mas: 6.5rem; /* 104px con la letra base de 16px */
+    --ancho-aside-saber-mas: 26.842105263157894736842105263158%; /* ancho: 510px caja padre: 1900px = 26.842105263157894736842105263158 */
+}
+
+:root[data-lente="protanopia"] { /* colores para daltonismo, el JS pone data-lente en el html al elegir uno */
+    --rojo-oscuro: #9E2A00;
+    --rojo-claro: #FF5500;
+    --beige-oscuro: #FFE0A3;
+    --beige-claro: #FFF7E6;
+    --azul-oscuro: #002855;
+    --azul-claro: #3DA5FF;
+}
+
+:root[data-lente="deuteranopia"] {
+    --rojo-oscuro: #800026;
+    --rojo-claro: #E60049;
+    --beige-oscuro: #FFD6C9;
+    --beige-claro: #FFF2EE;
+    --azul-oscuro: #00334E;
+    --azul-claro: #29A8D9;
+}
+
+:root[data-lente="tritanopia"] {
+    --rojo-oscuro: #850000;
+    --rojo-claro: #E0001B;
+    --beige-oscuro: #F2CCD4;
+    --beige-claro: #FCF2F4;
+    --azul-oscuro: #004242;
+    --azul-claro: #00A8A8;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1440px) {
+    :root {
+        --ancho-pagina: 83.333333333333333333333333333333%; /* ancho: 1200px caja padre: 1440px = 83.333333333333333333333333333333 */
+    }
+}
+
+@media (max-width: 1280px) {
+    :root {
+        --ancho-pagina: 92.1875%; /* ancho: 944px caja padre: 1024px = 92.1875 */
+        --ancho-dialogo: 58.59375%; /* ancho: 600px caja padre: 1024px = 58.59375 */
+    }
+}
+
+@media (max-width: 770px) {
+    :root {
+        --ancho-pagina: 91.794871794871794871794871794872%; /* ancho: 358px caja padre: 390px = 91.794871794871794871794871794872 */
+        --ancho-dialogo: 75.897435897435897435897435897436%; /* ancho: 296px caja padre: 390px = 75.897435897435897435897435897436 */
+        --ancho-icono-mantenimiento: 40%; /* ancho: 124px caja padre: 310px = 40 */
+    }
+}

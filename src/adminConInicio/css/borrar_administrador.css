@@ -1,7 +1,0 @@
-/* Página borrar_administradores.html. Lo común está en administradores.css */
-
-/* número | usuario | confirmar (✓ borra) | cancelar (✗ vuelve al listado) */
-.administrador {
-    max-width: 800px;
-    grid-template-columns: 70px 1fr 60px 60px;
-}

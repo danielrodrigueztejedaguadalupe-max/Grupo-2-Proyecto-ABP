@@ -19,29 +19,31 @@
                     <button id="btn-cerrar-menu" class="boton-menu" type="button" aria-label="Cerrar navegación">
                         <svg class="icono"><use href="./icons/spline.svg#icon-menu"></use></svg>
                     </button>
-                    <button id="btn-info-partida" type="button" data-es="Info partida" data-en="Game info">Info partida</button>
-                    <button id="btn-terminar-partida" type="button" data-es="Terminar partida" data-en="End game">Terminar partida</button>
+                    <button id="btn-info-partida" type="button" aria-label="Info partida"><span class="largo" data-es="Info partida" data-en="Game info">Info partida</span><svg class="icono corto"><use href="./icons/spline.svg#icon-info"></use></svg></button>
+                    <button id="btn-terminar-partida" type="button" aria-label="Terminar partida"><span class="largo" data-es="Terminar partida" data-en="End game">Terminar partida</span><svg class="icono corto"><use href="./icons/spline.svg#icon-log-out"></use></svg></button>
                 </div>
                 
                 <div class="nav-derecha">
-                    <button id="idioma-es" type="button"><span id="btnEs">Español</span></button>
-                    <button id="idioma-en" type="button" class="boton-deshabilitado"><span id="btnEn">English</span></button>
+                    <button class="btn-letra" type="button" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                    <button id="idioma-es" type="button" aria-label="Español"><span id="btnEs"><span class="largo">Español</span><span class="corto">ES</span></span></button>
+                    <button id="idioma-en" type="button" aria-label="English" class="boton-deshabilitado"><span id="btnEn"><span class="largo">English</span><span class="corto">EN</span></span></button>
                     <button class="btn-lente" type="button" aria-label="Elegir modo de color" aria-haspopup="dialog">
                         <svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg>
                     </button>
                 </div>
             </nav>
         </header>
-        <main>
+
+        <main class="cargando">
             <section id="section-titulo">
                 <div id="contenedor-imagen-dado">
                     <img src="./img/dado.png" alt="Foto de dado"/>
                 </div>
                 <div>
                     <h1 data-es="El dado ha decidido que..." data-en="The dice has decided that...">El dado ha decidido que...</h1>
-                    <!-- <h1 id="nombre-usuario"></h1> -->
                 </div>
             </section>
+
             <section id="section-vida">
                 <div id="contenedor-texto-vida" aria-live="polite">
                     <p data-es="Lanzando el dado..." data-en="Rolling the dice...">Lanzando el dado...</p>
@@ -50,24 +52,48 @@
                     <img src="./img/camino.png" alt="Imagen camino"/>
                 </div>
             </section>
+
             <section id="section-descripcion">
                 <h2 data-es="Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema." data-en="Some doors will open for you with effort; others will be closed by the system.">Algunas puertas se te abrirán con esfuerzo, otras te las cerrará el sistema.</h2>
                 <button data-es="COMENZAR" data-en="START">COMENZAR</button>
             </section>
         </main>
+
         <footer>
         </footer>
+
         <dialog id="dlg-confirmar-salida" class="dlg-lente" aria-labelledby="titulo-salida">
             <form method="dialog">
                 <h2 id="titulo-salida" data-es="¿Terminar partida?" data-en="End game?">¿Terminar partida?</h2>
                 <p data-es="Perderás el progreso de esta partida." data-en="You will lose your progress in this game.">Perderás el progreso de esta partida.</p>
+                <br/><br/>
                 <div class="acciones">
                     <button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button>
                     <button value="aceptar" data-es="Aceptar" data-en="Accept">Aceptar</button>
                 </div>
             </form>
         </dialog>
-        <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
+
+        <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente" data-es="Elige un modo de color" data-en="Choose a colour mode">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button><button value="aplicar" data-es="Aplicar" data-en="Apply">Aplicar</button></div></form></dialog>
+
+        <dialog class="dlg-lente" aria-labelledby="titulo-letra">
+            <form method="dialog">
+                <h2 id="titulo-letra" data-es="Elige un tamaño de letra" data-en="Choose a text size">Elige un tamaño de letra</h2>
+                <label>
+                    <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> <span data-es="Pequeña" data-en="Small">Pequeña</span>
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="normal"> <span class="muestra-normal">aA</span> <span data-es="Normal" data-en="Normal">Normal</span>
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> <span data-es="Grande" data-en="Large">Grande</span>
+                </label>
+                <div class="acciones">
+                    <button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button>
+                    <button value="aplicar" data-es="Aceptar" data-en="Accept">Aceptar</button>
+                </div>
+            </form>
+        </dialog>
         <script type="module" src="./js/vistas/VVidaGenerada.js"></script>
     </body>
 </html>

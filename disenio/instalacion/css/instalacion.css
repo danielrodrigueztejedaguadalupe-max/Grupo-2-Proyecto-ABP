@@ -1,112 +1,131 @@
-body{
-    align-items: center;
-    align-content: center;
+body {
+    min-height: auto;
+    padding-bottom: var(--espacio-xl);
 }
 
-h3{
-    justify-self: center;
+#imagen-dado img {
+    display: block;
+    width: 80px;
+    margin: var(--espacio-xl) auto;
+}
+
+h3 {
+    color: var(--rojo-oscuro);
     text-align: center;
 }
 
-h3,label{
-    color: var(--rojo-oscuro);
+.informacion {
+    margin: var(--espacio-m) 0 var(--espacio-l);
+    text-align: center;
 }
-.error{
+
+form, .caja-error {
+    width: var(--ancho-pagina);
+    margin: 0 auto;
+    padding: var(--espacio-xl);
+    border-radius: var(--radio-m);
+}
+
+form {
+    background-color: var(--beige-claro);
+}
+
+.caja-error {
+    background-color: var(--gris-claro);
+    text-align: center;
+}
+
+.error {
     color: var(--rojo-claro);
     text-align: center;
 }
 
-#mensajeError{
-    margin-top: 20px;
+.caja-error p {
+    margin-top: var(--espacio-m);
 }
 
-form{
-    width: fit-content;
-    margin: 0 auto;
-    background-color: var(--beige-claro);
-    border-radius: 15px;
-    padding: 30px;
-}
-.caja-error{
-    width: 1000px;
-    margin: 0 auto;
-    background-color: var(--gris-claro);
-    border-radius: 15px;
-    padding: 30px;
-}
-.campo{
+.campo {
     display: grid;
-    grid-template-columns: 1fr 1fr 2fr;
-    margin-top: 20px;
+    grid-template-columns: 20% 20% 1fr; /* ancho: 280px caja padre: 1400px = 20 */
+    align-items: center;
+    gap: var(--espacio-l);
+    margin-top: var(--espacio-m);
 }
-.campo label, .campo p{
-    align-content: center;
-}
-.campo label{
+
+.campo label {
+    color: var(--rojo-oscuro);
     font-weight: bold;
 }
-.campo input{
-    height: 10px;
+
+.campo input {
+    min-width: 0;
+    height: var(--alto-control);
+    padding: var(--espacio-s) var(--espacio-m);
+    border: 1px solid var(--marron-claro);
+    border-radius: var(--radio-s);
     background-color: var(--blanco);
-    width: 80%;
-    padding: 15px 20px;
-    align-self: center;
+}
+
+.ayuda {
+    font-size: var(--texto-s);
+}
+
+.ayuda a {
+    color: var(--rojo-oscuro);
+    text-decoration: underline;
+}
+
+input[type="submit"], .boton-volver {
+    display: block;
+    width: fit-content;
+    margin: var(--espacio-l) auto 0;
+    padding: var(--espacio-s) var(--espacio-l);
     border: none;
-    border-radius: 5px;
-}
-select{
-    width: 80%;
-    padding: 15px 20px;
-    box-sizing: content-box;
-    background-color: var(--blanco);
-    border: none;
-    border-radius: 5px;
-}
-select:hover{
-    cursor:pointer;
-}
-input[type="submit"]{
-    justify-self: center;
-    align-self: center;
-    margin-top: 25px;
-    padding: 10px;
-    height: 50px;
-    width: 80px;
-    border: 4px solid var(--marron-oscuro);
-    border-radius: 5px;
-    background-color: var(--marron-claro);
+    border-radius: var(--radio-s);
+    background-color: var(--rojo-oscuro);
     color: var(--blanco);
     font-weight: bold;
+    cursor: pointer;
 }
-.boton-volver{
-    display:inline-block;
-    text-align: center;
-    margin: 0 auto;
-    padding: 10px;
-    height: 20px;
-    width: 60px;
-    border: 4px solid var(--negro);
-    border-radius: 5px;
-    color: var(--negro);
-}
-input[type="submit"]:hover{
-    transition: 0.5s;
-    font-size: 1em;
-    font-weight: bold;
-    cursor:pointer;
-}
-.boton-volver:hover{
-    transition: 0.5s;
-    font-weight: bold;
-    cursor:pointer;
-}
-#imagen-dado{
-    margin: 50px auto;
-    width: 200px;
-    height: 200px;
-    justify-self: center;
 
+.boton-volver:visited {
+    color: var(--blanco);
 }
-#imagen-dado img{
-    width: 100%;
+
+input[type="submit"]:hover, .boton-volver:hover {
+    filter: brightness(1.2);
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1280px) {
+    .campo {
+        grid-template-columns: 31.25% 1fr; /* ancho: 270px caja padre: 864px = 31.25 */
+        gap: var(--espacio-xs) var(--espacio-l);
+        margin-top: var(--espacio-l);
+    }
+
+    .campo .ayuda {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    form, .caja-error {
+        padding: var(--espacio-l) var(--espacio-m);
+    }
+
+    .campo {
+        grid-template-columns: 1fr;
+    }
+
+    .campo .ayuda {
+        grid-column: 1;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 440px) {
+    #imagen-dado img {
+        margin: var(--espacio-m) auto;
+    }
 }

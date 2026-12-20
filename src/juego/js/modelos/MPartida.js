@@ -1,13 +1,13 @@
-// MODELO: datos (localStorage, censura, sorteo y peticiones a PHP). No toca el HTML.
-import AllProfanity from "https://esm.sh/allprofanity";
+import AllProfanity from "https://esm.sh/allprofanity"; // librería externa que tapa las palabrotas
 
-// Se ejecuta una sola vez, al cargar el módulo
+// el español no viene cargado por defecto, hay que añadirlo
 AllProfanity.loadLanguage("spanish");
 
 const MODOS_LENTE = ["original", "protanopia", "deuteranopia", "tritanopia"];
+const TAMANOS_LETRA = ["pequeño", "normal", "grande"];
 
 export class MPartida {
-  // ---------- Preferencias ----------
+
   obtenerIdioma() {
     return localStorage.getItem("idioma") === "en" ? "en" : "es";
   }
@@ -27,22 +27,80 @@ export class MPartida {
     return modoValido;
   }
 
-  // ---------- Nombre y sorteo ----------
+  obtenerTamanoLetra() {
+    const tamano = localStorage.getItem("tamano-letra");
+    return TAMANOS_LETRA.includes(tamano) ? tamano : "normal";
+  }
+
+  guardarTamanoLetra(tamano) {
+    const tamanoValido = TAMANOS_LETRA.includes(tamano) ? tamano : "normal";
+    localStorage.setItem("tamano-letra", tamanoValido);
+    return tamanoValido;
+  }
+
   censurarNombre(nombre) {
     return AllProfanity.clean(nombre);
   }
 
-  // Elige al azar un estado de cada categoría
+  // devuelve un estado al azar de cada categoría
+  // categorias (la lista que manda PHP, cada una con sus estados dentro)
   generarVidaAleatoria(categorias) {
     return categorias
-      .filter((categoria) => categoria.estados.length > 0)
+      .filter((categoria) => categoria.estados.length > 0) // una categoría sin estados se salta
       .map((categoria) => categoria.estados[Math.floor(Math.random() * categoria.estados.length)]);
   }
 
-  // ---------- Peticiones a PHP ----------
-  // La ruta parte de la carpeta del HTML, no de la de este archivo
-  async pedirAPhp(accion) {
-    const respuesta = await fetch(`./php/index.php?accion=${accion}`);
+  // la partida va en sessionStorage: dura hasta que se cierra la pestaña y solo guarda texto, por eso se pasa a JSON
+  guardarPartida(partida) {
+    sessionStorage.setItem("partida", JSON.stringify(partida));
+  }
+
+  guardarEstadisticasPartida(estadisticas) {
+    sessionStorage.setItem("estadisticas", JSON.stringify(estadisticas));
+  }
+
+  obtenerEstadisticasPartida() {
+    return JSON.parse(sessionStorage.getItem("estadisticas"));
+  }
+
+  obtenerPartida() {
+    return JSON.parse(sessionStorage.getItem("partida"));
+  }
+
+  limpiarInfoPartidaYEstadistica() {
+    sessionStorage.removeItem("partida");
+    sessionStorage.removeItem("estadisticas");
+  }
+
+  // pide las preguntas a PHP mandando los ids de los estados de la vida ("2,5,8...")
+  obtenerProgreso(partida) {
+    const estados = partida.vida.map((estado) => estado.id).join(",");
+    return this.pedirAPhp(`obtenerPreguntas&estados=${estados}`);
+  }
+
+  // quita la última respuesta y vuelve a la pregunta anterior
+  retrocederPartida() {
+    const partida = this.obtenerPartida();
+    if (!partida || partida.indice <= 0) return partida;
+
+    partida.camino.pop();
+    partida.indice--;
+    this.guardarPartida(partida);
+    return partida;
+  }
+
+  /* Petición Php, tanto para mandar como para recibir */
+  async pedirAPhp(accion, datos = null) {
+    const opciones = {};
+
+    // Si le pasas datos, configura la petición como POST en formato JSON
+    if (datos !== null) {
+      opciones.method = "POST",
+      opciones.headers = {"Content-Type": "application/json"},
+      opciones.body = JSON.stringify(datos)
+    }
+
+    const respuesta = await fetch(`./php/index.php?controlador=CPartida&accion=${accion}`, opciones);
     if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
     return respuesta.json();
   }
@@ -53,5 +111,21 @@ export class MPartida {
 
   obtenerEstados() {
     return this.pedirAPhp("obtenerEstados");
+  }
+
+  obtenerPartidas() {
+    return this.pedirAPhp("obtenerPartidas");
+  }
+
+  /* Guardar partida en BBDD */
+  insertarPartida(datosPartida) {
+    //console.log(datosPartida);
+    return this.pedirAPhp("guardarPartida", datosPartida);
+  }
+  /* Marcar como guardado para evitar que se inserte varias veces al refrescar */
+  marcarPartidaGuardada() {
+    const partida = this.obtenerPartida();
+    partida.guardado = true;
+    this.guardarPartida(partida); // este guardarPartida es el de sessionStorage
   }
 }

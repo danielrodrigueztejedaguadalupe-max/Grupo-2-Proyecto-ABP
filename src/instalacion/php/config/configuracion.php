@@ -3,5 +3,6 @@
     define('BBDD', 'JuegoDelDado');
     define('USUARIO', 'root');
     define('PASSWORD', '');
-    define('PREFIJO', 'dado_');
+    define('PREFIJO', '');
+    define('TITULO', 'PRUEBA');
 ?>

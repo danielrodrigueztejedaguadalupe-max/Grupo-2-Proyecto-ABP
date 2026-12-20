@@ -64,14 +64,15 @@
 
             try{
                 $this->modeloPreguntas->empezarTransaccion(); // los tres modelos comparten conexión, así que la transacción vale para todos
-                    foreach($idsPreguntasBorrar as $idPreguntaBorrar){
-                        $this->modeloEstados->borrarRequerimientosPregunta($idPreguntaBorrar); // primero sus estados
-                        $this->modeloRespuestas->borrarRespuestasPregunta($idPreguntaBorrar); // luego sus respuestas
-                        $this->modeloPreguntas->borrarPregunta($idPreguntaBorrar); // y al final la pregunta
-                    }
+                
+                    foreach($idsPreguntasBorrar as $idPreguntaBorrar)
+                        $this->modeloPreguntas->borrarPregunta($idPreguntaBorrar); // las respuestas y sus requerimientos se borran solos por ON DELETE CASCADE
+
                     $this->modeloPreguntas->liberarPosiciones($idEtapa); // aparta las posiciones de la etapa antes de editar porque si no entran en conflicto
+                    
                     foreach($preguntasEditar as $preguntaEditar)
                         $this->modeloPreguntas->editarPregunta($preguntaEditar);
+                    
                     foreach($preguntasCrear as $preguntaCrear){
                         $this->modeloPreguntas->crearPregunta($preguntaCrear);
                         $idPreguntaCreada = $this->modeloPreguntas->ultimoIdInsertado();
@@ -84,6 +85,7 @@
                                 $this->modeloEstados->crearRequerimientos($idPreguntaCreada,$numRespuesta,$idEstado);
                         }
                     }
+                    
                     foreach($respuestasEditar as $respuestaEditar){
                         $this->modeloRespuestas->editarRespuesta($respuestaEditar);
                         //Los estados se borran todos y se vuelven a insertar los marcados
@@ -91,7 +93,10 @@
                         foreach(($respuestaEditar['estados'] ?? []) as $idEstado)
                             $this->modeloEstados->crearRequerimientos($respuestaEditar['idPregunta'],$respuestaEditar['numRespuesta'],$idEstado);
                     }
-                $this->modeloPreguntas->confirmarTransaccion();
+                
+                    $this->modeloPreguntas->confirmarTransaccion();
+                if(file_put_contents(ARCHIVO_PRODUCCION, '0') === false) // al cambiar el contenido el juego sale de producción hasta que se compruebe en inicio que no hay errores
+                    error_log('No se pudo quitar el juego de producción');
                 return ['ok' => true];
             }
             catch(PDOException $e){

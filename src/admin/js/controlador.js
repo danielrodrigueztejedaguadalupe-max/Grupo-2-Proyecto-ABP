@@ -5,17 +5,29 @@ import { MEstados } from "./modelos/MEstados.js";
 import { MBarrera } from "./modelos/MBarrera.js";
 import { MSesion } from "./modelos/MSesion.js";
 import { MAdministrador } from "./modelos/MAdministrador.js";
+import { MLetra } from "./modelos/MLetra.js";
 
 export class Controlador {
 
 
-  mSesion = new MSesion();
   mGestionContenido = new MGestionContenido();
   mEtapa = new MEtapa();
   mPregunta = new MPregunta();
   mEstados = new MEstados();
   mBarrera = new MBarrera();
+  mSesion = new MSesion();
   mAdministrador = new MAdministrador();
+  mLetra = new MLetra();
+
+  // TAMAÑO DE LETRA
+
+  obtenerTamanoLetra() {
+    return this.mLetra.obtenerTamanoLetra();
+  }
+
+  guardarTamanoLetra(tamano) {
+    return this.mLetra.guardarTamanoLetra(tamano);
+  }
 
   // SESIÓN
 
@@ -27,10 +39,16 @@ export class Controlador {
     return this.mSesion.cerrarSesion();
   }
 
-  // en esta carpeta (admin) no hay inicio de sesión: nunca hay nadie dentro, así que se puede borrar a cualquiera
-  // (en adminConInicio devuelve el id del usuario que ha entrado, que no se puede borrar a sí mismo)
+  // true si quien ha entrado es superadministrador (tipo "s")
+  async esSuperadministrador() {
+    const sesion = await this.mSesion.obtenerSesion();
+    return sesion.ok === true && sesion.tipo === "s";
+  }
+
+  // id del administrador que ha entrado (null si no hay sesión)
   async idUsuarioSesion() {
-    return null;
+    const sesion = await this.mSesion.obtenerSesion();
+    return sesion.ok === true ? sesion.id : null;
   }
 
   // GESTION CONTENIDO
@@ -39,17 +57,23 @@ export class Controlador {
     return this.mGestionContenido.obtenerProduccion();
   }
 
-  contarSinTraducir() {
-    return this.mGestionContenido.contarSinTraducir();
+  comprobarAvisos() {
+    return this.mGestionContenido.comprobarAvisos();
   }
 
   cambiarProduccion(produccion) {
     return this.mGestionContenido.cambiarProduccion(produccion);
   }
 
-  // Encendido siempre se puede apagar; apagado solo se enciende si está todo traducido
-  puedeCambiarProduccion(produccion, sinTraducir) {
-    return produccion || sinTraducir === 0;
+  // true si alguno de los avisos tiene al menos un elemento (avisos es el objeto de comprobarAvisos, con una lista por aviso; null = no se ha podido comprobar)
+  hayErrores(avisos) {
+    if (avisos === null) return null; // desconocido
+    return Object.values(avisos).some(lista => lista.length > 0); // lista es cada array de elementos
+  }
+
+  // Encendido siempre se puede apagar; apagado solo se enciende si no hay ningún error (con null, sin comprobar, no se puede)
+  puedeCambiarProduccion(produccion, hayErrores) {
+    return produccion || hayErrores === false;
   }
 
   traducirAlIngles(texto) {
@@ -94,22 +118,18 @@ export class Controlador {
 
   // ADMINISTRADORES
 
-  // lista de administradores [{ id, usuario, tipo }, ...] (sin contraseñas)
   obtenerAdministradores() {
     return this.mAdministrador.obtenerAdministradores();
   }
 
-  // crea un administrador; tipo "a" (admin) o "s" (superadmin)
   insertarAdministrador(usuario, password, tipo) {
     return this.mAdministrador.insertarAdministrador({ usuario, password, tipo });
   }
 
-  // password vacía = se deja la que tenía; tipo "a" (admin) o "s" (superadmin)
   modificarAdministrador(id, usuario, password, tipo) {
     return this.mAdministrador.modificarAdministrador({ id, usuario, password, tipo });
   }
 
-  // borra un administrador por su id (PHP no deja borrarse a uno mismo)
   borrarAdministrador(id) {
     return this.mAdministrador.borrarAdministrador({ id });
   }

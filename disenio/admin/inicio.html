@@ -16,52 +16,141 @@
                         <a href="./inicio.html"><button id="boton-inicio">Inicio</button></a>
                     </li>
                     <li>
-                        <a href="./listado_etapas.html"><button id="boton-gestion-contenido">Gestión contenido</button></a>
+                        <a href="./listado_etapas.html"><button id="boton-gestion-contenido" aria-label="Gestión contenido"><span>Gestión contenido</span><svg class="icono"><use href="../icons/spline.svg#icon-database-cog"></use></svg></button></a>
                     </li>
                     <li>
-                        <a href="./info.html"><button id="boton-info">Info</button></a>
+                        <a href="./info.html"><button id="boton-info" aria-label="Info"><span>Info</span><svg class="icono"><use href="../icons/spline.svg#icon-info"></use></svg></button></a>
+                    </li>
+                    <li id="pestana-administradores">
+                        <a href="./listar_administradores.html"><button id="boton-administradores" aria-label="Administradores"><span>Administradores</span><svg class="icono"><use href="../icons/spline.svg#icon-user-admin"></use></svg></button></a>
                     </li>
                     <li>
-                        <a href="./index.html"><button id="boton-cerrar-sesion">Cerrar Sesión</button></a>
+                        <button class="btn-letra" type="button" popovertarget="dlg-letra" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                    </li>
+                    <li>
+                        <a href="./index.html"><button id="boton-cerrar-sesion" aria-label="Cerrar Sesión"><span>Cerrar Sesión</span><svg class="icono"><use href="../icons/spline.svg#icon-log-out"></use></svg></button></a>
                     </li>
                 </ul>
             </nav>
         </header>
         <main>  
             <section id="section-advertencias-inicio">
-
                 <div class="advertencia-mensaje">
                     <svg class="icono"><use href="../icons/spline.svg#icon-warning"></use></svg>
-                    <p>Queda contenido por traducir</p>
-                    <button>Completar traducción</button>
+                    <p>Hay 2 preguntas sin traducir</p>
+                    <button type="button" class="boton-ver-mas" popovertarget="dialogo-detalle-aviso-1">Ver más</button>
                 </div>
-
                 <div class="advertencia-mensaje">
                     <svg class="icono"><use href="../icons/spline.svg#icon-warning"></use></svg>
-                    <p>Inserción fallida en la tabla ...</p>
+                    <p>Hay 3 respuestas sin traducir</p>
+                    <button type="button" class="boton-ver-mas" popovertarget="dialogo-detalle-aviso-2">Ver más</button>
                 </div>
-
                 <div class="advertencia-mensaje">
                     <svg class="icono"><use href="../icons/spline.svg#icon-warning"></use></svg>
-                    <p>Error crítico: Tabla ... no encontrada</p>
+                    <p>Hay 1 etapa sin preguntas</p>
+                    <button type="button" class="boton-ver-mas" popovertarget="dialogo-detalle-aviso-3">Ver más</button>
                 </div>
-
                 <div class="advertencia-mensaje">
                     <svg class="icono"><use href="../icons/spline.svg#icon-warning"></use></svg>
-                    <p>Hay respuestas a las que les queda contenido por definir</p>
+                    <p>Hay 1 pregunta sin respuestas completas</p>
+                    <button type="button" class="boton-ver-mas" popovertarget="dialogo-detalle-aviso-4">Ver más</button>
                 </div>
-
             </section>
         </main>
         <footer>
-            <button id="boton-poner-produccion" type="button">
+            <button id="boton-poner-produccion" type="button" aria-pressed="false" disabled>
                 <span class="texto-produccion">En producción</span>
-
                 <span class="interruptor">
                     <svg class="icono"><use href="../icons/spline.svg#icon-circle"></use></svg>
                     <span class="estado">OFF</span>
                 </span>
             </button>
         </footer>
+        <dialog id="dialogo-detalle-aviso-1" class="dlg-borrar-etapa dialogo-detalle-aviso" popover>
+            <h2>Preguntas sin traducir</h2>
+            <p>Estas preguntas no tienen el texto en inglés.</p>
+            <div class="lista-detalle-aviso">
+                <div class="elemento-aviso">
+                    <p class="ubicacion-aviso">Etapa 2 · Pregunta 1</p>
+                    <p class="linea-aviso"><span>Español: </span>Quiero abrir una cuenta bancaria</p>
+                </div>
+                <div class="elemento-aviso">
+                    <p class="ubicacion-aviso">Etapa 4 · Pregunta 2</p>
+                    <p class="linea-aviso"><span>Español: </span>Quiero despedir a un familiar fallecido según mi rito</p>
+                </div>
+            </div>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-detalle-aviso-1" type="button">Cerrar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-detalle-aviso-2" class="dlg-borrar-etapa dialogo-detalle-aviso" popover>
+            <h2>Respuestas sin traducir</h2>
+            <p>Estas respuestas tienen el texto en español pero no en inglés.</p>
+            <div class="lista-detalle-aviso">
+                <div class="elemento-aviso">
+                    <p class="ubicacion-aviso">Etapa 3 · Pregunta 1 · Respuesta 2</p>
+                    <p class="linea-aviso"><span>Pregunta: </span>Quiero encontrar trabajo</p>
+                    <p class="linea-aviso"><span>Respuesta: </span>Hacer la entrevista de selección</p>
+                </div>
+                <div class="elemento-aviso">
+                    <p class="ubicacion-aviso">Etapa 4 · Pregunta 1 · Respuesta 1</p>
+                    <p class="linea-aviso"><span>Pregunta: </span>Quiero celebrar mi festividad religiosa</p>
+                    <p class="linea-aviso"><span>Respuesta: </span>Celebrarla en el lugar de culto autorizado de mi comunidad</p>
+                </div>
+                <div class="elemento-aviso">
+                    <p class="ubicacion-aviso">Etapa 4 · Pregunta 1 · Respuesta 3</p>
+                    <p class="linea-aviso"><span>Pregunta: </span>Quiero celebrar mi festividad religiosa</p>
+                    <p class="linea-aviso"><span>Respuesta: </span>Invitar a los vecinos a conocer la fiesta</p>
+                </div>
+            </div>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-detalle-aviso-2" type="button">Cerrar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-detalle-aviso-3" class="dlg-borrar-etapa dialogo-detalle-aviso" popover>
+            <h2>Etapas sin preguntas</h2>
+            <p>Estas etapas no tienen ninguna pregunta.</p>
+            <div class="lista-detalle-aviso">
+                <div class="elemento-aviso">
+                    <p class="ubicacion-aviso">Etapa 7</p>
+                    <p class="linea-aviso"><span>Español: </span>Participación social</p>
+                </div>
+            </div>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-detalle-aviso-3" type="button">Cerrar</button>
+            </div>
+        </dialog>
+        <dialog id="dialogo-detalle-aviso-4" class="dlg-borrar-etapa dialogo-detalle-aviso" popover>
+            <h2>Preguntas sin respuestas completas</h2>
+            <p>Estas preguntas no tienen respuestas o alguna de sus respuestas no tiene el texto en español.</p>
+            <div class="lista-detalle-aviso">
+                <div class="elemento-aviso">
+                    <p class="ubicacion-aviso">Etapa 5 · Pregunta 1</p>
+                    <p class="linea-aviso"><span>Pregunta: </span>Quiero entender mi diagnóstico y mi tratamiento</p>
+                    <p class="linea-aviso"><span>Falta: </span>Respuestas sin texto en español: 2</p>
+                </div>
+            </div>
+            <div class="acciones">
+                <button type="button" popovertarget="dialogo-detalle-aviso-4" type="button">Cerrar</button>
+            </div>
+        </dialog>
+        <dialog id="dlg-letra" class="dlg-lente" aria-labelledby="titulo-letra" popover>
+            <form>
+                <h2 id="titulo-letra">Elige un tamaño de letra</h2>
+                <label>
+                    <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> Pequeña
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="normal" checked> <span class="muestra-normal">aA</span> Normal
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> Grande
+                </label>
+                <div class="acciones">
+                    <button type="button" popovertarget="dlg-letra">Cancelar</button>
+                    <button type="button" popovertarget="dlg-letra">Aceptar</button>
+                </div>
+            </form>
+        </dialog>
     </body>
 </html>

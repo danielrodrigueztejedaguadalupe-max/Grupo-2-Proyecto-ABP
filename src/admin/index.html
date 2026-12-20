@@ -18,7 +18,10 @@
                     <label for="usuario">Usuario:</label>
                     <input type="text" id="usuario" maxlength="40" autocomplete="username" required/>
                     <label for="password">Contraseña:</label>
-                    <input type="password" id="password" autocomplete="current-password" required/>
+                    <div class="campo-password">
+                        <input type="password" id="password" autocomplete="current-password" required/>
+                        <button class="boton-ver-password" type="button" aria-label="Mostrar contraseña"><svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg></button>
+                    </div>
                     <button type="submit" id="boton-inicio-sesion">Iniciar sesión</button>
                 </form>
                 <div id="contenedor-imagen-dado">

@@ -9,21 +9,24 @@
         <link href="./css/saber_mas.css" rel="stylesheet"/>
     </head>
     <body>
-        <div class="principal">
-            <header>
+        <header>
                 <nav>
                     <ul>
                         <a href="./registro_partidas.html"><li>
                             <svg class="icono"><use href="./icons/spline.svg#icon-stats"></use></svg>
                         </li></a>
-                        <a href="./index.html"><li data-es="Lanzar el dado" data-en="Roll the dice">
-                            Lanzar el dado<svg class="icono"><use href="./icons/spline.svg#icon-dice-dark"></use></svg>
+                        <a href="./index.html" aria-label="Lanzar el dado"><li>
+                            <span class="largo" data-es="Lanzar el dado" data-en="Roll the dice">Lanzar el dado</span>
+                            <svg class="icono"><use href="./icons/spline.svg#icon-dice-dark"></use></svg>
                         </li></a>
+                        <li>
+                            <button class="btn-letra" type="button" aria-label="Elegir tamaño de letra" aria-haspopup="dialog">aA</button>
+                        </li>
                         <li id="idioma-es">
-                            <button id="btnEs" type="button">Español</button>
+                            <button id="btnEs" type="button" aria-label="Español"><span class="largo">Español</span><span class="corto">ES</span></button>
                         </li>
                         <li id="idioma-en" class="boton-deshabilitado">
-                            <button id="btnEn" type="button">English</button>
+                            <button id="btnEn" type="button" aria-label="English"><span class="largo">English</span><span class="corto">EN</span></button>
                         </li>
                         <li>
                             <button class="btn-lente" type="button" aria-label="Elegir modo de color" aria-haspopup="dialog"><svg class="icono"><use href="./icons/spline.svg#icon-eye"></use></svg></button>
@@ -31,6 +34,7 @@
                     </ul>
                 </nav>
             </header>
+        <div class="principal">
             <main>
                 <section id="que-es">
                     <h1 data-es="Interculturalidad, ¿Qué es?" data-en="Interculturality: What is it?">Interculturalidad, ¿Qué es?</h1>
@@ -82,6 +86,7 @@
                         <u data-es="- Albert Einstein" data-en="- Albert Einstein">- Albert Einstein</u>
                     </p>
                 </section>
+
                 <section id="importancia">
                     <h1 data-es="Importancia de la interculturalidad" data-en="Why interculturality matters">Importancia de la interculturalidad</h1>
                     <div class="div-imagen-sections">
@@ -94,6 +99,7 @@
                         que impulsa la implementación de nuevas propuestas para alcanzar la evolución laboral.
                     </p>
                 </section>
+
                 <section id="pilares">
                     <h1 data-es="Los pilares de la interculturalidad" data-en="The pillars of interculturality">Los pilares de la interculturalidad</h1>
                     <ol class="ol-chulo">
@@ -104,6 +110,7 @@
                         <li><b data-es="Comunicación igualitaria." data-en="Equal communication.">Comunicación igualitaria.</b></li>
                     </ol>
                 </section>
+
                 <section id="fomentar">
                     <h1 data-es="¿Cómo fomentarla?" data-en="How can it be promoted?">¿Cómo fomentarla?</h1>
                     <p data-es="Existen muchas formas de promover la interculturalidad en una sociedad. En primer lugar, el trabajo empieza en las familias, donde los niños deben criarse libremente, sin imponerles ideas o conocimientos estrictos, sino inspirándolos a pensar y a perder el miedo a aquello que es diferente. En segundo lugar, las comunidades deben desarrollar proyectos que eliminen progresivamente los prejuicios y las ideas preconcebidas sobre ciertos individuos o grupos. Por último, la integración debe promoverse desde los cargos más altos, permitiendo que cualquier ciudadano acceda a los mismos derechos sin anteponer a la esencia de la persona sus capacidades, tendencias o lugar de origen. A continuación se muestran varios ejemplos de medidas para facilitar la multiculturalidad:" data-en="There are many ways to promote interculturality in a society. First, families play a key role: children should be raised freely, without having ideas or knowledge imposed on them, and instead be encouraged to think and feel less afraid of what is different. Second, communities should develop projects to gradually remove prejudice and preconceptions about certain people or groups. Finally, leaders should promote integration and ensure every citizen has equal rights, regardless of personal characteristics, identity or origin. Here are some examples of measures that can support multiculturalism:">
@@ -166,8 +173,10 @@
                         </li>
                     </ul>
                 </section>
+
                 <section id="asociaciones">
                     <h1 data-es="Asociaciones relacionadas" data-en="Related organisations">Asociaciones relacionadas</h1>
+
                     <a target="_blank" href="http://www.afs-intercultura.org">
                         <div class="tarjeta">
                             <div class="div-img-tarjeta">
@@ -187,6 +196,7 @@
                             </div>
                         </div>
                     </a>
+
                     <a target="_blank" href="http://www.redacoge.org">
                         <div class="tarjeta">
                             <div class="div-img-tarjeta">
@@ -207,6 +217,7 @@
                             </div>
                         </div>
                     </a>
+
                     <a target="_blank" href="http://www.tresculturas.org">
                         <div class="tarjeta">
                             <div class="div-img-tarjeta">
@@ -227,6 +238,7 @@
                             </div>
                         </div>
                     </a>
+
                     <a target="_blank" href="https://redespanolafal.iemed.org/">
                         <div class="tarjeta">
                             <div class="div-img-tarjeta">
@@ -249,6 +261,7 @@
                     </a>
                 </section>
             </main>
+
             <aside>
                 <h2 data-es="Índice" data-en="Contents">Índice</h2>
                 <ul>
@@ -269,15 +282,36 @@
                 </ul>
             </aside>
         </div>
+
         <footer>
-            <p data-es="Diseñado por el grupo 2, compuesto por Teresa, Jose Antonio, Daniel y Rubí, para el proyecto basado en aprendizaje para el grado superior de Desarrollo de Aplicaciones Web, curso 2026-2027." data-en="Designed by group 2, made up of Teresa, Jose Antonio, Daniel and Rubí, for the project-based learning assignment for the Higher Degree in Web Application Development, academic year 2026-2027.">
-                Diseñado por el grupo 2, compuesto por Teresa, Jose Antonio, Daniel y Rubí, para el
-                proyecto basado en aprendizaje para el grado superior de Desarrollo de Aplicaciones Web,
-                curso 2026-2027.
+            <p data-es="Diseñado por Grupo 2: Teresa, Jose Antonio, Daniel y Rubí, para el ABP del Grado Superior de Desarrollo de Aplicaciones Web. Curso 2026-2027" data-en="Designed by Group 2: Teresa, Jose Antonio, Daniel and Rubí, for the PBL of Higher Degree in Web Application Development. Academic Year 2026–2027">
+                Diseñado por Grupo 2: Teresa, Jose Antonio, Daniel y Rubí, para el
+                ABP del Grado Superior de Desarrollo de Aplicaciones Web.
+                Curso 2026-2027
             </p>
             <p data-es="Todos los derechos reservados ™." data-en="All rights reserved ™.">Todos los derechos reservados ™.</p>
         </footer>
-        <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar">Cancelar</button><button value="aplicar">Aplicar</button></div></form></dialog>
+
+        <dialog class="dlg-lente" aria-labelledby="titulo-lente"><form method="dialog"><h2 id="titulo-lente" data-es="Elige un modo de color" data-en="Choose a colour mode">Elige un modo de color</h2><label><input type="radio" name="lente" value="original"> Original</label><label><input type="radio" name="lente" value="protanopia"> Protanopia</label><label><input type="radio" name="lente" value="deuteranopia"> Deuteranopia</label><label><input type="radio" name="lente" value="tritanopia"> Tritanopia</label><div class="acciones"><button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button><button value="aplicar" data-es="Aplicar" data-en="Apply">Aplicar</button></div></form></dialog>
+
+        <dialog class="dlg-lente" aria-labelledby="titulo-letra">
+            <form method="dialog">
+                <h2 id="titulo-letra" data-es="Elige un tamaño de letra" data-en="Choose a text size">Elige un tamaño de letra</h2>
+                <label>
+                    <input type="radio" name="letra" value="pequeño"> <span class="muestra-pequeño">aA</span> <span data-es="Pequeña" data-en="Small">Pequeña</span>
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="normal"> <span class="muestra-normal">aA</span> <span data-es="Normal" data-en="Normal">Normal</span>
+                </label>
+                <label>
+                    <input type="radio" name="letra" value="grande"> <span class="muestra-grande">aA</span> <span data-es="Grande" data-en="Large">Grande</span>
+                </label>
+                <div class="acciones">
+                    <button value="cancelar" data-es="Cancelar" data-en="Cancel">Cancelar</button>
+                    <button value="aplicar" data-es="Aceptar" data-en="Accept">Aceptar</button>
+                </div>
+            </form>
+        </dialog>
         <script type="module" src="./js/vistas/VSaberMas.js"></script>
     </body>
 </html>

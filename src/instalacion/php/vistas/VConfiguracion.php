@@ -12,13 +12,16 @@
     <img src="img/dado.png">
   </div>
   <form action="index.php" method="post">
+    <h3>CONEXIÓN CON LA BASE DE DATOS</h3>
+    <p class="informacion">Paso 1 de 2. Indica en qué base de datos quieres instalar el juego y su administración. La base de datos tiene que existir ya: aquí solo se crean las tablas.</p>
+
     <?php if ($error != '') { ?>
       <p class="error"><?php echo $error; ?></p>
     <?php } ?>
 
     <div class="campo">
       <label for="bd">Nombre de la base de datos</label>
-      <input type="text" id="bd" name="bd" placeholder="wordpress" value="<?= BBDD ?>">
+      <input type="text" id="bd" name="bd" placeholder="<?= BBDD ?>">
       <p class="ayuda">El nombre de la base de datos que quieres usar en el juego del dado.</p>
     </div>
 
@@ -43,7 +46,7 @@
     <div class="campo">
       <label for="prefijo">Prefijo de tabla</label>
       <input type="text" id="prefijo" name="prefijo" value="<?= PREFIJO ?>">
-      <p class="ayuda">Si quieres ejecutar varias instalaciones del juego del dado en una sola base de datos cambia esto.</p>
+      <p class="ayuda">Si quieres ejecutar varias instalaciones del juego del dado en una sola base de datos cambia esto. Si no lo necesitas, déjalo vacío.</p>
     </div>
 
     <input type="submit" name="enviar1">

@@ -1,46 +1,50 @@
-// Vista de insertar_administrador.html: formulario para crear un administrador en la tabla usuario_admin
+// Vista de insertar_administrador.html
 import { Controlador } from "../controlador.js";
-import { mostrarAviso } from "./VComun.js"; // diálogo de aviso (en lugar de alert)
-import { volverAlListado } from "./VComunAdministradores.js";
+import { iniciarComun, mostrarAviso, volverAlListado, validarPassword, iniciarVerPassword } from "./VComun.js";
 
 const controlador = new Controlador();
 const formulario = document.getElementById("form-insertar-administrador");
 const numero = formulario.querySelector(".numero-administrador");
 const inputUsuario = document.getElementById("usuario-nuevo");
 const inputPassword = document.getElementById("password-nuevo");
-const selectTipo = document.getElementById("tipo-nuevo"); // "a" admin normal o "s" superadmin
+const selectTipo = document.getElementById("tipo-nuevo"); // "a" admin o "s" superadmin
 const botonConfirmar = formulario.querySelector(".boton-confirmar");
 
-// el número de la izquierda es el que tendrá en el listado: los que ya hay + 1 (como en el mockup)
+// pone el número que tendrá en el listado: los que ya hay + 1
 async function ponerNumero() {
   try {
     const administradores = await controlador.obtenerAdministradores();
     numero.textContent = administradores.length + 1;
-  } catch (error) { // si falla, se deja sin número: no impide insertar
+  } catch (error) {
     console.error("No se pudo contar los administradores:", error);
   }
 }
 
-// el botón ✓ es de tipo submit: así también se inserta pulsando Enter en cualquier campo
 formulario.addEventListener("submit", async (evento) => {
-  evento.preventDefault(); // evita que el form recargue la página: el envío lo hacemos con fetch
+  evento.preventDefault(); // evita que el formulario recargue la página
 
   const usuario = inputUsuario.value.trim();
-  const password = inputPassword.value; // la contraseña no se recorta: los espacios pueden ser parte de ella
-  if (!usuario || !password) { // comprobación rápida en el navegador; PHP lo vuelve a comprobar
+  const password = inputPassword.value;
+  if (!usuario || !password) {
     await mostrarAviso("Faltan datos", "Escribe el usuario y la contraseña.");
     return;
   }
 
-  botonConfirmar.disabled = true; // que no se pulse dos veces mientras PHP responde
+  const errorPassword = validarPassword(password);
+  if (errorPassword) {
+    await mostrarAviso("Contraseña no válida", errorPassword);
+    return;
+  }
+
+  botonConfirmar.disabled = true; // que no se pulse dos veces
   try {
-    const respuesta = await controlador.insertarAdministrador(usuario, password, selectTipo.value); // el tipo elegido en el desplegable
+    const respuesta = await controlador.insertarAdministrador(usuario, password, selectTipo.value);
     if (respuesta.ok) {
-      volverAlListado(); // creado: vuelve al listado, donde ya sale
+      volverAlListado();
       return;
     }
-    await mostrarAviso("No se ha podido insertar", respuesta.mensaje); // por ejemplo, usuario repetido
-  } catch (error) { // fallo de red o del servidor
+    await mostrarAviso("No se ha podido insertar", respuesta.mensaje);
+  } catch (error) {
     console.error("No se pudo insertar el administrador:", error);
     await mostrarAviso("No se ha podido insertar", "Inténtalo más tarde.");
   } finally {
@@ -48,5 +52,7 @@ formulario.addEventListener("submit", async (evento) => {
   }
 });
 
+iniciarComun();
+iniciarVerPassword(inputPassword);
 ponerNumero();
-inputUsuario.focus(); // se puede escribir nada más entrar
+inputUsuario.focus();

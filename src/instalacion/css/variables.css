@@ -1,0 +1,92 @@
+:root {
+    --rojo-oscuro: #770101;
+    --rojo-claro: #C1111E;
+    --rosa-claro: #FFFAF2;
+    --beige-claro: #FFEFD5;
+    --beige-oscuro: #FFD5AA;
+    --marron-claro: #B0644C;
+    --marron-oscuro: #683E31;
+    --gris-claro: #EEEEEE;
+    --gris: #ACB5B5;
+    --gris-oscuro: #545454;
+    --blanco: white;
+    --negro: black;
+    --azul-claro: #669BBB;
+    --azul-oscuro: #012F49;
+
+    --fuente: "Inter", "Google Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    --texto-s: 0.875rem;
+    --texto-m: 1rem;
+    --texto-l: 1.25rem;
+    --titulo-s: 1.5rem;
+    --titulo-m: 2rem;
+    --titulo-l: 2.5rem;
+    --titulo-xl: 4.5rem;
+
+    --espacio-xs: 4px;
+    --espacio-s: 8px;
+    --espacio-m: 16px;
+    --espacio-l: 24px;
+    --espacio-xl: 32px;
+    --espacio-xxl: 48px;
+
+    --radio-s: 4px;
+    --radio-m: 8px;
+    --radio-l: 20px;
+
+    --borde: 3px;
+    --alto-control: 24px;
+
+    --ancho-pagina: 73.684210526315789473684210526316%; /* ancho: 1400px caja padre: 1900px = 73.684210526315789473684210526316 */
+    --ancho-dialogo: 650px;
+}
+
+:root[data-lente="protanopia"] {
+    --rojo-oscuro: #9E2A00;
+    --rojo-claro: #FF5500;
+    --beige-oscuro: #FFE0A3;
+    --beige-claro: #FFF7E6;
+    --azul-oscuro: #002855;
+    --azul-claro: #3DA5FF;
+}
+
+:root[data-lente="deuteranopia"] {
+    --rojo-oscuro: #800026;
+    --rojo-claro: #E60049;
+    --beige-oscuro: #FFD6C9;
+    --beige-claro: #FFF2EE;
+    --azul-oscuro: #00334E;
+    --azul-claro: #29A8D9;
+}
+
+:root[data-lente="tritanopia"] {
+    --rojo-oscuro: #850000;
+    --rojo-claro: #E0001B;
+    --beige-oscuro: #F2CCD4;
+    --beige-claro: #FCF2F4;
+    --azul-oscuro: #004242;
+    --azul-claro: #00A8A8;
+}
+
+/* MEDIAS QUERIES */
+
+@media (max-width: 1440px) {
+    :root {
+        --ancho-pagina: 83.333333333333333333333333333333%; /* ancho: 1200px caja padre: 1440px = 83.333333333333333333333333333333 */
+    }
+}
+
+
+@media (max-width: 1280px) {
+    :root {
+        --ancho-pagina: 84.375%; /* ancho: 864px caja padre: 1024px = 84.375 */
+    }
+}
+
+
+@media (max-width: 767px) {
+    :root {
+        --ancho-pagina: 83.589743589743589743589743589744%; /* ancho: 326px caja padre: 390px = 83.589743589743589743589743589744 */
+    }
+}
