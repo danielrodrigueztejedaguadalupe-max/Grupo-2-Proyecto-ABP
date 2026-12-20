@@ -273,8 +273,9 @@ export function activarArrastre(contenedor, selector, alTerminar, agarre = selec
 // traduce al inglés el texto en español de la fila donde está el botón pulsado
 // boton (el botón de traducir que se ha pulsado)
 async function traducirCampo(boton) {
-  const bloque = boton.parentElement.querySelector(".campo-traducible"); // el .campo-traducible que está en la misma fila que el botón (sirve para etapas, preguntas y respuestas)
-
+  const elemento = boton.closest(".etapa, .pregunta, .respuesta"); // la etapa, pregunta o respuesta donde está el botón
+  const bloque = elemento.querySelector(".campo-traducible"); // su campo traducible (en una pregunta es el primero, antes de las respuestas)
+  
   if (!bloque) { // si la fila no tiene campo traducible, avisa por consola y sale
     console.warn("No se encontró .campo-traducible para este botón");
     return;
