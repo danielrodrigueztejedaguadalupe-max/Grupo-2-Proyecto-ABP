@@ -20,7 +20,10 @@
         $controlador->inicio();
     }
 
-    require_once __DIR__ .'/php/config/configuracion.php'; // los datos que se muestran en los formularios; si el controlador ya lo ha cargado no se repite
+    // los datos que se muestran en los formularios; al acabar la instalación ya se ha borrado, pero sus datos ya están cargados
+    if(file_exists(__DIR__ .'/php/config/configuracion.php')){
+        require_once __DIR__ .'/php/config/configuracion.php';
+    }
 
     $error = $controlador->mensaje;
 

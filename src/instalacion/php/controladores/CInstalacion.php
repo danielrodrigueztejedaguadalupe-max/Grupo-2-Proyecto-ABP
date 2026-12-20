@@ -9,6 +9,11 @@
         public function __construct(){
             $this->vista = 'VConfiguracion';
             $this->mensaje = '';
+
+            // si no hay config de php se crea copiando la plantilla configuracion.txt
+            if(!file_exists(__DIR__ . '/../config/configuracion.php')){
+                copy(__DIR__ . '/../config/configuracion.txt', __DIR__ . '/../config/configuracion.php');
+            }
         }
 
         // si las tablas ya están creadas pero falta el usuario, sigue por el segundo formulario
@@ -129,7 +134,7 @@
                 return;
             }
 
-            $this->guardarConfiguracion(BBDD, USUARIO, PASSWORD, SERVIDOR, PREFIJO, $titulo);
+            unlink(__DIR__ . '/../config/configuracion.php'); // al terminar se borra, porque tiene la contraseña de la base de datos
 
             unset($_SESSION['paso']);
 
