@@ -27,6 +27,8 @@
                     foreach(($datos['etapasCrear'] ?? []) as $etapaCrear)
                         $this->modelo->crearEtapa($etapaCrear);
                 $this->modelo->confirmarTransaccion();
+                if(file_put_contents(ARCHIVO_PRODUCCION, '0') === false) // al cambiar el contenido el juego sale de producción hasta que se compruebe en inicio que no hay errores
+                    error_log('No se pudo quitar el juego de producción');
                 return ['ok' => true];
             }
             catch(PDOException $e){

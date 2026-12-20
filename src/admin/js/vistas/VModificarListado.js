@@ -1,4 +1,4 @@
-import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
+import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso, confirmarQuitarProduccion } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controladorEtapas = new Controlador();
@@ -135,6 +135,9 @@ async function aplicarCambios() {
 
         vaciadas.forEach(etapa => idsBorrar.push(Number(etapa.getAttribute("data-id-etapa")))); // si confirma, sus ids pasan a la lista de borrado
     }
+
+    const confirmado = await confirmarQuitarProduccion(); // si el juego está en producción, avisa de que se quitará y espera a que el usuario responda
+    if (!confirmado) return; // si cancela, no se manda nada y sigue editando
 
     botonAplicar.disabled = true; // desactiva el botón mientras se guarda para que no se pulse dos veces
     try {

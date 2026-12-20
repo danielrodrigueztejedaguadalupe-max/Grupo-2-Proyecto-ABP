@@ -146,6 +146,24 @@ export function pedirConfirmacion(dialogo, botonConfirmar, botonCancelar) {
   });
 }
 
+// antes de aplicar cambios: si el juego está en producción avisa de que se quitará de producción (los ids son los mismos en editar_etapas y modificar_etapa)
+// devuelve true si se puede seguir guardando, false si el usuario cancela
+export async function confirmarQuitarProduccion() {
+  let produccion;
+  try {
+    produccion = await controlador.obtenerProduccion();
+  } catch (error) {
+    console.error("No se pudo comprobar si el juego está en producción:", error);
+    return true; // se deja guardar igualmente: el servidor lo quita de producción al guardar
+  }
+  if (!produccion) return true; // fuera de producción no hace falta avisar
+  return pedirConfirmacion(
+    document.getElementById("dialogo-produccion"),
+    document.getElementById("boton-confirmar-produccion"),
+    document.getElementById("boton-cancelar-produccion")
+  );
+}
+
 // activa el botón "Volver" con su diálogo de "cambios sin aplicar" (los ids son los mismos en editar_etapas y modificar_etapa)
 // destino (la página a la que se vuelve si el usuario confirma)
 export function iniciarVolver(destino) {

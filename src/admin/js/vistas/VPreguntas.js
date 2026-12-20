@@ -1,5 +1,5 @@
 // Vista de modificar_etapa.html
-import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso } from "./VComun.js"; // importa las funciones que comparten las vistas
+import { iniciarComun, iniciarTraduccion, pedirConfirmacion, iniciarVolver, activarArrastre, renumerar, mostrarAviso, confirmarQuitarProduccion } from "./VComun.js"; // importa las funciones que comparten las vistas
 import { Controlador } from "../controlador.js";
 
 const controlador = new Controlador(); // objeto Controlador, sirve para pedir las etapas, preguntas y respuestas a la BD
@@ -375,6 +375,9 @@ async function aplicarCambios() {
         }
         posicion++; // la siguiente pregunta tendrá la posición siguiente
     });
+
+    const confirmado = await confirmarQuitarProduccion(); // si el juego está en producción, avisa de que se quitará y espera a que el usuario responda
+    if (!confirmado) return; // si cancela, no se manda nada y sigue editando
 
     botonAplicar.disabled = true; // desactiva el botón mientras se guarda para que no se pulse dos veces
     try {
