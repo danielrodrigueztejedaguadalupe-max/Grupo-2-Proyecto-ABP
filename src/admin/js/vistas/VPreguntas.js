@@ -361,8 +361,8 @@ async function aplicarCambios() {
 
     contenedor.querySelectorAll(".pregunta").forEach(pregunta => { // recorre las preguntas en el orden en que están en pantalla
         const idPregunta = pregunta.getAttribute("data-id-pregunta"); // id guardado en el div (null si es nueva)
-        const textoEs = pregunta.querySelector(".fila-pregunta .texto-es").value.trim(); // texto de la pregunta en español
-        const textoEn = pregunta.querySelector(".fila-pregunta .texto-en").value.trim(); // texto de la pregunta en inglés
+        const textoEs = pregunta.querySelector(".texto-es").value.trim(); // texto de la pregunta en español
+        const textoEn = pregunta.querySelector(".texto-en").value.trim(); // texto de la pregunta en inglés
         const respuestas = [...pregunta.querySelectorAll(".respuesta")].map(leerRespuesta); // sus respuestas ya leídas, en orden
 
         if (!idPregunta) { // pregunta nueva
